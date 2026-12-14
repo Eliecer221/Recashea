@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: recashea
+    runtime: static
+    repo: https://github.com/bingopiramide777/Recashea
+    branch: main
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
