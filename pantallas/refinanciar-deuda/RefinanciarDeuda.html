@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagos — Refinanciar deuda | Recashea</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-cyan': '#0E7490',
+        'on-brand-cyan': '#FFFFFF',
+        'brand-blue': '#1D4ED8',
+        'on-brand-blue': '#FFFFFF',
+        'success': '#137A3E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCF5E5',
+        'on-success-container': '#0B4F27',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D1',
+        'on-warning-container': '#6B3E00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-surface': '#F4F8FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF1F5',
+        'light-surface-container': '#E0EBF0',
+        'light-surface-container-high': '#D5E2EA',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#DCE6EC',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F4F8FA',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#082F49',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#E0F2FE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-surface': '#0B1319',
+        'dark-surface-container-lowest': '#111C24',
+        'dark-surface-container-low': '#16242E',
+        'dark-surface-container': '#1C2D39',
+        'dark-surface-container-high': '#233644',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#263845',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Lexend"', 'sans-serif'],
+        'headline': ['"Lexend"', 'sans-serif'],
+        'title': ['"Lexend"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Lexend:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] bg-light-surface flex flex-col max-w-md mx-auto pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../pagos-cuotas/PagosCuotas.html" aria-label="Volver a pagos" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-full hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Convenio de pago</span>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-xl flex-1">
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Refinancia sin perder tu nivel</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Reprograma tu saldo en mora con la tasa legal de mora (1% mensual) y conserva tu Nivel 3 en Club Recashea Más.
+        </p>
+      </div>
+
+      <!-- Rank Preservation Banner -->
+      <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-brand-cyan">Total a refinanciar</span>
+          <span class="inline-flex items-center gap-gutter-xs bg-light-inverse-surface/35 text-on-brand-cyan px-gutter-sm py-gutter-xs rounded-full">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Mantiene Nivel 3</span>
+          </span>
+        </div>
+
+        <p id="refi-total" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-brand-cyan tabular-nums">$70.70</p>
+
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-surface-container-lowest/25">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-brand-cyan">Capital vencido: $70.00</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-brand-cyan tabular-nums">Mora 1%: +$0.70</span>
+        </div>
+      </section>
+
+      <!-- Installment Plan Selector -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Elige tu nuevo plazo</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-quotas="2" class="refi-chip py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface tabular-nums">2 cuotas</button>
+          <button type="button" data-quotas="3" class="refi-chip py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg tabular-nums">3 cuotas</button>
+          <button type="button" data-quotas="4" class="refi-chip py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface tabular-nums">4 cuotas</button>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Nueva cuota quincenal</span>
+            <span id="refi-quota" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$23.57</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tasa moratoria aplicada</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">1% mensual (Art. 108 CCom)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estado de tu rango</span>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Nivel 3 protegido</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Legal Acceptance & Confirm -->
+      <section class="mt-auto flex flex-col gap-gutter-md">
+        <label class="flex items-start gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg cursor-pointer">
+          <input id="refi-consent" type="checkbox" class="mt-0.5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            Acepto el convenio de refinanciación con interés de mora legal del 1% mensual para conservar mi Nivel 3 sin novar las garantías vigentes.
+          </span>
+        </label>
+
+        <button id="confirm-refi-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change hover:bg-light-inverse-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">Aceptar convenio y mantener Nivel 3</span>
+        </button>
+
+        <p id="refi-feedback" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-success text-center">
+          Convenio activado. Tu Nivel 3 se mantiene intacto y tus nuevas cuotas ya están programadas.
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.refi-chip');
+      var quotaEl = document.getElementById('refi-quota');
+      var btn = document.getElementById('confirm-refi-btn');
+      var checkbox = document.getElementById('refi-consent');
+      var feedback = document.getElementById('refi-feedback');
+      var total = 70.70;
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var q = Number(chip.getAttribute('data-quotas'));
+          chips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          });
+          chip.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          quotaEl.textContent = '$' + (total / q).toFixed(2);
+          feedback.hidden = true;
+        });
+      });
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (checkbox && !checkbox.checked) {
+            checkbox.checked = true;
+          }
+          feedback.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+<a href="../../index.html" class="rc-volver" aria-label="Volver al índice del prototipo" title="Volver al índice">☰</a>
+<style>
+  .rc-volver{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:9999;width:34px;height:44px;border-radius:12px;background:rgba(14,116,144,.92);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px rgba(15,23,42,.22);font-size:15px;font-family:system-ui,sans-serif;opacity:.9}
+  .rc-volver:hover{opacity:1;background:#0b5f77}
+</style>
+<script>if(window.self!==window.top){var rcBoton=document.querySelector('.rc-volver');if(rcBoton){rcBoton.remove();}}</script>
+</body></html>

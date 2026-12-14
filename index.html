@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recashea — Prototipo navegable</title>
+    <meta name="description" content="Índice de pantallas del prototipo Recashea: efectivo, cuotas, comercios, socios y administración." />
+    <meta name="theme-color" content="#0E7490" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cian: #0e7490;
+        --azul: #1d4ed8;
+        --fondo: #f4f8fa;
+        --superficie: #ffffff;
+        --superficie-baja: #eaf1f5;
+        --borde: #dce6ec;
+        --texto: #0f172a;
+        --texto-suave: #475569;
+        --exito: #137a3e;
+        --aviso: #9a5b00;
+        --radio: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--fondo);
+        color: var(--texto);
+        font-family: "Instrument Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Lexend", system-ui, sans-serif;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .envoltura {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 20px 72px;
+      }
+
+      header.portada {
+        background: linear-gradient(135deg, var(--cian), #0b5f77 60%, #0a4f63);
+        color: #fff;
+        border-radius: 28px;
+        padding: 36px 32px;
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+
+      .marca {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Lexend", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: #fff;
+        color: var(--cian);
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .portada h1 {
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.1;
+      }
+
+      .portada p {
+        margin: 10px 0 0;
+        max-width: 62ch;
+        color: #d7f1f7;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .pastillas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .pastilla {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .boton {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        color: var(--azul);
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 12px 20px;
+        font-size: 14px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .boton:hover {
+        background: #eaf1f5;
+      }
+
+      .boton-secundario {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+
+      .boton-secundario:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      section {
+        margin-top: 36px;
+      }
+
+      .titulo-seccion {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      .titulo-seccion h2 {
+        font-size: 20px;
+      }
+
+      .titulo-seccion span {
+        color: var(--texto-suave);
+        font-size: 13px;
+      }
+
+      .rejilla {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+      }
+
+      .tarjeta {
+        background: var(--superficie);
+        border: 1px solid var(--borde);
+        border-radius: var(--radio);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: border-color 120ms ease-out, transform 120ms ease-out;
+      }
+
+      .tarjeta:hover {
+        border-color: #b6ccd6;
+        transform: translateY(-2px);
+      }
+
+      .tarjeta-cabeza {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .icono {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--superficie-baja);
+        color: var(--cian);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        flex: 0 0 auto;
+      }
+
+      .tarjeta h3 {
+        font-size: 15px;
+      }
+
+      .tarjeta p {
+        margin: 0;
+        color: var(--texto-suave);
+        font-size: 13.5px;
+        line-height: 1.5;
+        flex: 1;
+      }
+
+      .pie-tarjeta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 2px;
+      }
+
+      .ruta {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        color: #64748b;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .abrir {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--azul);
+        white-space: nowrap;
+      }
+
+      .etiqueta {
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 3px 9px;
+        background: var(--superficie-baja);
+        color: var(--texto-suave);
+      }
+
+      .etiqueta.nucleo {
+        background: #dcf5e5;
+        color: #0b4f27;
+      }
+
+      .etiqueta.dinero {
+        background: #fff0d1;
+        color: #6b3e00;
+      }
+
+      .etiqueta.admin {
+        background: #e0e7ff;
+        color: #1e3a8a;
+      }
+
+      .recorrido {
+        background: var(--superficie);
+        border: 1px solid var(--borde);
+        border-radius: var(--radio);
+        padding: 22px;
+      }
+
+      .pasos {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        counter-reset: paso;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pasos li {
+        counter-increment: paso;
+        display: flex;
+        gap: 10px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--texto-suave);
+      }
+
+      .pasos li::before {
+        content: counter(paso);
+        flex: 0 0 auto;
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        background: var(--cian);
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+        display: grid;
+        place-items: center;
+      }
+
+      .pasos a {
+        color: var(--texto);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: #b6ccd6;
+        text-underline-offset: 3px;
+      }
+
+      .documentos {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+
+      .documento {
+        background: var(--superficie);
+        border: 1px solid var(--borde);
+        border-radius: 16px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .documento strong {
+        font-size: 14px;
+      }
+
+      .documento span {
+        font-size: 12.5px;
+        color: var(--texto-suave);
+        line-height: 1.5;
+      }
+
+      .nota {
+        margin-top: 28px;
+        font-size: 12.5px;
+        color: var(--texto-suave);
+        line-height: 1.6;
+        border-top: 1px solid var(--borde);
+        padding-top: 18px;
+      }
+
+      .vista-previa {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 50;
+      }
+
+      .vista-previa.abierta {
+        display: flex;
+      }
+
+      .marco {
+        width: min(420px, 92vw);
+        height: min(880px, 88vh);
+        background: #0f172a;
+        border-radius: 34px;
+        padding: 10px;
+        position: relative;
+        box-shadow: 0 30px 80px rgba(15, 23, 42, 0.45);
+      }
+
+      .marco iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 26px;
+        background: #fff;
+      }
+
+      .cerrar {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 0;
+        background: #fff;
+        color: var(--texto);
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      }
+
+      @media (max-width: 720px) {
+        header.portada {
+          grid-template-columns: 1fr;
+          padding: 26px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="envoltura">
+      <header class="portada">
+        <div>
+          <div class="marca"><span class="logo">rc</span> recashea</div>
+          <h1>Prototipo navegable</h1>
+          <p>
+            Catorce pantallas móviles del producto: efectivo disponible, solicitud de préstamo, cuotas,
+            garantías, contrato, comercios aliados, socios de franquicia y paneles de administración.
+            Todo funciona con datos de ejemplo y sin backend.
+          </p>
+          <div class="pastillas">
+            <span class="pastilla">75 % de las pantallas son móviles (390 px)</span>
+            <span class="pastilla">Diseño: cian #0E7490 + azul #1D4ED8</span>
+            <span class="pastilla">Lexend · Instrument Sans · Spline Sans Mono</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <a class="boton" href="pantallas/inicio-efectivo/InicioEfectivo.html">Empezar por el inicio →</a>
+          <a class="boton boton-secundario" href="docs/recashea_design_system.md">Ver sistema de diseño</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="t-usuario">
+        <div class="titulo-seccion">
+          <h2 id="t-usuario">Experiencia del usuario</h2>
+          <span>Del registro al pago de la última cuota</span>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">⌂</span>
+              <h3>Inicio — Efectivo disponible</h3>
+            </div>
+            <p>Línea de crédito, nivel del usuario, accesos rápidos y próximo vencimiento.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/inicio-efectivo</span>
+              <a class="abrir" href="pantallas/inicio-efectivo/InicioEfectivo.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">✎</span>
+              <h3>Registro — Verificación KYC</h3>
+            </div>
+            <p>Alta del usuario con documento, selfie y aceptación del contrato marco.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/registro-verificacion</span>
+              <a class="abrir" href="pantallas/registro-verificacion/RegistroVerificacion.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">$</span>
+              <h3>Solicitar efectivo</h3>
+            </div>
+            <p>Simulador de monto y plazo, costo total y confirmación del desembolso.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/solicitar-efectivo</span>
+              <a class="abrir" href="pantallas/solicitar-efectivo/SolicitarEfectivo.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">⚖</span>
+              <h3>Garantías — Nómina y bienes</h3>
+            </div>
+            <p>Respaldo del préstamo: domiciliación de nómina, vehículos o inmuebles.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/garantias-afiliacion</span>
+              <a class="abrir" href="pantallas/garantias-afiliacion/GarantiasAfiliacion.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">✍</span>
+              <h3>Contrato — Firma electrónica</h3>
+            </div>
+            <p>Pagaré digital, sello biométrico y evidencia electrónica de la aceptación.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/contrato-firma</span>
+              <a class="abrir" href="pantallas/contrato-firma/ContratoFirma.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">▤</span>
+              <h3>Pagos — Cuotas y reporte</h3>
+            </div>
+            <p>Plan de cuotas, próxima fecha, pago anticipado y comprobante.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/pagos-cuotas</span>
+              <a class="abrir" href="pantallas/pagos-cuotas/PagosCuotas.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">↻</span>
+              <h3>Pagos — Refinanciar deuda</h3>
+            </div>
+            <p>Reestructuración de saldo con nuevo calendario y costo comparado.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/refinanciar-deuda</span>
+              <a class="abrir" href="pantallas/refinanciar-deuda/RefinanciarDeuda.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">☺</span>
+              <h3>Perfil — Nivel y cuentas</h3>
+            </div>
+            <p>Datos del usuario, nivel de confianza, cuentas bancarias y cierre de sesión.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/perfil-nivel</span>
+              <a class="abrir" href="pantallas/perfil-nivel/PerfilNivel.html">Abrir →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-comercios">
+        <div class="titulo-seccion">
+          <h2 id="t-comercios">Comercios aliados y socios</h2>
+          <span>Financiamiento en cuotas y red de franquicia</span>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">▣</span>
+              <h3>Comercios — Panel de tienda</h3>
+            </div>
+            <p>Ventas financiadas, comisiones, saldo por liquidar y ventas del día.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/comercios-app</span>
+              <a class="abrir" href="pantallas/comercios-app/ComerciosApp.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">＋</span>
+              <h3>Comercios — Alta de tienda</h3>
+            </div>
+            <p>Registro del aliado con RIF, cuenta de abono y condiciones comerciales.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/comercios-registro</span>
+              <a class="abrir" href="pantallas/comercios-registro/ComerciosRegistro.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">≡</span>
+              <h3>Comercios — Liquidaciones</h3>
+            </div>
+            <p>Historial de liquidaciones desde la cuenta madre y estado de cada pago.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/comercios-liquidaciones</span>
+              <a class="abrir" href="pantallas/comercios-liquidaciones/ComerciosLiquidaciones.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">◆</span>
+              <h3>Socios — Franquicia e invitaciones</h3>
+            </div>
+            <p>Programa de socios promotores por invitación con 30 % de la ganancia neta.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/socios-franquicia</span>
+              <a class="abrir" href="pantallas/socios-franquicia/SociosFranquicia.html">Abrir →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-admin">
+        <div class="titulo-seccion">
+          <h2 id="t-admin">Administración</h2>
+          <span>Operación, cobranza y control</span>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">⚙</span>
+              <h3>Admin — Panel maestro</h3>
+            </div>
+            <p>Cartera, mora, aprobaciones, comercios y métricas del negocio.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/admin-panel</span>
+              <a class="abrir" href="pantallas/admin-panel/AdminPanel.html">Abrir →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <span class="icono">▤</span>
+              <h3>Admin móvil — Panel Android</h3>
+            </div>
+            <p>Versión compacta del panel maestro para revisar la operación desde el teléfono.</p>
+            <div class="pie-tarjeta">
+              <span class="ruta">pantallas/admin-movil</span>
+              <a class="abrir" href="pantallas/admin-movil/AdminMovil.html">Abrir →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-recorrido">
+        <div class="titulo-seccion">
+          <h2 id="t-recorrido">Recorrido recomendado</h2>
+          <span>Sigue el flujo real del usuario</span>
+        </div>
+        <div class="recorrido">
+          <ol class="pasos">
+            <li><span><a href="pantallas/registro-verificacion/RegistroVerificacion.html">Registro y KYC</a>: documento, selfie y contrato.</span></li>
+            <li><span><a href="pantallas/inicio-efectivo/InicioEfectivo.html">Inicio</a>: la línea disponible y el próximo pago.</span></li>
+            <li><span><a href="pantallas/solicitar-efectivo/SolicitarEfectivo.html">Solicitar efectivo</a>: monto, plazo y costo total.</span></li>
+            <li><span><a href="pantallas/garantias-afiliacion/GarantiasAfiliacion.html">Garantías</a>: nómina, vehículo o inmueble.</span></li>
+            <li><span><a href="pantallas/contrato-firma/ContratoFirma.html">Firma electrónica</a>: pagaré y evidencia digital.</span></li>
+            <li><span><a href="pantallas/pagos-cuotas/PagosCuotas.html">Cuotas</a>: pago, comprobante o refinanciación.</span></li>
+            <li><span><a href="pantallas/comercios-app/ComerciosApp.html">Comercios</a>: venta financiada y liquidación.</span></li>
+            <li><span><a href="pantallas/admin-panel/AdminPanel.html">Administración</a>: cartera, mora y aprobaciones.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-docs">
+        <div class="titulo-seccion">
+          <h2 id="t-docs">Documentos del proyecto</h2>
+          <span>Sistema de diseño y base legal</span>
+        </div>
+        <div class="documentos">
+          <a class="documento" href="docs/recashea_design_system.md">
+            <strong>Sistema de diseño</strong>
+            <span>Paleta, tipografía, espaciado, radios, movimiento y componentes.</span>
+          </a>
+          <a class="documento" href="docs/contrato_marco_tripartito_recashea.md">
+            <strong>Contrato marco tripartito</strong>
+            <span>Financiamiento electrónico, pagaré digital y comercios aliados.</span>
+          </a>
+          <a class="documento" href="docs/contrato_de_franquicia_y_socios_promotores_30_neto_recashea.md">
+            <strong>Franquicia y socios promotores</strong>
+            <span>Licencia de marca, invitaciones y 30 % de la ganancia neta.</span>
+          </a>
+          <a class="documento" href="docs/paquete_legal_de_constituci_n_y_registro_recashea_c.a..md">
+            <strong>Constitución y registro</strong>
+            <span>SAREN, SAPI, SENIAT, SUNDDE y checklist de entes venezolanos.</span>
+          </a>
+        </div>
+      </section>
+
+      <p class="nota">
+        Prototipo de interfaz con datos de ejemplo. No procesa pagos reales, no valida identidad y no
+        sustituye la revisión legal de los contratos. Las pantallas cargan Tailwind, Material Symbols y
+        las tipografías desde CDN, así que necesitan conexión a internet.
+      </p>
+    </div>
+
+    <div class="vista-previa" id="vista-previa" role="dialog" aria-modal="true" aria-label="Vista previa">
+      <div class="marco">
+        <button class="cerrar" id="cerrar-vista" aria-label="Cerrar vista previa">×</button>
+        <iframe id="marco-pantalla" title="Vista previa de la pantalla" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <script>
+      const vista = document.getElementById("vista-previa");
+      const marco = document.getElementById("marco-pantalla");
+
+      document.addEventListener("click", (evento) => {
+        const enlace = evento.target.closest('a[href^="pantallas/"]');
+        if (!enlace) return;
+        evento.preventDefault();
+        marco.src = enlace.getAttribute("href");
+        vista.classList.add("abierta");
+      });
+
+      const cerrar = () => {
+        vista.classList.remove("abierta");
+        marco.src = "about:blank";
+      };
+
+      document.getElementById("cerrar-vista").addEventListener("click", cerrar);
+      vista.addEventListener("click", (evento) => {
+        if (evento.target === vista) cerrar();
+      });
+      document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape" && vista.classList.contains("abierta")) cerrar();
+      });
+    </script>
+  </body>
+</html>

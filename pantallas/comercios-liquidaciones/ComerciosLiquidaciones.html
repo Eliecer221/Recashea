@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comercios — Historial de liquidaciones | Recashea</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-cyan': '#0E7490',
+        'on-brand-cyan': '#FFFFFF',
+        'brand-blue': '#1D4ED8',
+        'on-brand-blue': '#FFFFFF',
+        'success': '#137A3E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCF5E5',
+        'on-success-container': '#0B4F27',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D1',
+        'on-warning-container': '#6B3E00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-surface': '#F4F8FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF1F5',
+        'light-surface-container': '#E0EBF0',
+        'light-surface-container-high': '#D5E2EA',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#DCE6EC',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F4F8FA',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#082F49',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#E0F2FE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-surface': '#0B1319',
+        'dark-surface-container-lowest': '#111C24',
+        'dark-surface-container-low': '#16242E',
+        'dark-surface-container': '#1C2D39',
+        'dark-surface-container-high': '#233644',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#263845',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Lexend"', 'sans-serif'],
+        'headline': ['"Lexend"', 'sans-serif'],
+        'title': ['"Lexend"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Lexend:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] bg-light-surface flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../comercios-app/ComerciosApp.html" aria-label="Volver al panel de tienda" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-full hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Liquidaciones</span>
+      <div class="w-10"></div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Total Disbursed Summary Card -->
+      <article class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-brand-cyan">Total distribuido (mes)</span>
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-light-inverse-surface/35 text-on-brand-cyan rounded-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Cuenta Madre</span>
+          </span>
+        </div>
+        <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-brand-cyan tabular-nums">$8,940.50</p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-brand-cyan break-all">
+          Origen: eliecerdepablos@gmail.com
+        </p>
+      </article>
+
+      <!-- Filter Chips -->
+      <section aria-label="Filtrar liquidaciones" class="flex items-center gap-gutter-sm">
+        <button type="button" data-filter="all" class="filter-chip px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-sm">
+          Todas (4)
+        </button>
+        <button type="button" data-filter="liquidado" class="filter-chip px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          Liquidadas
+        </button>
+        <button type="button" data-filter="corte" class="filter-chip px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          En corte
+        </button>
+      </section>
+
+      <!-- Settlements List -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Movimientos de distribución</h2>
+
+        <div id="settlements-container" class="flex flex-col gap-gutter-md">
+          <article data-status="corte" class="settlement-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Corte #LQ-1402 · Hoy</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-full">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">En corte</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financiado bruto: $888.00 · Com. 6%: -$53.28</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">$834.72</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Cuenta destino: BDV ••7104 · ElectroHogar</span>
+          </article>
+
+          <article data-status="liquidado" class="settlement-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Corte #LQ-1401 · 13 dic</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-full">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Liquidado</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financiado bruto: $2,100.00 · Com. 6%: -$126.00</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">$1,974.00</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Ref. #8849201 · Desde eliecerdepablos@gmail.com</span>
+          </article>
+
+          <article data-status="liquidado" class="settlement-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Corte #LQ-1400 · 12 dic</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-full">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Liquidado</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financiado bruto: $3,400.00 · Com. 6%: -$204.00</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">$3,196.00</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Ref. #8848112 · Desde eliecerdepablos@gmail.com</span>
+          </article>
+
+          <article data-status="liquidado" class="settlement-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Corte #LQ-1399 · 11 dic</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-full">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Liquidado</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financiado bruto: $3,122.87 · Com. 6%: -$187.37</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">$2,935.50</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Ref. #8847004 · Desde eliecerdepablos@gmail.com</span>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegación de comercios" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <ul class="max-w-md mx-auto grid grid-cols-3 py-gutter-sm px-gutter-sm">
+        <li>
+          <a href="../comercios-app/ComerciosApp.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Panel</span>
+          </a>
+        </li>
+        <li>
+          <a href="#liquidaciones" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Liquidaciones</span>
+          </a>
+        </li>
+        <li>
+          <a href="../comercios-registro/ComerciosRegistro.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_business</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Alta tienda</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const items = document.querySelectorAll('.settlement-item');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            c.classList.remove('bg-brand-blue', 'text-on-brand-blue');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          });
+          chip.classList.add('bg-brand-blue', 'text-on-brand-blue');
+          chip.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          const filter = chip.dataset.filter;
+          items.forEach((item) => {
+            item.hidden = filter !== 'all' && item.dataset.status !== filter;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+<a href="../../index.html" class="rc-volver" aria-label="Volver al índice del prototipo" title="Volver al índice">☰</a>
+<style>
+  .rc-volver{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:9999;width:34px;height:44px;border-radius:12px;background:rgba(14,116,144,.92);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px rgba(15,23,42,.22);font-size:15px;font-family:system-ui,sans-serif;opacity:.9}
+  .rc-volver:hover{opacity:1;background:#0b5f77}
+</style>
+<script>if(window.self!==window.top){var rcBoton=document.querySelector('.rc-volver');if(rcBoton){rcBoton.remove();}}</script>
+</body></html>
