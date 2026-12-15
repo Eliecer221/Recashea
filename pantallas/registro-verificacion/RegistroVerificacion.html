@@ -1,155 +1,144 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registro — Verificación KYC | Recashea</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="../../assets/design/tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Lexend:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-
-  <div class="min-h-[884px] bg-light-surface flex flex-col max-w-md mx-auto pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
-
-    <!-- Contextual Header -->
-    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
-      <a href="../inicio-efectivo/InicioEfectivo.html" aria-label="Volver al inicio" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-full hover:bg-light-surface-container-low">
-        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
-      </a>
-      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Paso 1 de 3</span>
-      <div class="w-10"></div>
-    </header>
-
-    <!-- Progress Bar -->
-    <div class="px-page-margin pb-gutter-lg">
-      <div class="w-full h-1.5 bg-light-surface-container rounded-full overflow-hidden">
-        <div class="h-full bg-brand-cyan rounded-full w-1/3"></div>
-      </div>
-    </div>
-
-    <!-- Main Content -->
-    <main class="px-page-margin flex flex-col gap-gutter-xl flex-1">
-
-      <div class="flex flex-col gap-gutter-xs">
-        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Verifica tu identidad</h1>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-          Validamos tu cédula y biometría para habilitar tu firma electrónica con validez legal.
-        </p>
-      </div>
-
-      <!-- Personal ID Form -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="doc-id" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Cédula de identidad</label>
-          <input id="doc-id" type="text" value="V-24.819.302" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-sm">
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="full-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Nombre completo según cédula</label>
-          <input id="full-name" type="text" value="Alejandro José Mendoza Rivas" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="phone-num" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Teléfono asociado a Pago Móvil</label>
-          <input id="phone-num" type="tel" value="0414-821-4902" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-sm">
-        </div>
-      </section>
-
-      <!-- Document & Biometric Seal Capture -->
-      <section class="flex flex-col gap-gutter-md">
-        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sello biométrico y firma electrónica</h2>
-
-        <div class="grid grid-cols-1 gap-gutter-md">
-          <button type="button" class="bio-step bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
-              </span>
-              <div class="flex flex-col">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cédula de identidad</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Foto nítida frente y reverso</span>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
-          </button>
-
-          <button type="button" class="bio-step bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">face</span>
-              </span>
-              <div class="flex flex-col">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Rostro biométrico</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prueba de vida en tiempo real</span>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
-          </button>
-
-          <button type="button" class="bio-step bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fingerprint</span>
-              </span>
-              <div class="flex flex-col">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Huella dactilar</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Registro biométrico del dedo índice</span>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
-          </button>
-
-          <button type="button" class="bio-step bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera_front</span>
-              </span>
-              <div class="flex flex-col">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Selfie sosteniendo tu celular</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Foto tuya sosteniendo el equipo y cédula</span>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
-          </button>
-        </div>
-
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
-          Tu rostro, cédula, huella dactilar y selfie sosteniendo tu celular quedan grabados como parte de tu firma electrónica legal (LSMDFE) para respaldar el cobro de tu financiamiento.
-        </p>
-      </section>
-
-      <!-- Continue CTA -->
-      <div class="mt-auto pt-gutter-md">
-        <a href="../garantias-afiliacion/GarantiasAfiliacion.html" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change hover:bg-light-inverse-surface">
-          <span data-design-text-token="label-lg">Continuar a garantías y afiliación</span>
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro — Verificación KYC</title>
+    <meta name="description" content="Paso 1: identidad y sello biométrico del usuario." />
+    <meta name="theme-color" content="#0E7490" />
+    <link rel="icon" href="../../images/recashea_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../../assets/design/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../../assets/design/tokens.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col relative">
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../../index.html" class="w-10 h-10 rounded-full bg-light-surface-container grid place-items-center shrink-0" aria-label="Volver">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">arrow_back</span>
         </a>
+        <div class="flex flex-col min-w-0 leading-none">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">recashea</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-blue">Paso 1 de 3</span>
+        </div>
+        </div>
+
+      </header>
+      <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg grow pb-32">
+      <section class="bg-light-surface-container text-light-on-surface border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Paso 1 de 3 · Identidad</span>
+        </div>
+        <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">Verifica tu identidad</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Validamos tu cédula y biometría para habilitar tu firma electrónica con validez legal.</span>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Datos personales
+          </h2>        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cédula de identidad</span>
+          <input id="cedula-de-identidad" type="text" value="V-24.819.302" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
+
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nombre completo según cédula</span>
+          <input id="nombre-completo-según-cedula" type="text" value="Alejandro Mendoza" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
+
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Teléfono asociado a Pago Móvil</span>
+          <input id="telefono-asociado-a-pago-movil" type="tel" value="0414-555-0192" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
+
+        </label>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Sello biométrico y firma electrónica
+          </h2>          <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-full shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2 de 4</span>
+          </span>        </div>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-success-container text-on-success-container grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cédula de identidad</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Foto nítida frente y reverso</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Capturada</span>
+              
+            </div>
+            
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-success-container text-on-success-container grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">face</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rostro biométrico</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prueba de vida en tiempo real</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verificada</span>
+              
+            </div>
+            
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-brand-blue grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fingerprint</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Huella dactilar</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Registro del dedo índice</span>
+              
+              
+            </div>
+            
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera_front</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Selfie sosteniendo tu celular</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Foto tuya con el equipo y la cédula</span>
+              
+              
+            </div>
+            
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+      </section>
+      <div class="bg-light-surface-container-low text-light-on-surface-variant rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">Tu rostro, cédula, huella y selfie quedan grabados como parte de tu firma electrónica legal (LSMDFE) para respaldar el cobro de tu financiamiento.</p>
       </div>
+        <button type="button" id="btn-continuar" class="bg-light-primary text-light-on-primary hover:bg-brand-cyan inline-flex items-center justify-center gap-gutter-sm font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change ">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span>Continuar a garantías y afiliación</span>
+        </button>
+      </main>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-gutter-md pb-gutter-lg">
+        Prototipo con datos ficticios. No constituye oferta de crédito ni asesoría legal.
+      </p>
+    </div>
+    <a href="../../index.html" class="rc-volver fixed bottom-24 right-4 z-40 w-11 h-11 rounded-full bg-light-inverse-surface text-light-inverse-on-surface grid place-items-center shadow-lg hover:bg-brand-cyan transition-colors duration-state-change" aria-label="Volver al índice de pantallas" title="Volver al índice">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+    </a>
 
-    </main>
-
-  </div>
-
-
-
-<a href="../../index.html" class="rc-volver" aria-label="Volver al índice del prototipo" title="Volver al índice">☰</a>
-<style>
-  .rc-volver{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:9999;width:34px;height:44px;border-radius:12px;background:rgba(14,116,144,.92);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px rgba(15,23,42,.22);font-size:15px;font-family:system-ui,sans-serif;opacity:.9}
-  .rc-volver:hover{opacity:1;background:#0b5f77}
-</style>
-<script>if(window.self!==window.top){var rcBoton=document.querySelector('.rc-volver');if(rcBoton){rcBoton.remove();}}</script>
-</body></html>
+    <script>
+      document.getElementById('btn-continuar').addEventListener('click', function () {
+        window.location.href = '../../pantallas/garantias-afiliacion/GarantiasAfiliacion.html';
+      });
+    </script>
+  </body>
+</html>

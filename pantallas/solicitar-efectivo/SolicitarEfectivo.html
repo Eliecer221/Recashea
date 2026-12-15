@@ -1,219 +1,198 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Efectivo — Solicitar préstamo | Recashea</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="../../assets/design/tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Lexend:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-
-  <div class="min-h-[884px] bg-light-surface flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
-
-    <!-- Top App Header -->
-    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
-      <div class="flex items-center gap-gutter-sm">
-        <div class="w-9 h-9 rounded-full bg-brand-cyan text-on-brand-cyan flex items-center justify-center font-headline text-title-md">
-          <span data-design-text-token="title-md">R</span>
-        </div>
-        <div class="flex flex-col">
-          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-none">recashea</span>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Efectivo — Solicitar préstamo</title>
+    <meta name="description" content="Simulador de monto, plan de cuotas y confirmación del desembolso." />
+    <meta name="theme-color" content="#0E7490" />
+    <link rel="icon" href="../../images/recashea_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../../assets/design/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../../assets/design/tokens.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col relative">
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+        <img src="../../images/recashea_logo.png" alt="Logo Recashea" class="w-9 h-9 rounded-lg object-cover shrink-0" />
+        <div class="flex flex-col min-w-0 leading-tight">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hola, Alejandro</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Solicitar efectivo</span>
         </div>
-      </div>
-
-      <div class="relative">
-        <!-- COMPONENT: button-icon -->
-        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </div>
+        <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container grid place-items-center relative" aria-label="Notificaciones">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
         </button>
-        <!-- COMPONENT: badge-dot -->
-        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Tienes notificaciones nuevas" class="absolute top-0 right-0 inline-block w-2.5 h-2.5 bg-error rounded-full border-2 border-light-surface"></span>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="px-page-margin flex flex-col gap-gutter-xl">
-
-      <div class="flex flex-col gap-gutter-xs">
-        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Solicitar efectivo</h1>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-          Disponible para retiro inmediato: <span class="tabular-nums font-semibold text-light-on-surface">$250.00</span>
-        </p>
-      </div>
-
-      <!-- Amount Selector Card -->
-      <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-brand-cyan">Monto a recibir hoy</span>
-          <span class="inline-flex items-center gap-gutter-xs bg-light-inverse-surface/35 text-on-brand-cyan px-gutter-sm py-gutter-xs rounded-full">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">0% interés</span>
+      </header>
+      <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg grow pb-32">
+      <section class="bg-light-surface-container text-light-on-surface border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Disponible para retiro inmediato</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-high text-light-on-surface rounded-full shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">0 % interés</span>
           </span>
         </div>
-
-        <p id="selected-amount-display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-brand-cyan tabular-nums">$150.00</p>
-
-        <div class="grid grid-cols-4 gap-gutter-sm">
-          <button type="button" data-amount="50" class="loan-chip py-gutter-sm rounded-full bg-light-inverse-surface/35 text-on-brand-cyan font-label text-label-lg tabular-nums">$50</button>
-          <button type="button" data-amount="100" class="loan-chip py-gutter-sm rounded-full bg-light-inverse-surface/35 text-on-brand-cyan font-label text-label-lg tabular-nums">$100</button>
-          <button type="button" data-amount="150" class="loan-chip py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg tabular-nums">$150</button>
-          <button type="button" data-amount="250" class="loan-chip py-gutter-sm rounded-full bg-light-inverse-surface/35 text-on-brand-cyan font-label text-label-lg tabular-nums">$250</button>
-        </div>
+        <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">$250.00</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Acreditación vía Pago Móvil en menos de 2 minutos</span>
       </section>
-
-      <!-- Installment Plan -->
-      <section class="flex flex-col gap-gutter-md">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Plan de 3 cuotas iguales</h2>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cada 14 días</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Monto a recibir hoy
+          </h2>        </div>
+        <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Montos disponibles">
+          <button type="button" data-monto="50" class="monto px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface-variant">$50</button>
+          <button type="button" data-monto="100" class="monto px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface-variant">$100</button>
+          <button type="button" data-monto="150" class="monto px-gutter-lg py-gutter-sm rounded-full border border-brand-cyan bg-light-surface-container font-label text-label-lg text-brand-cyan" aria-pressed="true">$150</button>
+          <button type="button" data-monto="250" class="monto px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface-variant">$250</button>
         </div>
-
-        <!-- COMPONENT: list-two-line -->
-        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
-          <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-            <div class="flex flex-col">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cuota 1</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">28 de diciembre</span>
-            </div>
-            <span data-design-text-token="title-md" class="quota-value font-title text-title-md text-light-on-surface tabular-nums">$50.00</span>
-          </li>
-          <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-            <div class="flex flex-col">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cuota 2</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">11 de enero</span>
-            </div>
-            <span data-design-text-token="title-md" class="quota-value font-title text-title-md text-light-on-surface tabular-nums">$50.00</span>
-          </li>
-          <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-            <div class="flex flex-col">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cuota 3</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">25 de enero</span>
-            </div>
-            <span data-design-text-token="title-md" class="quota-value font-title text-title-md text-light-on-surface tabular-nums">$50.00</span>
-          </li>
-        </ul>
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Monto seleccionado</span>
+          <span id="monto-valor" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">$150.00</span>
+        </div>
       </section>
-
-      <!-- Destination Bank Account -->
-      <section class="flex flex-col gap-gutter-md">
-        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cuenta de depósito</h2>
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-md">
-            <span class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Plan de 3 cuotas iguales
+          </h2>          <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Cada 14 días</span>
+          </span>        </div>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
             </span>
-            <div class="flex flex-col">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Banco de Venezuela ••4821</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Acreditación inmediata vía Pago Móvil</span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cuota 1</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">28 de diciembre</span>
+              
+              
             </div>
-          </div>
-          <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
-        </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0"><span class="cuota-valor">$50.00</span></span>
+            
+          </article>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cuota 2</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">11 de enero</span>
+              
+              
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0"><span class="cuota-valor">$50.00</span></span>
+            
+          </article>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cuota 3</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">25 de enero</span>
+              
+              
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0"><span class="cuota-valor">$50.00</span></span>
+            
+          </article>
       </section>
-
-      <!-- Primary Submit CTA -->
-      <div class="flex flex-col gap-gutter-sm">
-        <!-- COMPONENT: button-primary -->
-        <button id="submit-loan-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change hover:bg-light-inverse-surface active:scale-95">
-          <span data-design-text-token="label-lg">Confirmar depósito de $150.00</span>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Cuenta de depósito
+          </h2>        </div>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-success-container text-on-success-container grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Banco de Venezuela ••4821</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pago Móvil activo · titular Alejandro Mendoza</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verificada</span>
+              
+            </div>
+            
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+      </section>
+        <button type="button" id="btn-confirmar" class="bg-light-primary text-light-on-primary hover:bg-brand-cyan inline-flex items-center justify-center gap-gutter-sm font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change ">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span>Confirmar depósito de $150.00</span>
         </button>
-        <p id="loan-feedback" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-success text-center">
-          Solicitud enviada. Recibirás tu depósito en menos de 2 minutos.
-        </p>
+      <div id="feedback" class="bg-success-container text-on-success-container rounded-lg p-gutter-md flex items-start gap-gutter-sm hidden">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">Solicitud enviada. Recibirás tu depósito en menos de 2 minutos.</p>
       </div>
-
-    </main>
-
-    <!-- Bottom Navigation Bar -->
-    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
-      <ul class="max-w-md mx-auto grid grid-cols-4 py-gutter-sm px-gutter-sm">
-        <li>
-          <a href="../inicio-efectivo/InicioEfectivo.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+      </main>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-gutter-md pb-gutter-lg">
+        Prototipo con datos ficticios. No constituye oferta de crédito ni asesoría legal.
+      </p>
+    </div>
+    <a href="../../index.html" class="rc-volver fixed bottom-24 right-4 z-40 w-11 h-11 rounded-full bg-light-inverse-surface text-light-inverse-on-surface grid place-items-center shadow-lg hover:bg-brand-cyan transition-colors duration-state-change" aria-label="Volver al índice de pantallas" title="Volver al índice">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+    </a>
+      <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest/95 backdrop-blur border-t border-light-outline-variant flex justify-around px-gutter-sm py-gutter-sm z-30">
+        <a href="../../pantallas/inicio-efectivo/InicioEfectivo.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
-          </a>
-        </li>
-        <li>
-          <a href="#efectivo" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-on-surface">
-            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">payments</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">Efectivo</span>
-          </a>
-        </li>
-        <li class="relative">
-          <a href="../pagos-cuotas/PagosCuotas.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">Pagos</span>
-          </a>
-          <!-- COMPONENT: badge-numeric -->
-          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="1 cuota pendiente" class="absolute top-0 right-4 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs bg-light-surface-container text-light-on-surface rounded-full tabular-nums">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">1</span>
           </span>
-        </li>
-        <li>
-          <a href="../perfil-nivel/PerfilNivel.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+        </a>
+        <a href="../../pantallas/solicitar-efectivo/SolicitarEfectivo.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-brand-blue">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Efectivo</span>
+        </a>
+        <a href="../../pantallas/pagos-cuotas/PagosCuotas.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span><span class="absolute -top-0.5 -right-1 w-1.5 h-1.5 rounded-full bg-error"></span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Pagos</span>
+        </a>
+        <a href="../../pantallas/perfil-nivel/PerfilNivel.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-  </div>
-
-  <script>
-    (function () {
-      var chips = document.querySelectorAll('.loan-chip');
-      var display = document.getElementById('selected-amount-display');
-      var quotas = document.querySelectorAll('.quota-value');
-      var submitBtn = document.getElementById('submit-loan-btn');
-      var feedback = document.getElementById('loan-feedback');
-
-      chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var amt = Number(chip.getAttribute('data-amount'));
-          chips.forEach(function (c) {
-            c.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
-            c.classList.add('bg-light-inverse-surface/35', 'text-on-brand-cyan');
-          });
-          chip.classList.remove('bg-light-inverse-surface/35', 'text-on-brand-cyan');
-          chip.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
-          display.textContent = '$' + amt.toFixed(2);
-          var q = (amt / 3).toFixed(2);
-          quotas.forEach(function (el) { el.textContent = '$' + q; });
-          submitBtn.querySelector('span[data-design-text-token]').textContent = 'Confirmar depósito de $' + amt.toFixed(2);
-          feedback.hidden = true;
-        });
-      });
-
-      if (submitBtn) {
-        submitBtn.addEventListener('click', function () {
-          feedback.hidden = false;
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+        </a>
+      </nav>
+    <script>
+      var montos = document.querySelectorAll('.monto');
+      var valor = document.getElementById('monto-valor');
+      var boton = document.getElementById('btn-confirmar');
+      var actual = 150;
+      function pintar() {
+        valor.textContent = '$' + actual.toFixed(2);
+        boton.querySelector('span:last-child').textContent = 'Confirmar depósito de $' + actual.toFixed(2);
+        Array.prototype.forEach.call(document.querySelectorAll('.cuota-valor'), function (cuota) {
+          cuota.textContent = '$' + (actual / 3).toFixed(2);
         });
       }
-    })();
-  </script>
-
-
-<a href="../../index.html" class="rc-volver" aria-label="Volver al índice del prototipo" title="Volver al índice">☰</a>
-<style>
-  .rc-volver{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:9999;width:34px;height:44px;border-radius:12px;background:rgba(14,116,144,.92);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px rgba(15,23,42,.22);font-size:15px;font-family:system-ui,sans-serif;opacity:.9}
-  .rc-volver:hover{opacity:1;background:#0b5f77}
-</style>
-<script>if(window.self!==window.top){var rcBoton=document.querySelector('.rc-volver');if(rcBoton){rcBoton.remove();}}</script>
-</body></html>
+      Array.prototype.forEach.call(montos, function (chip) {
+        chip.addEventListener('click', function () {
+          Array.prototype.forEach.call(montos, function (otro) {
+            otro.className = 'monto px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface-variant';
+            otro.removeAttribute('aria-pressed');
+          });
+          chip.className = 'monto px-gutter-lg py-gutter-sm rounded-full border border-brand-cyan bg-light-surface-container font-label text-label-lg text-brand-cyan';
+          chip.setAttribute('aria-pressed', 'true');
+          actual = Number(chip.dataset.monto);
+          pintar();
+        });
+      });
+      boton.addEventListener('click', function () {
+        document.getElementById('feedback').classList.remove('hidden');
+      });
+    </script>
+  </body>
+</html>

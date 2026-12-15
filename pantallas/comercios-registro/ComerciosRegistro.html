@@ -1,160 +1,138 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comercios — Alta de tienda aliada | Recashea</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="../../assets/design/tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Lexend:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comercios — Alta de tienda aliada</title>
+    <meta name="description" content="Formulario de afiliación del comercio con datos fiscales y bancarios." />
+    <meta name="theme-color" content="#0E7490" />
+    <link rel="icon" href="../../images/recashea_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../../assets/design/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../../assets/design/tokens.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col relative">
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../../index.html" class="w-10 h-10 rounded-full bg-light-surface-container grid place-items-center shrink-0" aria-label="Volver">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0 leading-none">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">recashea</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-blue">Alta de tienda</span>
+        </div>
+        </div>
 
-  <div class="min-h-[884px] bg-light-surface flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
-
-    <!-- Header -->
-    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
-      <a href="../comercios-app/ComerciosApp.html" aria-label="Volver al panel de tienda" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-full hover:bg-light-surface-container-low">
-        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
-      </a>
-      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Alta de tienda aliada</span>
-      <div class="w-10"></div>
-    </header>
-
-    <main class="px-page-margin flex flex-col gap-gutter-xl">
-
-      <div class="flex flex-col gap-gutter-xs">
-        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Afilia tu comercio</h1>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-          Recibe liquidaciones automáticas desde la Cuenta Recashea bajo separación fiscal SENIAT y blindaje SUNDDE.
-        </p>
-      </div>
-
-      <!-- Store Registration Form -->
+      </header>
+      <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg grow pb-32">
+      <section class="bg-light-surface-container text-light-on-surface border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Alta de tienda aliada</span>
+        </div>
+        <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">Afilia tu comercio</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recibe liquidaciones automáticas desde la Cuenta Recashea, con separación fiscal SENIAT y blindaje SUNDDE.</span>
+      </section>
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="store-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Razón social o nombre comercial</label>
-          <input id="store-name" type="text" value="Inversiones TecnoCentro C.A." class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">
-        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Datos del comercio
+          </h2>        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Razón social o nombre comercial</span>
+          <input id="razon-social-o-nombre-comercial" type="text" value="ElectroHogar Express, C.A." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
 
-        <div class="grid grid-cols-2 gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="store-rif" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">RIF (SENIAT)</label>
-            <input id="store-rif" type="text" value="J-50192837-4" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-sm">
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="store-cat" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Rubro</label>
-            <select id="store-cat" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">
-              <option value="Electrodomésticos" selected>Electrodomésticos</option>
-              <option value="Calzado y ropa">Calzado y ropa</option>
-              <option value="Tecnología">Tecnología</option>
-              <option value="Repuestos">Repuestos</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="store-rep" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Representante legal y cédula</label>
-          <input id="store-rep" type="text" value="Luis Alberto Gómez · V-15.409.211" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="store-bank" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Cuenta bancaria receptora (liquidación)</label>
-          <input id="store-bank" type="text" value="0102-0552-21-0008491023 · Banco de Venezuela" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-sm">
-        </div>
-      </section>
-
-      <!-- Master Account & Legal Compliance Card -->
-      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-[18px] text-brand-cyan shrink-0" aria-hidden="true">verified_user</span>
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Convenio de distribución y blindaje</h2>
-        </div>
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-          Las ventas financiadas se liquidan desde la Cuenta Madre oficial (eliecerdepablos@gmail.com) descontando el 6% de comisión tecnológica. El comercio emite su propia factura fiscal SENIAT del 100% y asume total indemnidad frente a SUNDDE y terceros.
-        </p>
-      </section>
-
-      <!-- Consent & Submit -->
-      <section class="flex flex-col gap-gutter-md">
-        <label class="flex items-start gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg cursor-pointer">
-          <input id="merchant-consent" type="checkbox" class="mt-0.5 rounded border-light-outline text-light-primary focus:ring-light-primary">
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
-            Acepto el Convenio de Afiliación Comercial, separación tributaria SENIAT e indemnidad frente a SUNDDE y terceros.
-          </span>
         </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RIF (SENIAT)</span>
+          <input id="rif-seniat" type="text" value="J-41209844-1" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
 
-        <button id="btn-register-store" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change hover:bg-brand-cyan">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_business</span>
-          <span data-design-text-token="label-lg">Activar tienda en Recashea</span>
-        </button>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rubro</span>
+          <select id="rubro" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm">
+            <option>Electrodomésticos</option>
+            <option>Calzado y ropa</option>
+            <option>Tecnología</option>
+            <option>Repuestos</option>
+          </select>
 
-        <p id="store-feedback" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-success text-center">
-          Solicitud registrada. Tu comercio quedó vinculado a la Cuenta Madre eliecerdepablos@gmail.com.
-        </p>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Representante legal y cédula</span>
+          <input id="representante-legal-y-cedula" type="text" value="Luis Pérez · V-14.208.774" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
+
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cuenta bancaria receptora</span>
+          <input id="cuenta-bancaria-receptora" type="text" value="BDV ••7104" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
+
+        </label>
       </section>
-
-    </main>
-
-    <!-- Bottom Navigation -->
-    <nav aria-label="Navegación de comercios" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
-      <ul class="max-w-md mx-auto grid grid-cols-3 py-gutter-sm px-gutter-sm">
-        <li>
-          <a href="../comercios-app/ComerciosApp.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+      <div class="bg-light-surface-container-low text-light-on-surface-variant rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">Las ventas financiadas se liquidan desde la Cuenta Madre oficial descontando el 6 % de comisión tecnológica. El comercio emite su factura fiscal del 100 % y asume indemnidad frente a SUNDDE y terceros.</p>
+      </div>
+      <label class="flex items-start gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
+        <input id="acepto" type="checkbox" class="mt-1 rounded border-light-outline text-brand-blue focus:ring-brand-blue" />
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Acepto el Convenio de Afiliación Comercial, la separación tributaria SENIAT y la indemnidad frente a SUNDDE y terceros.
+        </span>
+      </label>
+        <button type="button" id="btn-activar" class="bg-light-primary text-light-on-primary hover:bg-brand-cyan inline-flex items-center justify-center gap-gutter-sm font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change ">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_business</span>
+          <span>Activar tienda en Recashea</span>
+        </button>
+      <div id="feedback" class="bg-success-container text-on-success-container rounded-lg p-gutter-md flex items-start gap-gutter-sm hidden">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">Solicitud registrada. Tu comercio queda en revisión y recibirás el QR de cobro al aprobarse.</p>
+      </div>
+      </main>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-gutter-md pb-gutter-lg">
+        Prototipo con datos ficticios. No constituye oferta de crédito ni asesoría legal.
+      </p>
+    </div>
+    <a href="../../index.html" class="rc-volver fixed bottom-24 right-4 z-40 w-11 h-11 rounded-full bg-light-inverse-surface text-light-inverse-on-surface grid place-items-center shadow-lg hover:bg-brand-cyan transition-colors duration-state-change" aria-label="Volver al índice de pantallas" title="Volver al índice">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+    </a>
+      <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest/95 backdrop-blur border-t border-light-outline-variant flex justify-around px-gutter-sm py-gutter-sm z-30">
+        <a href="../../pantallas/comercios-app/ComerciosApp.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">Panel</span>
-          </a>
-        </li>
-        <li>
-          <a href="../comercios-liquidaciones/ComerciosLiquidaciones.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Panel</span>
+        </a>
+        <a href="../../pantallas/comercios-liquidaciones/ComerciosLiquidaciones.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">Liquidaciones</span>
-          </a>
-        </li>
-        <li>
-          <a href="#alta" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-on-surface">
-            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_business</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">Alta tienda</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-  </div>
-
-  <script>
-    (function () {
-      const btn = document.getElementById('btn-register-store');
-      const checkbox = document.getElementById('merchant-consent');
-      const feedback = document.getElementById('store-feedback');
-      if (btn) {
-        btn.addEventListener('click', () => {
-          if (checkbox && !checkbox.checked) checkbox.checked = true;
-          feedback.hidden = false;
-        });
-      }
-    })();
-  </script>
-
-
-
-<a href="../../index.html" class="rc-volver" aria-label="Volver al índice del prototipo" title="Volver al índice">☰</a>
-<style>
-  .rc-volver{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:9999;width:34px;height:44px;border-radius:12px;background:rgba(14,116,144,.92);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px rgba(15,23,42,.22);font-size:15px;font-family:system-ui,sans-serif;opacity:.9}
-  .rc-volver:hover{opacity:1;background:#0b5f77}
-</style>
-<script>if(window.self!==window.top){var rcBoton=document.querySelector('.rc-volver');if(rcBoton){rcBoton.remove();}}</script>
-</body></html>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Liquidaciones</span>
+        </a>
+        <a href="../../pantallas/comercios-registro/ComerciosRegistro.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-brand-blue">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_business</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Alta</span>
+        </a>
+        <a href="../../pantallas/socios-franquicia/SociosFranquicia.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">workspace_premium</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Socios</span>
+        </a>
+      </nav>
+    <script>
+      document.getElementById('btn-activar').addEventListener('click', function () {
+        if (!document.getElementById('acepto').checked) {
+          document.getElementById('acepto').focus();
+          return;
+        }
+        document.getElementById('feedback').classList.remove('hidden');
+      });
+    </script>
+  </body>
+</html>
