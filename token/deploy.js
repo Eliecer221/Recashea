@@ -21,7 +21,7 @@
 
   const DEFAULTS = {
     inicial: "1000000",
-    halving: "365",
+    halving: "1825",
     factor: "0.001",
     "tope-anual": "100000",
     "tope-cobro": "1000",

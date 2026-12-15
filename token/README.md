@@ -6,6 +6,11 @@ usuario desde su propia wallet con un enlace; el servidor nunca ve claves privad
 **Uso cerrado:** RCSHEA no se vende ni se cambia por dinero. Sirve para dos cosas y solo dos:
 pagar la deuda del usuario en Recashea y comprar en tiendas afiliadas. Cada uso quema el token.
 
+## Lanzamiento
+
+La lista de comprobación completa, con los valores recomendados y la decisión pendiente entre
+V1 y V2, está en `lanzamiento.md`.
+
 ## Despliegue actual (Polygon 137)
 
 | Contrato | Dirección |

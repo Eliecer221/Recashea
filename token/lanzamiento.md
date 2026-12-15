@@ -1,0 +1,90 @@
+# Lanzamiento de RCSHEA
+
+## Estado real
+
+| Pieza | Estado |
+| --- | --- |
+| Token V1 en Polygon | Desplegado y verificado en Polygonscan y Sourcify |
+| Registro de validación | Desplegado y verificado, sin atestaciones |
+| Contrato V2 (guardias) | Compilado y probado, **sin desplegar** |
+| Documentación legal por país | Publicada, 27 países |
+| Páginas de despliegue y validación | Publicadas y probadas |
+
+Lo único que falta para lanzar es firmar. Este documento deja el resto hecho.
+
+## Decisión previa, y es tuya
+
+Desplegar V2 crea **un segundo token con el mismo nombre y el mismo símbolo** que el que ya
+existe. El V1 no se puede apagar: su fondo de 1.000.000 sigue en el contrato, y aunque nadie
+pueda cobrarlo sin un vale firmado por ti, el contrato existe y el ticker se repite.
+
+Dos caminos:
+
+1. **Quedarse en V1** (recomendado si el token es de uso cerrado). No hay mercado, no hay
+   ballenas que bloquear, y las guardias de V2 no se usan nunca. Un solo RCSHEA, una sola
+   dirección, cero confusión.
+2. **Pasar a V2** (solo si vas a abrir comercio). Entonces V1 queda declarado obsoleto, no se
+   firma ningún vale del V1, y V2 es el token oficial desde el primer día. Los guardias y el
+   bloqueo de 20 años empiezan a tener sentido porque hay compradores.
+
+Mezclar los dos, usando V1 y V2 a la vez, es lo único que no funciona.
+
+## Lanzamiento en V2, paso a paso
+
+Valores ya cargados en `deploy.html`:
+
+| Parámetro | Valor | Por qué |
+| --- | --- | --- |
+| Red | Polygon (137) | Producción |
+| Versión | V2 | Guardias activas |
+| Suministro inicial | 1.000.000 | Fondo de recompensas completo |
+| Halving | 1.825 días | Reparte el 92 % del fondo en 20 años |
+| Recompensa por unidad | 0,001 | Sin cambios |
+| Tope anual | 100.000 | Sin cambios |
+| Tope por cobro | 1.000 | Sin cambios |
+| Espera entre cobros | 60 s | Sin cambios |
+| Firmante del oráculo | tu wallet | Se puede cambiar después |
+
+Guardias que quedan activas en V2 sin tocar nada:
+
+- 0,5 % por operación (5.000 RCSHEA).
+- 2 % por cartera (20.000 RCSHEA).
+- 60 s entre compras por dirección.
+- Compradores con código rechazados.
+- Comercio cerrado hasta `openTrading`.
+- **Lo comprado queda bloqueado 20 años para vender.** Solo puede pagar deuda o compras.
+
+1. Abre `deploy.html`, conecta la wallet `0xb8AE…54fc`.
+2. Confirma que dice Polygon 137 y V2.
+3. Pulsa "Desplegar Recashea Coin" y firma.
+4. Verifica el código:
+
+```bash
+ADDRESS=0x... ARTIFACT=TokenV2.json CONTRACT=contracts/RecasheaCoinV2.sol:RecasheaCoinV2 \
+POLYGON_API_KEY=$Apikeypolygon node scripts/verify-sources.js
+```
+
+5. Comprueba los guardias con `scripts/verify.js` (`ARTIFACT=TokenV2.json`).
+6. No llames a `openTrading` hasta que exista un comprador real y un par de liquidez.
+7. Anota la dirección en `deployment.json` y avísame: verifico, actualizo la página de
+   validación y dejo el registro apuntando al token nuevo.
+
+## Lo que no se puede hacer sin tu firma
+
+- Desplegar cualquier contrato.
+- Cambiar el tope anual del V1 (`setLimits`).
+- Registrar el token y los validadores en el registro.
+- Abrir el comercio.
+- Firmar atestaciones de instituciones.
+
+Yo puedo leer la cadena, compilar, probar, verificar en Polygonscan y Sourcify, y publicar la
+documentación. Firmar, no. Y no debería: una clave privada en manos de un agente es una clave
+comprometida, y el dueño del token quedaría sin control real sobre él.
+
+## Recomendación final
+
+Si el token no se va a vender, quédate en V1 y no despliegues nada más. Las ballenas no pueden
+comprar lo que no está a la venta, y el bloqueo de 20 años no protege de nada que no exista.
+
+Si vas a abrir comercio, despliega V2 con el perfil de 20 años y trátalo como el token oficial
+desde ese momento.
