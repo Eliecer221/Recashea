@@ -52,6 +52,7 @@ Mezclar los dos, usando V1 y V2 a la vez, es lo único que no funciona.
 | Agregar validadores y quórum | Dueño | Campos listos en la consola, sección 5 |
 | Atestaciones de validadores | Cada validador | Sin validadores todavía |
 | Abrir comercio | Dueño | Cerrado a propósito |
+| Apuntar el relé al V2 | Quien opera el relé | `CONTRACT_ADDRESS` y `CHAIN_ID=137` |
 
 El registro está vacío: no tiene anotado ni el V1 ni el V2. Anotar el V2 no lo valida; la
 validación aparece con dos atestaciones de validadores que no sean tú. Si te agregas a ti mismo y

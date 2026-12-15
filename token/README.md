@@ -23,6 +23,13 @@ V1 y V2, está en `lanzamiento.md`.
 Si una persona ya tenía una dirección guardada en su navegador, esa manda. El V1 sigue accesible
 pegando `0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c`.
 
+`config.json` también lleva los valores esperados del token. La página de validación y la consola
+comparan contra ellos, así que las dos no pueden decir cosas distintas.
+
+El relé de firmas firma para un contrato concreto: su `CONTRACT_ADDRESS` tiene que apuntar al
+token en uso y `CHAIN_ID=137`. Si se queda apuntando al V1, los cobros en el V2 revierten con
+`InvalidSignature`.
+
 ## Despliegue V2 (Polygon 137)
 
 | Dato | Valor |
