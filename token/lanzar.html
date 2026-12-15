@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recashea Coin — consola de lanzamiento</title>
+<meta name="description" content="Comprobación previa, despliegue y validación del token RCSHEA en Polygon." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/design/tailwind.config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<style>
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .mono { font-family: 'Spline Sans Mono', ui-monospace, monospace; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+
+<header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+  <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <a href="../index.html" class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-high" aria-label="Volver al índice">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-lg text-light-on-surface">Consola de lanzamiento</span>
+        <span class="text-body-sm text-light-on-surface-variant">RCSHEA · Polygon 137 · la wallet firma</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-gutter-sm">
+      <span id="estado-red" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Sin red</span>
+      <button id="btn-conectar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+        Conectar wallet
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+  <section class="bg-brand-blue text-on-brand-blue rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+    <h1 class="font-headline text-headline-lg">Todo listo. Falta tu firma.</h1>
+    <p class="text-body-md opacity-90">
+      Esta página comprueba lo que se puede comprobar antes de firmar, despliega el contrato y
+      valida en la cadena que las reglas quedaron como se acordaron. Si algo no coincide, lo dice
+      en rojo y no hay que seguir.
+    </p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">1. Comprobación previa</h2>
+      <span id="estado-pre" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Sin revisar</span>
+    </div>
+    <ul id="pre-lista" class="flex flex-col gap-gutter-xs text-body-sm text-light-on-surface-variant">
+      <li>Pulsa "Revisar" para calcular las comprobaciones.</li>
+    </ul>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button id="btn-revisar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span> Revisar
+      </button>
+    </div>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-md text-light-on-surface">2. Parámetros del lanzamiento</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md text-body-sm">
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Red</span><span class="mono">Polygon 137</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Suministro inicial</span><span class="mono">1.000.000</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Halving</span><span class="mono">1.825 días</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Recompensa por unidad</span><span class="mono">0,001</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Tope anual</span><span class="mono">100.000</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Tope por cobro</span><span class="mono">1.000</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Espera entre cobros</span><span class="mono">60 s</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Comercio</span><span class="mono">cerrado</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Máximo por cartera</span><span class="mono">2 % = 20.000</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Máximo por operación</span><span class="mono">0,5 % = 5.000</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Espera entre compras</span><span class="mono">60 s</span></div>
+      <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">Bloqueo de venta</span><span class="mono">20 años</span></div>
+    </div>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Lo comprado desde un par de liquidez queda bloqueado 20 años para vender. Solo podrá pagar
+      deuda o compras, que queman. Lo minado no se bloquea.
+    </p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">3. Firmar y desplegar</h2>
+      <span id="estado-deploy" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Pendiente</span>
+    </div>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Se despliega RecasheaCoinV2 con estos parámetros. La wallet queda como dueña, tesorería y
+      firmante del oráculo. Una sola transacción.
+    </p>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button id="btn-desplegar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span> Desplegar en Polygon
+      </button>
+    </div>
+    <div id="log" class="mono text-mono-sm bg-light-surface-container rounded-md p-gutter-md h-40 overflow-auto flex flex-col gap-[2px] text-light-on-surface-variant"></div>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">4. Validación en cadena</h2>
+      <span id="estado-val" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Sin validar</span>
+    </div>
+    <label class="flex flex-col gap-gutter-xs">
+      <span class="text-label-sm text-light-on-surface-variant">Dirección del token</span>
+      <input id="val-token" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+    </label>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button id="btn-validar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span> Validar
+      </button>
+    </div>
+    <div id="val-tabla" class="flex flex-col gap-[2px] mono text-mono-sm text-light-on-surface-variant">—</div>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+    <h2 class="font-headline text-headline-md text-light-on-surface">5. Después de desplegar</h2>
+    <p class="text-body-sm text-light-on-surface-variant">Publica el código para que cualquiera pueda leerlo:</p>
+    <pre class="mono text-mono-sm bg-light-surface-container rounded-md p-gutter-md overflow-auto">ADDRESS=0x… ARTIFACT=TokenV2.json \
+CONTRACT=contracts/RecasheaCoinV2.sol:RecasheaCoinV2 \
+POLYGON_API_KEY=… node scripts/verify-sources.js</pre>
+    <p class="text-body-sm text-light-on-surface-variant">
+      No abras el comercio hasta que exista un comprador real y un par de liquidez. Mientras
+      <span class="mono">tradingStart</span> sea 0, nadie compra y el token se comporta como el actual.
+    </p>
+    <div class="flex flex-wrap gap-gutter-md">
+      <a href="deploy.html" class="text-label-lg text-brand-blue hover:text-brand-cyan">Ajustes del token</a>
+      <a href="validacion.html" class="text-label-lg text-brand-blue hover:text-brand-cyan">Validación del registro</a>
+      <a href="lanzamiento.md" class="text-label-lg text-brand-blue hover:text-brand-cyan">Lista de lanzamiento</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="max-w-5xl mx-auto px-gutter-xl py-gutter-xl text-body-sm text-light-on-surface-variant">
+  Prototipo educativo. Desplegar un token no lo convierte en inversión ni garantiza precio.
+</footer>
+
+<script src="lanzar.js"></script>
+</body>
+</html>

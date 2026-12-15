@@ -29,6 +29,24 @@ Dos caminos:
 
 Mezclar los dos, usando V1 y V2 a la vez, es lo único que no funciona.
 
+## La consola: `lanzar.html`
+
+Todo el lanzamiento cabe en una página: https://recashea.onrender.com/token/lanzar.html
+
+1. **Comprobación previa.** Verifica wallet, red 137, saldo mínimo de 0,05 POL, que el código
+   compilado esté cargado y que el constructor tenga sus 7 argumentos. Lo que no cuadre sale en
+   rojo y no hay que seguir.
+2. **Parámetros.** Los del perfil de 20 años, a la vista antes de firmar.
+3. **Firmar y desplegar.** Una transacción. Si estás en otra red, se niega.
+4. **Validación en cadena.** Tras desplegar, comprueba 20 valores reales del contrato contra lo
+   esperado: suministro, fondo, halving, factor, topes, dueño, tesorería, oráculo, transferencias
+   restringidas, comercio cerrado, 2 % por cartera, 0,5 % por operación, 60 s entre compras y el
+   bloqueo de venta de 630.720.000 segundos.
+
+Probado contra un despliegue real con estos parámetros: 19 de 20 en verde, y el único fallo es el
+de "Dueño" cuando no hay wallet conectada, que es lo correcto. Contra el token V1 responde "Ese
+contrato no es RecasheaCoinV2: no tiene las guardias".
+
 ## Lanzamiento en V2, paso a paso
 
 Valores ya cargados en `deploy.html`:
