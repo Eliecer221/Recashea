@@ -202,6 +202,63 @@
     }
   }
 
+  async function revisarValidadores() {
+    try {
+      const lista = ($("reg-validadores").value || "")
+        .split(",")
+        .map((v) => v.trim())
+        .filter(Boolean);
+      if (!lista.length) throw new Error("Escribe al menos una dirección de validador.");
+      marcar("estado-reg", "Revisando…", "curso");
+
+      const p = await proveedorLectura();
+      const r = await contratoRegistro(false);
+      const dueno = ethers.getAddress(await r.owner());
+      const token = ($("reg-token").value || "").trim();
+      const lineas = [];
+      const vistos = new Set();
+      let aptos = 0;
+
+      for (const entrada of lista) {
+        if (!ethers.isAddress(entrada)) {
+          lineas.push(`${entrada}  ✗ dirección inválida`);
+          continue;
+        }
+        const dir = ethers.getAddress(entrada);
+        const problemas = [];
+        if (vistos.has(dir)) problemas.push("repetida");
+        vistos.add(dir);
+        if (dir === dueno) problemas.push("es el dueño del registro");
+        if (ethers.isAddress(token) && dir === ethers.getAddress(token)) problemas.push("es el token");
+
+        const [codigo, saldo, yaEs] = await Promise.all([
+          p.getCode(dir),
+          p.getBalance(dir),
+          r.isValidator(dir),
+        ]);
+        if (codigo !== "0x") problemas.push("es un contrato: no firma desde MetaMask, hace falta multifirma");
+        if (saldo < ethers.parseEther("0.02")) problemas.push(`sin POL para gas (${ethers.formatEther(saldo)})`);
+        if (yaEs) problemas.push("ya es validador");
+
+        if (!problemas.length) aptos += 1;
+        lineas.push(`${dir}  ${problemas.length ? "✗ " + problemas.join(" · ") : "✓ apto"}`);
+      }
+
+      lineas.push("");
+      lineas.push(`quórum a fijar  ${lista.length} · el contrato rechaza un quórum mayor que el número de validadores`);
+      lineas.push(
+        aptos === lista.length
+          ? "Todo en orden: puedes firmar «Agregar validadores»."
+          : "Corrige lo marcado antes de firmar. Cada intento cuesta gas.",
+      );
+      pintarRegistro(lineas);
+      marcar("estado-reg", aptos === lista.length ? "Listos" : "Revisar", aptos === lista.length ? "ok" : "error");
+    } catch (error) {
+      marcar("estado-reg", "Error", "error");
+      log(error.shortMessage || error.message, "error");
+    }
+  }
+
   async function agregarValidadores() {
     try {
       if (!estado.signer) throw new Error("Conecta la wallet del dueño del registro.");
@@ -561,6 +618,7 @@
   $("btn-desplegar").addEventListener("click", desplegar);
   $("btn-validar").addEventListener("click", validar);
   $("btn-reg-consultar").addEventListener("click", consultarRegistro);
+  $("btn-reg-revisar-validadores").addEventListener("click", revisarValidadores);
   $("btn-reg-validadores").addEventListener("click", agregarValidadores);
   $("btn-reg-anotar").addEventListener("click", anotarEnRegistro);
   $("btn-at-comprobar").addEventListener("click", comprobarValidador);
