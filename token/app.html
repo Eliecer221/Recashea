@@ -30,14 +30,25 @@
         <span class="text-body-sm text-light-on-surface-variant">Minar, pagar deuda y comprar</span>
       </div>
     </div>
-    <button id="btn-conectar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
-      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
-      Conectar
-    </button>
+    <div class="flex items-center gap-gutter-sm">
+      <a href="referidos.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high" aria-label="Invitar">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+        <span class="hidden sm:inline">Invitar</span>
+      </a>
+      <button id="btn-conectar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+        Conectar
+      </button>
+    </div>
   </div>
 </header>
 
 <main class="max-w-3xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+  <div id="ref-aviso" class="hidden items-center gap-gutter-sm rounded-md bg-light-surface-container px-gutter-md py-gutter-sm text-body-sm text-light-on-surface-variant">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">diversity_3</span>
+    <span id="ref-texto"></span>
+  </div>
 
   <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
     <span class="text-label-sm text-on-brand-cyan/80">Tu saldo RCSHEA</span>

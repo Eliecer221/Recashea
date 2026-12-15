@@ -161,6 +161,36 @@
     }
   }
 
+  function referido() {
+    try {
+      return JSON.parse(localStorage.getItem("rc.ref") || "null");
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function capturarReferido() {
+    const ref = (new URLSearchParams(location.search).get("ref") || "").trim();
+    if (/^[A-Za-z0-9._-]{2,24}$/.test(ref)) {
+      localStorage.setItem("rc.ref", JSON.stringify({ codigo: ref, fecha: new Date().toISOString() }));
+    }
+    const guardado = referido();
+    if (guardado && guardado.codigo) {
+      $("ref-texto").textContent = `Viniste por la invitación de ${guardado.codigo}.`;
+      $("ref-aviso").classList.remove("hidden");
+      $("ref-aviso").classList.add("flex");
+    }
+  }
+
+  function reciboDeuda() {
+    const guardado = referido();
+    if (!guardado || !guardado.codigo) return ethers.hexlify(ethers.randomBytes(32));
+    const marca = ethers.hexlify(ethers.randomBytes(2)).slice(2);
+    const codigo = guardado.codigo;
+    const corto = codigo.length > 20 ? `${codigo.slice(0, 10)}~${codigo.slice(-9)}` : codigo;
+    return ethers.encodeBytes32String(`REF:${corto}#${marca}`);
+  }
+
   async function pagarDeuda() {
     if (!estado.contrato) {
       avisar("deuda-detalle", "Primero configura la dirección del contrato.", "error");
@@ -169,7 +199,7 @@
     try {
       const monto = ethers.parseUnits(($("monto-deuda").value || "0").replace(",", "."), 18);
       if (monto <= 0n) throw new Error("Escribe un monto mayor que cero.");
-      const recibo = ethers.hexlify(ethers.randomBytes(32));
+      const recibo = reciboDeuda();
       avisar("deuda-detalle", "Firmando en MetaMask…");
       const tx = await estado.contrato.payDebt(monto, recibo);
       await tx.wait();
@@ -216,6 +246,7 @@
     const guardado = localStorage.getItem(CLAVES.rele);
     if (guardado) $("input-rele").value = guardado;
 
+    capturarReferido();
     $("btn-conectar").addEventListener("click", conectar);
     $("btn-minar").addEventListener("click", minar);
     $("btn-deuda").addEventListener("click", pagarDeuda);

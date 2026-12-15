@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recashea Coin — enlace de invitación</title>
+<meta name="description" content="Genera tu enlace para invitar a la app de Recashea Coin y ver cómo viaja la atribución." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/design/tailwind.config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+<style>
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .mono { font-family: 'Spline Sans Mono', ui-monospace, monospace; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+
+<header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+  <div class="max-w-3xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <a href="../index.html" class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Volver al índice">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-lg text-light-on-surface">Invitar a Recashea</span>
+        <span class="text-body-sm text-light-on-surface-variant">Un enlace. Sin comisiones, sin contratos</span>
+      </div>
+    </div>
+    <a href="app.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+      Abrir la app
+    </a>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+  <section class="bg-brand-blue text-on-brand-blue rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+    <h1 class="font-headline text-headline-md">Tu enlace de invitación</h1>
+    <p class="text-body-md opacity-90">
+      Sirve para que quien llegue sepa quién lo recomendó. No paga comisiones y no promete nada:
+      el token no se vende, no se cambia por dinero y solo sirve para pagar deuda o comprar en
+      tiendas afiliadas.
+    </p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-md text-light-on-surface">1. Elige tu código</h2>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Tu wallet, tu nombre o el de tu negocio. Entre 2 y 24 caracteres, sin espacios.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-gutter-sm">
+      <input id="codigo" type="text" maxlength="24" placeholder="eliecer o 0x…" class="grow rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      <button id="btn-generar" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span> Generar enlace
+      </button>
+    </div>
+    <div id="aviso-codigo" class="text-body-sm text-light-on-surface-variant">—</div>
+  </section>
+
+  <section id="panel-enlace" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-md text-light-on-surface">2. Compártelo</h2>
+    <div id="enlace" class="mono text-mono-sm text-light-on-surface break-all bg-light-surface-container rounded-md px-gutter-md py-gutter-sm">—</div>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button id="btn-copiar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span> Copiar
+      </button>
+      <a id="btn-whatsapp" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span> WhatsApp
+      </a>
+      <a id="btn-telegram" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span> Telegram
+      </a>
+      <a id="btn-x" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">alternate_email</span> X
+      </a>
+    </div>
+    <div id="copiado" class="text-body-sm text-success hidden">Enlace copiado.</div>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-md text-light-on-surface">Qué pasa cuando alguien entra</h2>
+    <ol class="flex flex-col gap-gutter-sm text-body-sm text-light-on-surface-variant list-decimal pl-gutter-lg">
+      <li>La app lee el código del enlace y lo guarda en su navegador. Nadie más lo ve.</li>
+      <li>Al abrir la app, aparece una línea que dice quién lo invitó.</li>
+      <li>Cuando esa persona paga su deuda, el recibo que queda en la cadena empieza por
+        <span class="mono">REF:tu-código</span>. Ahí sí es público y verificable.</li>
+    </ol>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Lo que este enlace <strong>no</strong> hace: contar cuántas personas lo abrieron. Sin servidor no
+      hay forma de saberlo, y no vamos a fingir que la hay. La atribución aparece cuando el invitado
+      paga, no cuando hace clic.
+    </p>
+    <div id="dispositivo" class="text-body-sm text-light-on-surface-variant">—</div>
+  </section>
+
+  <footer class="flex flex-wrap gap-gutter-md text-body-sm text-light-on-surface-variant">
+    <a href="app.html" class="hover:text-brand-blue">App</a>
+    <a href="validacion.html" class="hover:text-brand-blue">Validación del contrato</a>
+    <a href="lanzar.html" class="hover:text-brand-blue">Consola de lanzamiento</a>
+  </footer>
+</main>
+
+<script src="referidos.js"></script>
+</body>
+</html>
