@@ -215,9 +215,23 @@ Component implementations live as individual HTML sticker sheet files in
 - **List** → `@components/list.html` — `list-single`, `list-two-line`, `list-leading-icon`, `list-trailing-action`, `list-interactive`, `list-interactive-2`
 - **Typography** → `@components/typography.html` — `typography-display`, `typography-body`, `typography-label`
 
+Patrones propios de Recashea, sin archivo de sticker sheet porque se componen con los
+anteriores:
+
+- **Tarjeta principal en cian:** `section` con `bg-brand-cyan text-on-brand-cyan rounded-xl`,
+  cifra en `font-display`, chip translúcido y botón blanco a ancho completo.
+- **Fila con icono:** cápsula de 36 px con `material-symbols-outlined`, título, detalle en
+  `body-sm` y monto en `tabular-nums` alineado a la derecha.
+- **Chip de estado:** `bg-success-container`, `bg-warning-container` o `bg-error-container` con
+  texto `label-sm`, siempre con icono cuando el estado es crítico.
+- **Selector de método de pago:** tarjeta con borde `brand-cyan` y fondo
+  `surface-container` cuando está elegida; borde neutro cuando no.
+- **Interruptor de autorización:** pista de 44 × 24 px que pasa de
+  `surface-container-high` a `brand-cyan` al activarse.
+
 ## Arquitectura del prototipo
 
-El prototipo no tiene build. Los tokens viven en un solo lugar y las catorce pantallas los
+El prototipo no tiene build. Los tokens viven en un solo lugar y las dieciocho pantallas los
 consumen desde ahí, de modo que un cambio de color, radio o tipografía se hace una vez.
 
 ```

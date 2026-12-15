@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — Distribución de ganancias Recashea</title>
+    <meta name="description" content="Modelo de ingresos benchmark Cashea y reparto 70/30 con socios de franquicia." />
+    <meta name="theme-color" content="#0E7490" />
+    <link rel="icon" href="../../images/recashea_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../../assets/design/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../../assets/design/tokens.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-screen bg-light-surface flex">
+    <aside class="w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-xl flex flex-col justify-between">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../../index.html" class="flex items-center gap-gutter-sm">
+          <img src="../../images/recashea_logo.png" alt="Logo Recashea" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+          <span class="flex flex-col min-w-0 leading-none">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">recashea</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-blue">Admin Maestro</span>
+          </span>
+        </a>
+        <nav aria-label="Navegación administrativa" class="flex flex-col gap-gutter-xs">
+          <a href="#tesoreria" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Tesorería y Cortes</span>
+          </a>
+          <a href="#comercios" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span>Comercios Aliados</span>
+          </a>
+          <a href="#cobranza" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">gavel</span>
+            <span>Mora y Demandas</span>
+          </a>
+          <a href="#biometria" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fingerprint</span>
+            <span>Sellos Biométricos</span>
+          </a>
+          <a href="../../pantallas/admin-ganancias/DistribucionGanancias.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span>Ganancias</span>
+          </a>
+        </nav>
+      </div>
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cuenta Madre activa</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface break-all">eliecerdepablos@gmail.com</span>
+      </div>
+    </aside>
+      <div class="flex-1 flex flex-col min-w-0">
+        <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Distribución de ganancias</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Modelo de ingresos con referencia en Cashea (2026) · reparto 70 / 30 con socios de franquicia</p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calculate</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Cálculo en vivo</span>
+          </span>
+        </header>
+
+        <main class="p-gutter-xl flex flex-col gap-gutter-xl">
+          <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-brand-cyan/80">Utilidad neta estimada del mes</span>
+              <span id="r-utilidad-hero" data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums">$960.00</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-brand-cyan/80">Margen sobre ingresos: <span id="r-margen">14,6 %</span></span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-lg">
+              <div class="bg-white/15 rounded-lg px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-brand-cyan/80">Socio promotor 30 %</span>
+                <span id="r-socio" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">$288.00</span>
+              </div>
+              <div class="bg-white/15 rounded-lg px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-brand-cyan/80">Plataforma 70 %</span>
+                <span id="r-plataforma" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">$672.00</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-3 gap-gutter-lg">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[22px] text-brand-cyan" aria-hidden="true">badge</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Activación del comercio</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">$50 + IVA</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pago único antes de la primera venta. Cashea cobra lo mismo y ofrece 50 % de descuento en promociones.</span>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[22px] text-brand-cyan" aria-hidden="true">percent</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Servicio tecnológico</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2 % – 5 %</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Por cada venta financiada, según el tipo de negocio. Recashea usa 3 % para emprendimientos y 5 % para empresas.</span>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[22px] text-brand-cyan" aria-hidden="true">bolt</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tarifa por adelanto</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2 % – 4 %</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sobre el monto que se adelanta al comercio cada semana. Recashea usa 2 % y 4 %.</span>
+            </article>
+          </section>
+
+          <div class="grid grid-cols-2 gap-gutter-xl items-start">
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Supuestos del mes</h2>
+                <button type="button" id="btn-reset" class="font-label text-label-sm text-brand-blue hover:text-brand-cyan">Restablecer</button>
+              </div>
+              <div class="flex flex-col">
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ventas financiadas del mes</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="ventas" type="number" step="1" value="100000" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">USD</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Servicio tecnológico</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="tec" type="number" step="1" value="3" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">%</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tarifa de adelanto</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="adel" type="number" step="1" value="3" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">%</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cartera vencida</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="vencida" type="number" step="1" value="8" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">%</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mora mensual</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="mora" type="number" step="1" value="1" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">%</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cuotas atrasadas</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="cuotas" type="number" step="1" value="120" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">n</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cargo por cuota atrasada</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="cargo" type="number" step="1" value="4" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">USD</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Costo de fondeo</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="fondeo" type="number" step="1" value="2" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">%</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Procesamiento de pagos</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="proc" type="number" step="1" value="1.2" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">%</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Provisión de incobrables</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="prov" type="number" step="1" value="1.5" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">%</span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Operación fija</span>
+                <span class="flex items-center gap-gutter-xs">
+                  <input id="fija" type="number" step="1" value="900" class="w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-right font-mono text-mono-sm text-light-on-surface px-gutter-sm py-gutter-xs" />
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline w-8">USD</span>
+                </span>
+              </label>
+              </div>
+            </section>
+
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Resultado</h2>
+              <div class="flex flex-col">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Servicio tecnológico</span>
+                <span id="r-tec" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tarifa de adelanto</span>
+                <span id="r-adel" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Interés de mora</span>
+                <span id="r-mora" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cargos por cuota atrasada</span>
+                <span id="r-cargo" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total de ingresos</span>
+                <span id="r-ing" data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">—</span>
+              </div>
+              </div>
+              <div class="flex flex-col">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Costo de fondeo</span>
+                <span id="r-fon" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Procesamiento</span>
+                <span id="r-proc" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Provisión de incobrables</span>
+                <span id="r-prov" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Operación fija</span>
+                <span id="r-fija" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant last:border-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total de costos</span>
+                <span id="r-costos" data-design-text-token="label-lg" class="font-label text-label-lg text-error tabular-nums">—</span>
+              </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md bg-light-surface-container rounded-lg px-gutter-md py-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Utilidad neta</span>
+                <span id="r-utilidad" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">$960.00</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="h-3 rounded-full bg-light-surface-container-high overflow-hidden flex">
+                  <div id="barra-plataforma" class="h-full bg-brand-cyan" style="width: 70%"></div>
+                  <div id="barra-socio" class="h-full bg-brand-blue" style="width: 30%"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Plataforma 70 %</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Socio promotor 30 %</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Cómo gana Cashea, según su propio sitio</h2>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Cobra al comercio un <strong>pago único de activación de $50 + IVA</strong>, un <strong>servicio tecnológico del 2 % o 5 %</strong> de cada venta y una <strong>tarifa de adelanto del 2 % al 4 %</strong> del dinero que adelanta cada semana.
+              </li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Al comprador le ofrece <strong>pago inicial + cuotas iguales cada 14 días con 0 % de interés</strong>, y en atraso aplica <strong>$4 por cada cuota vencida</strong> más la pérdida de puntos del club.
+              </li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Fuentes: <a class="text-brand-blue underline" href="https://www.cashea.app/comercios" target="_blank" rel="noopener">cashea.app/comercios</a> y <a class="text-brand-blue underline" href="https://www.cashea.app/preguntas-frecuentes/c/atraso-de-cuotas" target="_blank" rel="noopener">cashea.app · atraso de cuotas</a>.
+              </li>
+            </ul>
+          </section>
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reparto de la utilidad neta</h2>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <article class="bg-light-surface-container-low rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Socio promotor</span>
+                <span class="font-headline text-headline-md tabular-nums">30 %</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sobre la ganancia neta realizada del mes, liquidada desde la Cuenta Madre y sujeta al Anexo A del contrato de franquicia.</span>
+              </article>
+              <article class="bg-light-surface-container-low rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Plataforma</span>
+                <span class="font-headline text-headline-md tabular-nums">70 %</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cubre fondeo, procesamiento, cobranza, provisión de incobrables, tecnología y operación.</span>
+              </article>
+              <article class="bg-light-surface-container-low rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Regla de cálculo</span>
+                <span class="font-headline text-headline-md">Neta</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Se reparte solo la utilidad después de costos: nunca sobre ingresos brutos ni sobre el capital prestado.</span>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <a href="../../index.html" class="rc-volver fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-light-inverse-surface text-light-inverse-on-surface grid place-items-center shadow-lg hover:bg-brand-cyan transition-colors duration-state-change" aria-label="Volver al índice de pantallas" title="Volver al índice">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+    </a>
+    <script>
+      var campos = ['ventas','tec','adel','vencida','mora','cuotas','cargo','fondeo','proc','prov','fija'];
+      var iniciales = { ventas: 100000, tec: 3, adel: 3, vencida: 8, mora: 1, cuotas: 120, cargo: 4, fondeo: 2, proc: 1.2, prov: 1.5, fija: 900 };
+
+      function n(id) { return parseFloat(document.getElementById(id).value) || 0; }
+      function usd(x) { return '$' + x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function pct(x) { return x.toFixed(1).replace('.', ',') + ' %'; }
+      function poner(id, texto) { document.getElementById(id).textContent = texto; }
+
+      function calcular() {
+        var ventas = n('ventas');
+        var iTec = ventas * n('tec') / 100;
+        var iAdel = ventas * n('adel') / 100;
+        var iMora = ventas * n('vencida') / 100 * n('mora') / 100;
+        var iCargo = n('cuotas') * n('cargo');
+        var ingresos = iTec + iAdel + iMora + iCargo;
+
+        var cFon = ventas * n('fondeo') / 100;
+        var cProc = ventas * n('proc') / 100;
+        var cProv = ventas * n('prov') / 100;
+        var costos = cFon + cProc + cProv + n('fija');
+
+        var utilidad = ingresos - costos;
+        var margen = ingresos > 0 ? utilidad / ingresos * 100 : 0;
+        var socio = utilidad * 0.3;
+        var plataforma = utilidad * 0.7;
+
+        poner('r-tec', usd(iTec));
+        poner('r-adel', usd(iAdel));
+        poner('r-mora', usd(iMora));
+        poner('r-cargo', usd(iCargo));
+        poner('r-ing', usd(ingresos));
+        poner('r-fon', usd(cFon));
+        poner('r-proc', usd(cProc));
+        poner('r-prov', usd(cProv));
+        poner('r-fija', usd(n('fija')));
+        poner('r-costos', usd(costos));
+        poner('r-utilidad', usd(utilidad));
+        poner('r-utilidad-hero', usd(utilidad));
+        poner('r-margen', pct(margen));
+        poner('r-socio', usd(socio));
+        poner('r-plataforma', usd(plataforma));
+
+        var proporcion = utilidad > 0 ? 70 : 0;
+        document.getElementById('barra-plataforma').style.width = proporcion + '%';
+        document.getElementById('barra-socio').style.width = (100 - proporcion) + '%';
+      }
+
+      campos.forEach(function (id) {
+        document.getElementById(id).addEventListener('input', calcular);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        campos.forEach(function (id) { document.getElementById(id).value = iniciales[id]; });
+        calcular();
+      });
+
+      calcular();
+    </script>
+  </body>
+</html>

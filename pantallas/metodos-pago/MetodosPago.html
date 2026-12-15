@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Métodos de pago — Cuenta, Pago Móvil y tarjetas</title>
+    <meta name="description" content="Registro de cuenta bancaria, Pago Móvil, tarjeta de débito y crédito para autorizar pagos en tiendas afiliadas." />
+    <meta name="theme-color" content="#0E7490" />
+    <link rel="icon" href="../../images/recashea_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../../assets/design/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../../assets/design/tokens.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col relative">
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../../index.html" class="w-10 h-10 rounded-full bg-light-surface-container grid place-items-center shrink-0" aria-label="Volver">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0 leading-none">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">recashea</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-blue">Métodos de pago</span>
+        </div>
+        </div>
+
+      </header>
+      <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg grow pb-32">
+      <section class="bg-light-surface-container text-light-on-surface border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Línea disponible para pagar en tiendas</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-high text-light-on-surface rounded-full shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Pago protegido</span>
+          </span>
+        </div>
+        <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">$250.00</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Al escanear el QR de un comercio afiliado, Recashea cobra con el método que autorices.</span>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            <span class='material-symbols-outlined text-[18px] text-brand-cyan' aria-hidden='true'>qr_code_scanner</span>Autorización al escanear
+          </h2>        </div>
+        <label class="flex items-start justify-between gap-gutter-md">
+          <span class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Autorizar débito al escanear QR</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Si está activo, el pago se confirma con tu huella y el método principal sin volver a escribir datos.</span>
+          </span>
+          <span class="relative inline-flex items-center shrink-0 mt-1">
+            <input id="auto-debito" type="checkbox" checked class="sr-only peer" />
+            <span class="w-11 h-6 rounded-full bg-light-surface-container-high peer-checked:bg-brand-cyan transition-colors duration-state-change"></span>
+            <span class="absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-state-change peer-checked:translate-x-5"></span>
+          </span>
+        </label>
+        <p id="auto-estado" class="font-label text-label-sm text-success">Autorización activa · método principal: BDV ••4821</p>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Cuenta bancaria
+          </h2>          <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Débito directo</span>
+          </span>        </div>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-success-container text-on-success-container grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Banco de Venezuela ••4821</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cuenta de ahorro · titular Alejandro Mendoza</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verificada</span>
+              
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums shrink-0">Principal</span>
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Agregar otra cuenta</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Débito automático de cuotas y pagos en tienda</span>
+              
+              
+            </div>
+            
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Pago Móvil
+          </h2>          <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inmediato</span>
+          </span>        </div>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-success-container text-on-success-container grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">0414-555-0192</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">BDV 0102 · V-24.819.302</span>
+              
+              
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums shrink-0">Activo</span>
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Tarjeta de débito
+          </h2>        </div>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-success-container text-on-success-container grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">BDV débito •••• 4821</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vence 08/29 · titular Alejandro Mendoza</span>
+              
+              
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums shrink-0">Verificada</span>
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            Tarjeta de crédito
+          </h2>          <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Respaldo</span>
+          </span>        </div>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Visa Banesco •••• 4417</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cupo disponible $1,800.00 · vence 03/28</span>
+              
+              
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums shrink-0">Por verificar</span>
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+          <article class="flex items-start gap-gutter-md py-gutter-sm border-b border-light-outline-variant last:border-0">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs grow min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Agregar tarjeta</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Solo se guarda el token, nunca el número completo</span>
+              
+              
+            </div>
+            
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">chevron_right</span>
+          </article>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-sm">
+            <span class='material-symbols-outlined text-[18px] text-brand-cyan' aria-hidden='true'>add_card</span>Agregar método de pago
+          </h2>        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tipo de método</span>
+          <select id="tipo-de-metodo" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm">
+            <option>Cuenta bancaria</option>
+            <option>Pago Móvil</option>
+            <option>Tarjeta de débito</option>
+            <option>Tarjeta de crédito</option>
+          </select>
+
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Banco</span>
+          <select id="banco" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm">
+            <option>Banco de Venezuela (0102)</option>
+            <option>Banesco (0134)</option>
+            <option>Mercantil (0105)</option>
+            <option>BNC (0191)</option>
+          </select>
+
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Número o referencia</span>
+          <input id="referencia" type="text" value="•••• 7712" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
+
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Titular</span>
+          <input id="titular" type="text" value="Alejandro Mendoza" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-body text-light-on-surface px-gutter-md py-gutter-sm placeholder:text-light-outline" />
+
+        </label>
+        <button type="button" id="btn-guardar" class="bg-light-primary text-light-on-primary hover:bg-brand-cyan inline-flex items-center justify-center gap-gutter-sm font-label text-label-lg px-gutter-xl py-gutter-md rounded-full w-full transition-colors duration-state-change ease-state-change ">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_card</span>
+          <span>Guardar método</span>
+        </button>
+      </section>
+      <div class="bg-light-surface-container-low text-light-on-surface-variant rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">lock</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">Recashea guarda un token del método, no el número completo. Cada pago en tienda exige tu huella o un código de un solo uso.</p>
+      </div>
+      <div id="feedback" class="bg-success-container text-on-success-container rounded-lg p-gutter-md flex items-start gap-gutter-sm hidden">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">Método agregado y verificado. Ya puedes pagar con él al escanear el QR de una tienda afiliada.</p>
+      </div>
+      </main>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-gutter-md pb-gutter-lg">
+        Prototipo con datos ficticios. No constituye oferta de crédito ni asesoría legal.
+      </p>
+    </div>
+    <a href="../../index.html" class="rc-volver fixed bottom-24 right-4 z-40 w-11 h-11 rounded-full bg-light-inverse-surface text-light-inverse-on-surface grid place-items-center shadow-lg hover:bg-brand-cyan transition-colors duration-state-change" aria-label="Volver al índice de pantallas" title="Volver al índice">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+    </a>
+      <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest/95 backdrop-blur border-t border-light-outline-variant flex justify-around px-gutter-sm py-gutter-sm z-30">
+        <a href="../../pantallas/inicio-efectivo/InicioEfectivo.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+        </a>
+        <a href="../../pantallas/solicitar-efectivo/SolicitarEfectivo.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Efectivo</span>
+        </a>
+        <a href="../../pantallas/pagos-cuotas/PagosCuotas.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span><span class="absolute -top-0.5 -right-1 w-1.5 h-1.5 rounded-full bg-error"></span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Pagos</span>
+        </a>
+        <a href="../../pantallas/perfil-nivel/PerfilNivel.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-brand-blue">
+          <span class="relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+        </a>
+      </nav>
+    <script>
+      var auto = document.getElementById('auto-debito');
+      var estado = document.getElementById('auto-estado');
+      auto.addEventListener('change', function () {
+        estado.textContent = auto.checked
+          ? 'Autorización activa · método principal: BDV ••4821'
+          : 'Autorización desactivada · cada pago pedirá confirmación';
+        estado.className = 'font-label text-label-sm ' + (auto.checked ? 'text-success' : 'text-warning');
+      });
+      document.getElementById('btn-guardar').addEventListener('click', function () {
+        document.getElementById('feedback').classList.remove('hidden');
+      });
+    </script>
+  </body>
+</html>

@@ -4,9 +4,9 @@ Interfaz navegable de Recashea, el servicio de efectivo inmediato y compras en c
 interés: préstamos en dólares, plan de pagos, garantías, firma electrónica, comercios
 aliados, socios de franquicia y paneles de administración.
 
-Este repositorio reúne las catorce pantallas del producto en una sola estructura, un índice
-para recorrerlas y los documentos de diseño y legales que las acompañan. Todo funciona con
-datos de ejemplo: no hay backend, no se procesan pagos y no se valida identidad.
+Este repositorio reúne las dieciocho pantallas del producto en una sola estructura, un índice
+para recorrerlas y los documentos de diseño, económicos y legales que las acompañan. Todo
+funciona con datos de ejemplo: no hay backend, no se procesan pagos y no se valida identidad.
 
 ## Cómo verlo
 
@@ -33,12 +33,16 @@ Spline Sans Mono desde CDN, así que necesitan conexión a internet.
 | Usuario | Cuotas | `pantallas/pagos-cuotas/PagosCuotas.html` | Plan de pagos, comprobante y reporte |
 | Usuario | Refinanciar | `pantallas/refinanciar-deuda/RefinanciarDeuda.html` | Reestructuración del saldo con nuevo calendario |
 | Usuario | Perfil | `pantallas/perfil-nivel/PerfilNivel.html` | Datos, nivel de confianza y cuentas bancarias |
+| Usuario | Métodos de pago | `pantallas/metodos-pago/MetodosPago.html` | Cuenta bancaria, Pago Móvil, débito y crédito, con autorización al escanear |
+| Usuario | Pagar con QR | `pantallas/pago-qr/PagoQR.html` | Escaneo del QR del comercio, plan de cuotas, método autorizado y comprobante |
 | Comercios | Panel de tienda | `pantallas/comercios-app/ComerciosApp.html` | Ventas financiadas, comisiones y saldo por liquidar |
 | Comercios | Alta de tienda | `pantallas/comercios-registro/ComerciosRegistro.html` | Registro del aliado con RIF y cuenta de abono |
+| Comercios | Cuenta de cobro | `pantallas/comercios-cobros/CuentasCobro.html` | Cuenta bancaria verificada que recibe los pagos autorizados |
 | Comercios | Liquidaciones | `pantallas/comercios-liquidaciones/ComerciosLiquidaciones.html` | Historial de pagos desde la cuenta madre |
 | Socios | Franquicia | `pantallas/socios-franquicia/SociosFranquicia.html` | Socios promotores por invitación y 30 % neto |
 | Admin | Panel maestro | `pantallas/admin-panel/AdminPanel.html` | Cartera, mora, aprobaciones y sellos biométricos |
 | Admin | Panel móvil | `pantallas/admin-movil/AdminMovil.html` | Versión compacta del panel maestro |
+| Admin | Distribución de ganancias | `pantallas/admin-ganancias/DistribucionGanancias.html` | Calculadora de ingresos, costos y reparto 70 / 30 |
 
 ## Estructura
 
@@ -51,7 +55,7 @@ docs/                      Sistema de diseño y documentos legales
 ```
 
 Los tokens de color, radio, espacio, tipografía y movimiento viven en
-`assets/design/tailwind.config.js`; las catorce pantallas y el índice lo cargan desde ahí, así
+`assets/design/tailwind.config.js`; las dieciocho pantallas y el índice lo cargan desde ahí, así
 que un cambio de diseño se hace una sola vez.
 
 Las pantallas se enlazan entre sí con rutas relativas (`../pagos-cuotas/PagosCuotas.html`), de modo
@@ -73,6 +77,34 @@ Resumen de `docs/recashea_design_system.md`:
 - **Voz:** español latinoamericano, frases cortas, verbos con resultado ("Solicitar
   efectivo", "Pagar cuota").
 
+## Flujo de pago en tienda
+
+1. El usuario registra su cuenta bancaria, Pago Móvil, tarjeta de débito y tarjeta de crédito en
+   `MetodosPago.html`, y activa la autorización de débito al escanear.
+2. Escanea el QR del comercio en `PagoQR.html`: la app muestra tienda, RIF, monto, inicial y
+   cuotas cada 14 días.
+3. Elige el método autorizado y confirma con huella o código de un solo uso. La autorización
+   queda con folio (`RC-AUT-…`) y la tienda ve el neto tras la comisión.
+4. El comercio registra su cuenta receptora en `CuentasCobro.html` y recibe el abono en el
+   corte semanal.
+
+## Cómo gana Recashea
+
+Resumen de `docs/modelo_de_negocio_y_distribucion_de_ganancias_recashea.md`, con referencia en
+las tarifas públicas de Cashea (consulta diciembre de 2026):
+
+| Quién paga | Concepto | Tarifa |
+| --- | --- | --- |
+| Comercio | Activación | $50 + IVA, pago único |
+| Comercio | Servicio tecnológico | 3 % emprendimiento · 5 % empresa |
+| Comercio | Tarifa por adelanto | 2 % emprendimiento · 4 % empresa |
+| Usuario | Cuota atrasada | $4 por cuota + 1 % mensual de mora |
+| Usuario | Interés | 0 % |
+
+La utilidad neta del mes se reparte **70 % plataforma y 30 % socio promotor**. La pantalla
+`DistribucionGanancias.html` recalcula ingresos, costos, utilidad y reparto al cambiar cualquier
+supuesto.
+
 ## Documentos legales
 
 | Documento | Contenido |
@@ -80,14 +112,15 @@ Resumen de `docs/recashea_design_system.md`:
 | `docs/contrato_marco_tripartito_recashea.md` | Financiamiento electrónico, pagaré digital, KYC, garantías, mora, cuenta madre y anexos |
 | `docs/contrato_de_franquicia_y_socios_promotores_30_neto_recashea.md` | Licencia de marca, socios promotores por invitación y 30 % de la ganancia neta |
 | `docs/paquete_legal_de_constituci_n_y_registro_recashea_c.a..md` | Constitución en SAREN, estatutos, registro de marca en SAPI y checklist de entes |
+| `docs/modelo_de_negocio_y_distribucion_de_ganancias_recashea.md` | Tarifas, estructura de costos, reparto 70 / 30 y ejemplo numérico |
 
 Los textos son borradores de trabajo. Antes de usarlos con clientes reales necesitan
 revisión de un abogado venezolano y validación ante el SENIAT, la SUNDDE y el SAREN.
 
 ## Estado y siguientes pasos
 
-Lo que hay: interfaz completa y coherente, navegación entre pantallas, simuladores y modales
-funcionales con datos de ejemplo.
+Lo que hay: interfaz completa y coherente, navegación entre pantallas, simuladores, flujo de
+pago con QR y calculadora de reparto, todo con datos de ejemplo.
 
 Lo que falta para convertirlo en producto:
 
