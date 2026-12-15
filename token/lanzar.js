@@ -63,11 +63,15 @@
     return caja;
   }
 
+  let conectando = false;
+
   async function conectar() {
+    if (conectando) return;
     if (!window.ethereum) {
       log("No hay wallet inyectada. Abre esta página dentro del navegador de MetaMask.", "error");
       return;
     }
+    conectando = true;
     try {
       const cuentas = await window.ethereum.request({ method: "eth_requestAccounts" });
       if (!cuentas.length) throw new Error("MetaMask no devolvió cuentas.");
@@ -80,6 +84,8 @@
       log(`Wallet ${estado.cuenta} en la red ${red.chainId}.`, "ok");
     } catch (error) {
       log(error.shortMessage || error.message, "error");
+    } finally {
+      conectando = false;
     }
   }
 
@@ -89,6 +95,20 @@
     if (!r.ok) throw new Error("No se pudo cargar artifacts/TokenV2.json");
     estado.artifact = await r.json();
     return estado.artifact;
+  }
+
+  async function proveedorLectura() {
+    if (estado.proveedor) return estado.proveedor;
+    for (const rpc of [RED.rpc, "https://polygon-rpc.com", "https://1rpc.io/matic"]) {
+      try {
+        const p = new ethers.JsonRpcProvider(rpc, RED.chainId, { staticNetwork: true });
+        await p.getBlockNumber();
+        return p;
+      } catch (_) {
+        log(`Nodo ${rpc} no responde, probando el siguiente…`);
+      }
+    }
+    throw new Error("Ningún nodo de Polygon respondió. Conecta la wallet y reintenta.");
   }
 
   async function revisar() {
@@ -178,6 +198,7 @@
       log(`Contrato desplegado en ${direccion}`, "ok");
       marcar("estado-deploy", "Desplegado", "ok");
       $("val-token").value = direccion;
+      localStorage.setItem("rc.v2.token", direccion);
       await validar();
     } catch (error) {
       marcar("estado-deploy", "Error", "error");
@@ -195,7 +216,7 @@
     try {
       marcar("estado-val", "Validando…", "curso");
       const artifact = await cargarArtifact();
-      const proveedor = new ethers.JsonRpcProvider(RED.rpc, RED.chainId, { staticNetwork: true });
+      const proveedor = await proveedorLectura();
       const codigo = await proveedor.getCode(direccion);
       if (codigo === "0x") throw new Error("Esa dirección no tiene contrato en Polygon.");
 
@@ -261,6 +282,9 @@
       log(error.shortMessage || error.message, "error");
     }
   }
+
+  const guardado = localStorage.getItem("rc.v2.token");
+  if (guardado && ethers.isAddress(guardado)) $("val-token").value = guardado;
 
   $("btn-conectar").addEventListener("click", conectar);
   $("btn-revisar").addEventListener("click", revisar);

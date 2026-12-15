@@ -65,6 +65,12 @@ Lo que no funciona es prometer a la vez "puedes comprar" y "no puedes vender en 
 público minorista: eso no es un activo, es una trampa, y en MiCA o en la normativa de valores de
 cualquier país se lee como oferta de inversión con restricción de salida.
 
+## Estado
+
+V2 está desplegado en `0x020FEa78C934620240e1f07C99C09891067C421E` con estas guardias activas y
+verificado en Polygonscan y Sourcify. El comercio sigue cerrado: mientras `tradingStart` sea 0,
+las reglas de compra no se aplican porque no hay compras.
+
 ## Si se despliega V2
 
 1. `deploy.html`, versión V2, primero en Amoy.

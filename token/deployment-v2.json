@@ -1,0 +1,46 @@
+{
+  "chainId": 137,
+  "network": "Polygon",
+  "contract": "RecasheaCoinV2",
+  "name": "Recashea Coin",
+  "symbol": "RCSHEA",
+  "decimals": 18,
+  "token": "0x020FEa78C934620240e1f07C99C09891067C421E",
+  "owner": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+  "treasury": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+  "reportSigner": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+  "initialSupply": 1000000,
+  "halvingDays": 1825,
+  "rewardFactor": "0.001",
+  "annualMintCap": 100000,
+  "maxClaim": 1000,
+  "claimCooldown": 60,
+  "guardrails": {
+    "maxWalletBps": 200,
+    "maxTxBps": 50,
+    "buyCooldown": 60,
+    "sellLockSeconds": 630720000,
+    "tradingStart": 0,
+    "transfersRestricted": true,
+    "paused": false
+  },
+  "tx": "0xb06fa6d476ecbab9bccb4d2b47f162653a2072d3bc66c28400a8dda1456c83b1",
+  "block": 99067678,
+  "gasUsed": 3005343,
+  "feePol": "0.9722284605",
+  "runtimeBytes": 11673,
+  "compiler": "v0.8.24+commit.e11b9ed9",
+  "settings": "optimizer 200 · evm paris · MIT",
+  "verified": {
+    "polygonscan": "Pass - Verified",
+    "sourcify": "exact_match"
+  },
+  "onChainChecks": "21/21",
+  "registry": {
+    "registered": false,
+    "address": "0x6029ba34f884b1410e002a3555a39ea3283eeee0",
+    "note": "El registro sigue apuntando al token V1. Anotar el V2 exige la firma del dueño."
+  },
+  "previousToken": "0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c",
+  "validatedAt": "2026-12-15"
+}

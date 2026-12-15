@@ -6,11 +6,12 @@
 | --- | --- |
 | Token V1 en Polygon | Desplegado y verificado en Polygonscan y Sourcify |
 | Registro de validación | Desplegado y verificado, sin atestaciones |
-| Contrato V2 (guardias) | Compilado y probado, **sin desplegar** |
+| Contrato V2 (guardias) | **Desplegado** en `0x020FEa…421E`, verificado y validado |
 | Documentación legal por país | Publicada, 27 países |
 | Páginas de despliegue y validación | Publicadas y probadas |
 
-Lo único que falta para lanzar es firmar. Este documento deja el resto hecho.
+El token V2 está desplegado y verificado. Lo que queda es decisión, no ejecución: si se abre
+comercio o no, y si se anota el V2 en el registro.
 
 ## Decisión previa, y es tuya
 
@@ -28,6 +29,20 @@ Dos caminos:
    bloqueo de 20 años empiezan a tener sentido porque hay compradores.
 
 Mezclar los dos, usando V1 y V2 a la vez, es lo único que no funciona.
+
+## Estado del lanzamiento (15 de diciembre)
+
+| Comprobación | Resultado |
+| --- | --- |
+| Contrato desplegado | `0x020FEa78C934620240e1f07C99C09891067C421E` |
+| Polygonscan | Pass - Verified |
+| Sourcify | exact match (runtime y creación) |
+| Suministro y fondo | 1.000.000 en el contrato |
+| Halving | 1.825 días |
+| Guardias | 200 bps cartera, 50 bps operación, 60 s |
+| Bloqueo de venta | 630.720.000 s |
+| Comercio | cerrado |
+| Comprobaciones en cadena | 21 de 21 |
 
 ## La consola: `lanzar.html`
 

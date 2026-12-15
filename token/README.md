@@ -11,7 +11,25 @@ pagar la deuda del usuario en Recashea y comprar en tiendas afiliadas. Cada uso 
 La lista de comprobación completa, con los valores recomendados y la decisión pendiente entre
 V1 y V2, está en `lanzamiento.md`.
 
-## Despliegue actual (Polygon 137)
+## Despliegue V2 (Polygon 137)
+
+| Dato | Valor |
+| --- | --- |
+| Contrato | `0x020FEa78C934620240e1f07C99C09891067C421E` |
+| Transacción | `0xb06fa6d4…6c83b1` (bloque 99067678) |
+| Dueño, tesorería y oráculo | `0xb8AE095350e8B141204b4bD61894be08EFed54fc` |
+| Halving | 1.825 días |
+| Guardias | 2 % por cartera, 0,5 % por operación, 60 s entre compras |
+| Bloqueo de venta | 20 años (630.720.000 s) |
+| Comercio | cerrado (`tradingStart = 0`) |
+| Polygonscan | verificado |
+| Sourcify | exact match |
+| Comprobaciones en cadena | 21 de 21 |
+
+Los datos completos están en `deployment-v2.json`. El registro de validación sigue apuntando al
+token V1 hasta que el dueño anote el V2.
+
+## Despliegue anterior (V1, Polygon 137)
 
 | Contrato | Dirección |
 | --- | --- |
