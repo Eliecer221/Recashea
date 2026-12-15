@@ -4,707 +4,490 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Recashea — Prototipo navegable</title>
-    <meta name="description" content="Índice de pantallas del prototipo Recashea: efectivo, cuotas, comercios, socios y administración." />
+    <meta name="description" content="Índice del prototipo Recashea: efectivo inmediato, cuotas sin interés, comercios aliados, socios de franquicia y administración." />
     <meta name="theme-color" content="#0E7490" />
+    <link rel="icon" href="images/recashea_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --cian: #0e7490;
-        --azul: #1d4ed8;
-        --fondo: #f4f8fa;
-        --superficie: #ffffff;
-        --superficie-baja: #eaf1f5;
-        --borde: #dce6ec;
-        --texto: #0f172a;
-        --texto-suave: #475569;
-        --exito: #137a3e;
-        --aviso: #9a5b00;
-        --radio: 20px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        background: var(--fondo);
-        color: var(--texto);
-        font-family: "Instrument Sans", system-ui, sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      h1,
-      h2,
-      h3 {
-        font-family: "Lexend", system-ui, sans-serif;
-        margin: 0;
-        letter-spacing: -0.02em;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .envoltura {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 28px 20px 72px;
-      }
-
-      header.portada {
-        background: linear-gradient(135deg, var(--cian), #0b5f77 60%, #0a4f63);
-        color: #fff;
-        border-radius: 28px;
-        padding: 36px 32px;
-        display: grid;
-        gap: 18px;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-      }
-
-      .marca {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-family: "Lexend", sans-serif;
-        font-weight: 700;
-        font-size: 18px;
-      }
-
-      .logo {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background: #fff;
-        color: var(--cian);
-        display: grid;
-        place-items: center;
-        font-size: 15px;
-        font-weight: 700;
-      }
-
-      .portada h1 {
-        font-size: clamp(26px, 4vw, 38px);
-        line-height: 1.1;
-      }
-
-      .portada p {
-        margin: 10px 0 0;
-        max-width: 62ch;
-        color: #d7f1f7;
-        font-size: 15px;
-        line-height: 1.55;
-      }
-
-      .pastillas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 16px;
-      }
-
-      .pastilla {
-        background: rgba(255, 255, 255, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 600;
-      }
-
-      .boton {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #fff;
-        color: var(--azul);
-        font-weight: 600;
-        border-radius: 999px;
-        padding: 12px 20px;
-        font-size: 14px;
-        border: 0;
-        cursor: pointer;
-      }
-
-      .boton:hover {
-        background: #eaf1f5;
-      }
-
-      .boton-secundario {
-        background: rgba(255, 255, 255, 0.14);
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.35);
-      }
-
-      .boton-secundario:hover {
-        background: rgba(255, 255, 255, 0.24);
-      }
-
-      section {
-        margin-top: 36px;
-      }
-
-      .titulo-seccion {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 16px;
-        flex-wrap: wrap;
-      }
-
-      .titulo-seccion h2 {
-        font-size: 20px;
-      }
-
-      .titulo-seccion span {
-        color: var(--texto-suave);
-        font-size: 13px;
-      }
-
-      .rejilla {
-        display: grid;
-        gap: 16px;
-        grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
-      }
-
-      .tarjeta {
-        background: var(--superficie);
-        border: 1px solid var(--borde);
-        border-radius: var(--radio);
-        padding: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        transition: border-color 120ms ease-out, transform 120ms ease-out;
-      }
-
-      .tarjeta:hover {
-        border-color: #b6ccd6;
-        transform: translateY(-2px);
-      }
-
-      .tarjeta-cabeza {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .icono {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: var(--superficie-baja);
-        color: var(--cian);
-        display: grid;
-        place-items: center;
-        font-size: 18px;
-        flex: 0 0 auto;
-      }
-
-      .tarjeta h3 {
-        font-size: 15px;
-      }
-
-      .tarjeta p {
-        margin: 0;
-        color: var(--texto-suave);
-        font-size: 13.5px;
-        line-height: 1.5;
-        flex: 1;
-      }
-
-      .pie-tarjeta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        margin-top: 2px;
-      }
-
-      .ruta {
-        font-family: "Spline Sans Mono", monospace;
-        font-size: 11px;
-        color: #64748b;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .abrir {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--azul);
-        white-space: nowrap;
-      }
-
-      .etiqueta {
-        font-size: 11px;
-        font-weight: 600;
-        border-radius: 999px;
-        padding: 3px 9px;
-        background: var(--superficie-baja);
-        color: var(--texto-suave);
-      }
-
-      .etiqueta.nucleo {
-        background: #dcf5e5;
-        color: #0b4f27;
-      }
-
-      .etiqueta.dinero {
-        background: #fff0d1;
-        color: #6b3e00;
-      }
-
-      .etiqueta.admin {
-        background: #e0e7ff;
-        color: #1e3a8a;
-      }
-
-      .recorrido {
-        background: var(--superficie);
-        border: 1px solid var(--borde);
-        border-radius: var(--radio);
-        padding: 22px;
-      }
-
-      .pasos {
-        display: grid;
-        gap: 14px;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        counter-reset: paso;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .pasos li {
-        counter-increment: paso;
-        display: flex;
-        gap: 10px;
-        font-size: 13.5px;
-        line-height: 1.5;
-        color: var(--texto-suave);
-      }
-
-      .pasos li::before {
-        content: counter(paso);
-        flex: 0 0 auto;
-        width: 24px;
-        height: 24px;
-        border-radius: 999px;
-        background: var(--cian);
-        color: #fff;
-        font-weight: 700;
-        font-size: 12px;
-        display: grid;
-        place-items: center;
-      }
-
-      .pasos a {
-        color: var(--texto);
-        font-weight: 600;
-        text-decoration: underline;
-        text-decoration-color: #b6ccd6;
-        text-underline-offset: 3px;
-      }
-
-      .documentos {
-        display: grid;
-        gap: 12px;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      }
-
-      .documento {
-        background: var(--superficie);
-        border: 1px solid var(--borde);
-        border-radius: 16px;
-        padding: 16px 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .documento strong {
-        font-size: 14px;
-      }
-
-      .documento span {
-        font-size: 12.5px;
-        color: var(--texto-suave);
-        line-height: 1.5;
-      }
-
-      .nota {
-        margin-top: 28px;
-        font-size: 12.5px;
-        color: var(--texto-suave);
-        line-height: 1.6;
-        border-top: 1px solid var(--borde);
-        padding-top: 18px;
-      }
-
-      .vista-previa {
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.55);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        z-index: 50;
-      }
-
-      .vista-previa.abierta {
-        display: flex;
-      }
-
-      .marco {
-        width: min(420px, 92vw);
-        height: min(880px, 88vh);
-        background: #0f172a;
-        border-radius: 34px;
-        padding: 10px;
-        position: relative;
-        box-shadow: 0 30px 80px rgba(15, 23, 42, 0.45);
-      }
-
-      .marco iframe {
-        width: 100%;
-        height: 100%;
-        border: 0;
-        border-radius: 26px;
-        background: #fff;
-      }
-
-      .cerrar {
-        position: absolute;
-        top: -14px;
-        right: -14px;
-        width: 40px;
-        height: 40px;
-        border-radius: 999px;
-        border: 0;
-        background: #fff;
-        color: var(--texto);
-        font-size: 18px;
-        cursor: pointer;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
-      }
-
-      @media (max-width: 720px) {
-        header.portada {
-          grid-template-columns: 1fr;
-          padding: 26px 22px;
-        }
-      }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/design/tailwind.config.js"></script>
+    <link rel="stylesheet" href="assets/design/tokens.css" />
   </head>
-  <body>
-    <div class="envoltura">
-      <header class="portada">
-        <div>
-          <div class="marca"><span class="logo">rc</span> recashea</div>
-          <h1>Prototipo navegable</h1>
-          <p>
-            Catorce pantallas móviles del producto: efectivo disponible, solicitud de préstamo, cuotas,
-            garantías, contrato, comercios aliados, socios de franquicia y paneles de administración.
-            Todo funciona con datos de ejemplo y sin backend.
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/90 backdrop-blur border-b border-light-outline-variant">
+      <div class="max-w-[1120px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="./" class="flex items-center gap-gutter-sm min-w-0">
+          <img src="images/recashea_logo.png" alt="Logo Recashea" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+          <span class="flex flex-col min-w-0 leading-none">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">recashea</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-blue">Prototipo navegable</span>
+          </span>
+        </a>
+        <nav aria-label="Navegación del índice" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#usuario" class="font-label text-label-lg text-light-on-surface-variant hover:text-brand-cyan transition-colors duration-state-change">Pantallas</a>
+          <a href="#documentos" class="font-label text-label-lg text-light-on-surface-variant hover:text-brand-cyan transition-colors duration-state-change">Documentos</a>
+          <a href="#sistema" class="font-label text-label-lg text-light-on-surface-variant hover:text-brand-cyan transition-colors duration-state-change">Sistema de diseño</a>
+        </nav>
+        <button type="button" data-ruta="pantallas/inicio-efectivo/InicioEfectivo.html" data-titulo="Inicio" class="abrir inline-flex items-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-xl py-gutter-sm rounded-full hover:bg-brand-cyan transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+          <span class="hidden sm:inline">Empezar por el inicio</span>
+          <span class="sm:hidden">Empezar</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-[1120px] mx-auto px-gutter-xl py-section flex flex-col gap-section">
+      <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-section flex flex-col lg:flex-row lg:items-end gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md grow">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-[0.14em] text-on-brand-cyan/80">Efectivo inmediato · Compras en cuotas sin interés</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-brand-cyan">Catorce pantallas, un solo sistema</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-brand-cyan/90 max-w-[62ch]">
+            Recorrido completo del producto: efectivo disponible, solicitud del préstamo, cuotas,
+            garantías, firma electrónica, comercios aliados, socios de franquicia y paneles de
+            administración. Todo con datos de ejemplo y sin backend.
           </p>
-          <div class="pastillas">
-            <span class="pastilla">75 % de las pantallas son móviles (390 px)</span>
-            <span class="pastilla">Diseño: cian #0E7490 + azul #1D4ED8</span>
-            <span class="pastilla">Lexend · Instrument Sans · Spline Sans Mono</span>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs bg-white/15 text-on-brand-cyan px-gutter-md py-gutter-xs rounded-full font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">smartphone</span> 75 % de las pantallas son móviles (390 px)
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs bg-white/15 text-on-brand-cyan px-gutter-md py-gutter-xs rounded-full font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">palette</span> Cian #0E7490 · Azul #1D4ED8
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs bg-white/15 text-on-brand-cyan px-gutter-md py-gutter-xs rounded-full font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">text_fields</span> Lexend · Instrument Sans · Spline Sans Mono
+            </span>
           </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 10px">
-          <a class="boton" href="pantallas/inicio-efectivo/InicioEfectivo.html">Empezar por el inicio →</a>
-          <a class="boton boton-secundario" href="docs/recashea_design_system.md">Ver sistema de diseño</a>
-        </div>
-      </header>
-
-      <section aria-labelledby="t-usuario">
-        <div class="titulo-seccion">
-          <h2 id="t-usuario">Experiencia del usuario</h2>
-          <span>Del registro al pago de la última cuota</span>
-        </div>
-        <div class="rejilla">
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">⌂</span>
-              <h3>Inicio — Efectivo disponible</h3>
-            </div>
-            <p>Línea de crédito, nivel del usuario, accesos rápidos y próximo vencimiento.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/inicio-efectivo</span>
-              <a class="abrir" href="pantallas/inicio-efectivo/InicioEfectivo.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">✎</span>
-              <h3>Registro — Verificación KYC</h3>
-            </div>
-            <p>Alta del usuario con documento, selfie y aceptación del contrato marco.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/registro-verificacion</span>
-              <a class="abrir" href="pantallas/registro-verificacion/RegistroVerificacion.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">$</span>
-              <h3>Solicitar efectivo</h3>
-            </div>
-            <p>Simulador de monto y plazo, costo total y confirmación del desembolso.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/solicitar-efectivo</span>
-              <a class="abrir" href="pantallas/solicitar-efectivo/SolicitarEfectivo.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">⚖</span>
-              <h3>Garantías — Nómina y bienes</h3>
-            </div>
-            <p>Respaldo del préstamo: domiciliación de nómina, vehículos o inmuebles.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/garantias-afiliacion</span>
-              <a class="abrir" href="pantallas/garantias-afiliacion/GarantiasAfiliacion.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">✍</span>
-              <h3>Contrato — Firma electrónica</h3>
-            </div>
-            <p>Pagaré digital, sello biométrico y evidencia electrónica de la aceptación.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/contrato-firma</span>
-              <a class="abrir" href="pantallas/contrato-firma/ContratoFirma.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">▤</span>
-              <h3>Pagos — Cuotas y reporte</h3>
-            </div>
-            <p>Plan de cuotas, próxima fecha, pago anticipado y comprobante.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/pagos-cuotas</span>
-              <a class="abrir" href="pantallas/pagos-cuotas/PagosCuotas.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">↻</span>
-              <h3>Pagos — Refinanciar deuda</h3>
-            </div>
-            <p>Reestructuración de saldo con nuevo calendario y costo comparado.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/refinanciar-deuda</span>
-              <a class="abrir" href="pantallas/refinanciar-deuda/RefinanciarDeuda.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">☺</span>
-              <h3>Perfil — Nivel y cuentas</h3>
-            </div>
-            <p>Datos del usuario, nivel de confianza, cuentas bancarias y cierre de sesión.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/perfil-nivel</span>
-              <a class="abrir" href="pantallas/perfil-nivel/PerfilNivel.html">Abrir →</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="t-comercios">
-        <div class="titulo-seccion">
-          <h2 id="t-comercios">Comercios aliados y socios</h2>
-          <span>Financiamiento en cuotas y red de franquicia</span>
-        </div>
-        <div class="rejilla">
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">▣</span>
-              <h3>Comercios — Panel de tienda</h3>
-            </div>
-            <p>Ventas financiadas, comisiones, saldo por liquidar y ventas del día.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/comercios-app</span>
-              <a class="abrir" href="pantallas/comercios-app/ComerciosApp.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">＋</span>
-              <h3>Comercios — Alta de tienda</h3>
-            </div>
-            <p>Registro del aliado con RIF, cuenta de abono y condiciones comerciales.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/comercios-registro</span>
-              <a class="abrir" href="pantallas/comercios-registro/ComerciosRegistro.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">≡</span>
-              <h3>Comercios — Liquidaciones</h3>
-            </div>
-            <p>Historial de liquidaciones desde la cuenta madre y estado de cada pago.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/comercios-liquidaciones</span>
-              <a class="abrir" href="pantallas/comercios-liquidaciones/ComerciosLiquidaciones.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">◆</span>
-              <h3>Socios — Franquicia e invitaciones</h3>
-            </div>
-            <p>Programa de socios promotores por invitación con 30 % de la ganancia neta.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/socios-franquicia</span>
-              <a class="abrir" href="pantallas/socios-franquicia/SociosFranquicia.html">Abrir →</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="t-admin">
-        <div class="titulo-seccion">
-          <h2 id="t-admin">Administración</h2>
-          <span>Operación, cobranza y control</span>
-        </div>
-        <div class="rejilla">
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">⚙</span>
-              <h3>Admin — Panel maestro</h3>
-            </div>
-            <p>Cartera, mora, aprobaciones, comercios y métricas del negocio.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/admin-panel</span>
-              <a class="abrir" href="pantallas/admin-panel/AdminPanel.html">Abrir →</a>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta-cabeza">
-              <span class="icono">▤</span>
-              <h3>Admin móvil — Panel Android</h3>
-            </div>
-            <p>Versión compacta del panel maestro para revisar la operación desde el teléfono.</p>
-            <div class="pie-tarjeta">
-              <span class="ruta">pantallas/admin-movil</span>
-              <a class="abrir" href="pantallas/admin-movil/AdminMovil.html">Abrir →</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="t-recorrido">
-        <div class="titulo-seccion">
-          <h2 id="t-recorrido">Recorrido recomendado</h2>
-          <span>Sigue el flujo real del usuario</span>
-        </div>
-        <div class="recorrido">
-          <ol class="pasos">
-            <li><span><a href="pantallas/registro-verificacion/RegistroVerificacion.html">Registro y KYC</a>: documento, selfie y contrato.</span></li>
-            <li><span><a href="pantallas/inicio-efectivo/InicioEfectivo.html">Inicio</a>: la línea disponible y el próximo pago.</span></li>
-            <li><span><a href="pantallas/solicitar-efectivo/SolicitarEfectivo.html">Solicitar efectivo</a>: monto, plazo y costo total.</span></li>
-            <li><span><a href="pantallas/garantias-afiliacion/GarantiasAfiliacion.html">Garantías</a>: nómina, vehículo o inmueble.</span></li>
-            <li><span><a href="pantallas/contrato-firma/ContratoFirma.html">Firma electrónica</a>: pagaré y evidencia digital.</span></li>
-            <li><span><a href="pantallas/pagos-cuotas/PagosCuotas.html">Cuotas</a>: pago, comprobante o refinanciación.</span></li>
-            <li><span><a href="pantallas/comercios-app/ComerciosApp.html">Comercios</a>: venta financiada y liquidación.</span></li>
-            <li><span><a href="pantallas/admin-panel/AdminPanel.html">Administración</a>: cartera, mora y aprobaciones.</span></li>
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="t-docs">
-        <div class="titulo-seccion">
-          <h2 id="t-docs">Documentos del proyecto</h2>
-          <span>Sistema de diseño y base legal</span>
-        </div>
-        <div class="documentos">
-          <a class="documento" href="docs/recashea_design_system.md">
-            <strong>Sistema de diseño</strong>
-            <span>Paleta, tipografía, espaciado, radios, movimiento y componentes.</span>
+        <div class="flex flex-col gap-gutter-sm shrink-0">
+          <a href="#usuario" class="inline-flex items-center justify-center gap-gutter-sm bg-white text-brand-cyan font-label text-label-lg px-gutter-xl py-gutter-md rounded-full hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span> Ver las pantallas
           </a>
-          <a class="documento" href="docs/contrato_marco_tripartito_recashea.md">
-            <strong>Contrato marco tripartito</strong>
-            <span>Financiamiento electrónico, pagaré digital y comercios aliados.</span>
-          </a>
-          <a class="documento" href="docs/contrato_de_franquicia_y_socios_promotores_30_neto_recashea.md">
-            <strong>Franquicia y socios promotores</strong>
-            <span>Licencia de marca, invitaciones y 30 % de la ganancia neta.</span>
-          </a>
-          <a class="documento" href="docs/paquete_legal_de_constituci_n_y_registro_recashea_c.a..md">
-            <strong>Constitución y registro</strong>
-            <span>SAREN, SAPI, SENIAT, SUNDDE y checklist de entes venezolanos.</span>
+          <a href="docs/recashea_design_system.md" class="inline-flex items-center justify-center gap-gutter-sm border border-white/40 text-on-brand-cyan font-label text-label-lg px-gutter-xl py-gutter-md rounded-full hover:bg-white/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span> Sistema de diseño
           </a>
         </div>
       </section>
 
-      <p class="nota">
-        Prototipo de interfaz con datos de ejemplo. No procesa pagos reales, no valida identidad y no
-        sustituye la revisión legal de los contratos. Las pantallas cargan Tailwind, Material Symbols y
-        las tipografías desde CDN, así que necesitan conexión a internet.
-      </p>
-    </div>
+      <section id="sistema" class="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pantallas</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">14</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ocho de usuario, cuatro de comercios y socios, dos de administración</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recorrido guiado</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">8</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Del registro al pago de la última cuota</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Documentos</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">4</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sistema de diseño y base legal de la operación</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tokens compartidos</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">1</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Una sola fuente de color, forma, tipografía y movimiento</span>
+        </article>
+      </section>
 
-    <div class="vista-previa" id="vista-previa" role="dialog" aria-modal="true" aria-label="Vista previa">
-      <div class="marco">
-        <button class="cerrar" id="cerrar-vista" aria-label="Cerrar vista previa">×</button>
-        <iframe id="marco-pantalla" title="Vista previa de la pantalla" loading="lazy"></iframe>
+        <section id="usuario" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Experiencia del usuario</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Del registro al pago de la última cuota</p>
+          </div>
+          <div class="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Inicio</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Efectivo disponible</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Línea de crédito, nivel del usuario, accesos rápidos y próximo vencimiento.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/inicio-efectivo</code>
+              <button type="button" data-ruta="pantallas/inicio-efectivo/InicioEfectivo.html" data-titulo="Efectivo disponible" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fingerprint</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Registro</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Verificación KYC</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alta del usuario con documento, selfie y aceptación del contrato marco.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/registro-verificacion</code>
+              <button type="button" data-ruta="pantallas/registro-verificacion/RegistroVerificacion.html" data-titulo="Verificación KYC" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Solicitar</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Simulador de efectivo</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Monto, plazo, costo total y confirmación del desembolso.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/solicitar-efectivo</code>
+              <button type="button" data-ruta="pantallas/solicitar-efectivo/SolicitarEfectivo.html" data-titulo="Simulador de efectivo" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Garantías</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nómina y bienes</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Respaldo del préstamo: domiciliación de nómina, vehículos o inmuebles.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/garantias-afiliacion</code>
+              <button type="button" data-ruta="pantallas/garantias-afiliacion/GarantiasAfiliacion.html" data-titulo="Nómina y bienes" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">draw</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Contrato</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Firma electrónica</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pagaré digital, sello biométrico y evidencia de la aceptación.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/contrato-firma</code>
+              <button type="button" data-ruta="pantallas/contrato-firma/ContratoFirma.html" data-titulo="Firma electrónica" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Pagos</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cuotas y reporte</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Plan de cuotas, próxima fecha, pago anticipado y comprobante.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/pagos-cuotas</code>
+              <button type="button" data-ruta="pantallas/pagos-cuotas/PagosCuotas.html" data-titulo="Cuotas y reporte" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">autorenew</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Pagos</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Refinanciar deuda</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Reestructuración del saldo con nuevo calendario y costo comparado.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/refinanciar-deuda</code>
+              <button type="button" data-ruta="pantallas/refinanciar-deuda/RefinanciarDeuda.html" data-titulo="Refinanciar deuda" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Perfil</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nivel y cuentas</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Datos del usuario, nivel de confianza, cuentas bancarias y cierre de sesión.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/perfil-nivel</code>
+              <button type="button" data-ruta="pantallas/perfil-nivel/PerfilNivel.html" data-titulo="Nivel y cuentas" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section id="comercios" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Comercios y socios</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financiamiento en cuotas y red de franquicia</p>
+          </div>
+          <div class="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Comercios</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Panel de tienda</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ventas financiadas, comisiones, saldo por liquidar y ventas del día.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/comercios-app</code>
+              <button type="button" data-ruta="pantallas/comercios-app/ComerciosApp.html" data-titulo="Panel de tienda" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_business</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Comercios</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Alta de tienda</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Registro del aliado con RIF, cuenta de abono y condiciones comerciales.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/comercios-registro</code>
+              <button type="button" data-ruta="pantallas/comercios-registro/ComerciosRegistro.html" data-titulo="Alta de tienda" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Comercios</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Liquidaciones</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Historial de liquidaciones desde la cuenta madre y estado de cada pago.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/comercios-liquidaciones</code>
+              <button type="button" data-ruta="pantallas/comercios-liquidaciones/ComerciosLiquidaciones.html" data-titulo="Liquidaciones" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">workspace_premium</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Socios</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Franquicia 30 % neto</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Código de invitación, socios activos y contrato de franquicia (Anexo A).</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/socios-franquicia</code>
+              <button type="button" data-ruta="pantallas/socios-franquicia/SociosFranquicia.html" data-titulo="Franquicia 30 % neto" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section id="administracion" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Administración</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Operación centralizada de la plataforma</p>
+          </div>
+          <div class="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Administración</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Panel maestro</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cartera, mora, aprobación de comercios y bóveda de sellos biométricos.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/admin-panel</code>
+              <button type="button" data-ruta="pantallas/admin-panel/AdminPanel.html" data-titulo="Panel maestro" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-cyan grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">smartphone</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full">Administración</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs grow">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Panel móvil</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">La misma operación en formato Android: cortes, cobranza y aprobaciones.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <code class="font-mono text-mono-sm text-light-on-surface-variant truncate">pantallas/admin-movil</code>
+              <button type="button" data-ruta="pantallas/admin-movil/AdminMovil.html" data-titulo="Panel móvil" class="abrir inline-flex items-center gap-gutter-xs font-label text-label-lg text-brand-blue hover:text-brand-cyan transition-colors duration-state-change ease-state-change">
+                Abrir <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section id="documentos" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Documentos</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sistema de diseño y base legal de la operación</p>
+          </div>
+          <div class="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+          <a href="docs/recashea_design_system.md" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-blue grid place-items-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">palette</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sistema de diseño</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Paleta, tipografía, espaciado, radios, movimiento y componentes.</p>
+            <span class="mt-auto pt-gutter-sm inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant group-hover:text-brand-cyan">
+              Leer documento <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+            </span>
+          </a>
+          <a href="docs/contrato_marco_tripartito_recashea.md" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-blue grid place-items-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">gavel</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contrato marco tripartito</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financiamiento electrónico, pagaré digital y comercios aliados.</p>
+            <span class="mt-auto pt-gutter-sm inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant group-hover:text-brand-cyan">
+              Leer documento <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+            </span>
+          </a>
+          <a href="docs/contrato_de_franquicia_y_socios_promotores_30_neto_recashea.md" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-blue grid place-items-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handshake</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Franquicia y socios promotores</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Licencia de marca, invitaciones y 30 % de la ganancia neta.</p>
+            <span class="mt-auto pt-gutter-sm inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant group-hover:text-brand-cyan">
+              Leer documento <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+            </span>
+          </a>
+          <a href="docs/paquete_legal_de_constituci_n_y_registro_recashea_c.a..md" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm transition-all duration-state-change ease-state-change hover:border-brand-cyan hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+            <span class="w-11 h-11 rounded-md bg-light-surface-container text-brand-blue grid place-items-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Constitución y registro</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">SAREN, SAPI, SENIAT, SUNDDE y checklist de entes venezolanos.</p>
+            <span class="mt-auto pt-gutter-sm inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant group-hover:text-brand-cyan">
+              Leer documento <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+            </span>
+          </a>
+          </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1120px] mx-auto px-gutter-xl py-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-[70ch]">
+          Prototipo de interfaz con datos ficticios. Los montos, nombres, cédulas, RIF y referencias son ejemplos.
+          No constituye oferta de crédito ni asesoría legal o financiera.
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <a href="docs/recashea_design_system.md" class="font-label text-label-sm text-brand-blue hover:text-brand-cyan">Sistema de diseño</a>
+          <a href="https://github.com/Eliecer221/Recashea" class="font-label text-label-sm text-light-on-surface-variant hover:text-brand-cyan">Repositorio</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="velo" class="rc-velo" hidden role="dialog" aria-modal="true" aria-labelledby="velo-titulo">
+      <div class="flex flex-col items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg w-full justify-between">
+          <span id="velo-titulo" class="font-label text-label-lg text-white">Vista previa</span>
+          <div class="flex items-center gap-gutter-sm">
+            <a id="velo-enlace" href="#" target="_blank" rel="noopener" class="font-label text-label-sm text-white/80 hover:text-white underline">Abrir en pestaña</a>
+            <button id="velo-cerrar" type="button" class="w-9 h-9 rounded-full bg-white/15 text-white grid place-items-center hover:bg-white/25" aria-label="Cerrar vista previa">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="rc-marco">
+          <iframe id="velo-marco" title="Vista previa de la pantalla" loading="lazy"></iframe>
+        </div>
       </div>
     </div>
 
     <script>
-      const vista = document.getElementById("vista-previa");
-      const marco = document.getElementById("marco-pantalla");
+      (function () {
+        var velo = document.getElementById('velo');
+        var marco = document.getElementById('velo-marco');
+        var titulo = document.getElementById('velo-titulo');
+        var enlace = document.getElementById('velo-enlace');
 
-      document.addEventListener("click", (evento) => {
-        const enlace = evento.target.closest('a[href^="pantallas/"]');
-        if (!enlace) return;
-        evento.preventDefault();
-        marco.src = enlace.getAttribute("href");
-        vista.classList.add("abierta");
-      });
+        function abrir(ruta, nombre) {
+          marco.src = ruta;
+          titulo.textContent = nombre || 'Vista previa';
+          enlace.href = ruta;
+          velo.hidden = false;
+          document.body.style.overflow = 'hidden';
+          document.getElementById('velo-cerrar').focus();
+        }
 
-      const cerrar = () => {
-        vista.classList.remove("abierta");
-        marco.src = "about:blank";
-      };
+        function cerrar() {
+          velo.hidden = true;
+          marco.src = 'about:blank';
+          document.body.style.overflow = '';
+        }
 
-      document.getElementById("cerrar-vista").addEventListener("click", cerrar);
-      vista.addEventListener("click", (evento) => {
-        if (evento.target === vista) cerrar();
-      });
-      document.addEventListener("keydown", (evento) => {
-        if (evento.key === "Escape" && vista.classList.contains("abierta")) cerrar();
-      });
+        Array.prototype.forEach.call(document.querySelectorAll('.abrir'), function (boton) {
+          boton.addEventListener('click', function () {
+            abrir(boton.dataset.ruta, boton.dataset.titulo);
+          });
+        });
+
+        document.getElementById('velo-cerrar').addEventListener('click', cerrar);
+        velo.addEventListener('click', function (evento) {
+          if (evento.target === velo) cerrar();
+        });
+        document.addEventListener('keydown', function (evento) {
+          if (evento.key === 'Escape' && !velo.hidden) cerrar();
+        });
+      })();
     </script>
   </body>
 </html>

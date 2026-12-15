@@ -44,9 +44,15 @@ Spline Sans Mono desde CDN, así que necesitan conexión a internet.
 
 ```
 index.html                 Índice con vista previa en marco de teléfono
+assets/design/             Tokens compartidos: tailwind.config.js y tokens.css
+images/recashea_logo.png   Logotipo local
 pantallas/<seccion>/       Una carpeta por pantalla, con navegación entre ellas
 docs/                      Sistema de diseño y documentos legales
 ```
+
+Los tokens de color, radio, espacio, tipografía y movimiento viven en
+`assets/design/tailwind.config.js`; las catorce pantallas y el índice lo cargan desde ahí, así
+que un cambio de diseño se hace una sola vez.
 
 Las pantallas se enlazan entre sí con rutas relativas (`../pagos-cuotas/PagosCuotas.html`), de modo
 que el recorrido del usuario funciona sin servidor especial: cualquier servidor de archivos

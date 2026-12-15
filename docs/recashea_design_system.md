@@ -214,3 +214,51 @@ Component implementations live as individual HTML sticker sheet files in
 - **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
 - **List** → `@components/list.html` — `list-single`, `list-two-line`, `list-leading-icon`, `list-trailing-action`, `list-interactive`, `list-interactive-2`
 - **Typography** → `@components/typography.html` — `typography-display`, `typography-body`, `typography-label`
+
+## Arquitectura del prototipo
+
+El prototipo no tiene build. Los tokens viven en un solo lugar y las catorce pantallas los
+consumen desde ahí, de modo que un cambio de color, radio o tipografía se hace una vez.
+
+```
+recashea/
+├── index.html                    Índice: navegación, vista previa y documentos
+├── assets/design/
+│   ├── tailwind.config.js        Fuente única de tokens (color, radio, espacio, tipo, movimiento)
+│   └── tokens.css                Variables CSS espejo + marco de teléfono + foco y movimiento
+├── images/recashea_logo.png      Logotipo local (sin depender de URLs externas)
+├── pantallas/<seccion>/<Pantalla>.html
+└── docs/                         Sistema de diseño y documentos legales
+```
+
+### Capas
+
+1. **Tokens.** `assets/design/tailwind.config.js` expone la paleta, la escala de radios
+   (8/12/16/20/28 px), los espacios de gutter, las familias tipográficas y las curvas de
+   movimiento. `tokens.css` repite esos valores como variables CSS (`--rc-cyan`,
+   `--rc-radius-lg`, `--rc-duration-enter`…) para lo que no pasa por Tailwind.
+2. **Pantallas.** Cada archivo carga Tailwind CDN, el config compartido y las tipografías
+   Lexend, Instrument Sans y Spline Sans Mono. No hay estilos de color propios: todo sale de
+   las clases del sistema (`bg-brand-cyan`, `text-light-on-surface-variant`, `rounded-xl`).
+3. **Índice.** Usa el mismo config y las mismas clases que las pantallas, más el marco de
+   teléfono de `tokens.css` para la vista previa. Así el índice no se siente como otro
+   producto.
+4. **Entrega.** Sitio estático puro: Render sirve la raíz del repositorio y GitHub Pages
+   actúa de respaldo. Cada push a `main` republica.
+
+### Cómo añadir una pantalla
+
+1. Crea `pantallas/<seccion>/<Nombre>.html` copiando el encabezado de otra pantalla: Tailwind
+   CDN, `../../assets/design/tailwind.config.js`, tipografías y `tokens.css` si necesitas el
+   foco o el movimiento.
+2. Construye con las clases del sistema; no escribas hex sueltos.
+3. Enlaza la pantalla desde el índice añadiendo su entrada en la sección correspondiente.
+4. Añade el enlace de vuelta al índice con el botón `rc-volver` que ya usan las demás.
+
+### Reglas de consistencia
+
+- Un solo cian (`#0E7490`) y un solo azul (`#1D4ED8`); el resto son estados.
+- Radios de 20 px en tarjetas y de 999 px en botones y chips.
+- Cifras siempre tabulares (`tabular-nums`) y referencias en monoespaciada.
+- Transiciones de 120 ms para estados y 220 ms para superficies; nada más largo.
+- Ningún texto de relleno: cada pantalla responde a una pregunta del usuario.
