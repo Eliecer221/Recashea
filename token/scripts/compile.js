@@ -21,6 +21,13 @@ const CONTRATOS = [
     metadata: "metadata.json",
   },
   {
+    entrada: "contracts/RecasheaCoinV2.sol",
+    nombre: "RecasheaCoinV2",
+    artifact: "TokenV2.json",
+    standard: "standard-input-v2.json",
+    metadata: "metadata-v2.json",
+  },
+  {
     entrada: "contracts/RecasheaTokenRegistry.sol",
     nombre: "RecasheaTokenRegistry",
     artifact: "Registry.json",

@@ -27,6 +27,7 @@ bloques, están en `deployment.json`.
 | App de uso | `app.html` + `app.js` | Minar, aplicar a deuda y pagar en tiendas |
 | Relé | `relay/server.js` | Firma vales con la clave del oráculo (solo servidor) |
 | Registro de validación | `contracts/RecasheaTokenRegistry.sol` | Token validado por quórum de instituciones |
+| Versión con guardias | `contracts/RecasheaCoinV2.sol` | Anti bot, anti ballena y bloqueo de venta de 20 años |
 | Verificación | `scripts/verify.js` | 21 comprobaciones contra Polygon y Polygonscan |
 | Página de validación | `validacion.html` + `validacion.js` | Estado del token leído de la cadena |
 | Pruebas | `test/` | 27 pruebas de contrato con Hardhat |

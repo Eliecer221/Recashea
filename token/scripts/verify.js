@@ -64,7 +64,7 @@ async function main() {
     process.exit(1);
   }
 
-  const artifact = cargarArtifact("Token.json");
+  const artifact = cargarArtifact(process.env.ARTIFACT || "Token.json");
   const provider = new ethers.JsonRpcProvider(RPC_URL, CHAIN_ID, { staticNetwork: true });
 
   // 1. Red y código

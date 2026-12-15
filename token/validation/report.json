@@ -1,11 +1,11 @@
 {
-  "generadoEn": "2026-12-15T02:37:26.207Z",
+  "generadoEn": "2026-12-15T02:55:02.982Z",
   "chainId": 137,
   "token": "0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c",
-  "registro": "0x6029ba34f884b1410e002a3555a39ea3283eeee0",
+  "registro": null,
   "resumen": {
-    "ok": 23,
-    "avisos": 2,
+    "ok": 22,
+    "avisos": 1,
     "fallos": 0
   },
   "comprobaciones": [
@@ -123,16 +123,6 @@
       "nombre": "Polygonscan reconoce el token",
       "estado": "aviso",
       "detalle": "NOTOK"
-    },
-    {
-      "nombre": "Registro desplegado",
-      "estado": "ok",
-      "detalle": "8043 bytes"
-    },
-    {
-      "nombre": "Validación institucional",
-      "estado": "aviso",
-      "detalle": "0/2 atestaciones"
     }
   ],
   "datos": {
@@ -163,12 +153,6 @@
       "SwarmSource": "",
       "SimilarMatch": ""
     },
-    "registro": {
-      "direccion": "0x6029ba34f884b1410e002a3555a39ea3283eeee0",
-      "validado": false,
-      "aprobaciones": 0,
-      "quorum": 2,
-      "tokens": 0
-    }
+    "registro": null
   }
 }

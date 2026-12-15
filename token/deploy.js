@@ -87,10 +87,16 @@
       (red ? "bg-success-container text-on-success-container" : "bg-warning-container text-on-warning-container");
   }
 
+  function versionElegida() {
+    const selector = $("version");
+    return selector ? selector.value : "v1";
+  }
+
   async function cargarArtifact() {
     if (estado.artifact) return estado.artifact;
-    const respuesta = await fetch("artifacts/Token.json", { cache: "no-store" });
-    if (!respuesta.ok) throw new Error("No se pudo cargar artifacts/Token.json");
+    const archivo = versionElegida() === "v2" ? "artifacts/TokenV2.json" : "artifacts/Token.json";
+    const respuesta = await fetch(archivo, { cache: "no-store" });
+    if (!respuesta.ok) throw new Error(`No se pudo cargar ${archivo}`);
     estado.artifact = await respuesta.json();
     return estado.artifact;
   }

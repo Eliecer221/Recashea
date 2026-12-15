@@ -3,6 +3,12 @@
 Todo lo que una institución revisa antes de aceptar un token, ordenado, con el estado real de
 cada punto. Lo que no está hecho se dice; no se marca como aprobado.
 
+## Guardias anti bot y anti ballena
+
+Las reglas de límites y el bloqueo de venta de 20 años están en
+`anti-bot-ballenas.md`, con los números y con la explicación de por qué exigen desplegar V2:
+el token actual es inmutable.
+
 ## Despliegue en producción
 
 | Dato | Valor |

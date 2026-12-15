@@ -1,11 +1,11 @@
 # Reporte de verificación de Recashea Coin
 
-Generado: 2026-12-15T02:37:26.207Z
+Generado: 2026-12-15T02:55:02.982Z
 Red: Polygon (137)
 Token: 0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c
-Registro: 0x6029ba34f884b1410e002a3555a39ea3283eeee0
+Registro: no indicado
 
-Resultado: **23 correctas**, 2 avisos, 0 fallos.
+Resultado: **22 correctas**, 1 avisos, 0 fallos.
 
 | Comprobación | Estado | Detalle |
 | --- | --- | --- |
@@ -32,5 +32,3 @@ Resultado: **23 correctas**, 2 avisos, 0 fallos.
 | Optimizador | ok | enabled=1 runs=200 evm=paris |
 | Proxy | ok | proxy=0 |
 | Polygonscan reconoce el token | aviso | NOTOK |
-| Registro desplegado | ok | 8043 bytes |
-| Validación institucional | aviso | 0/2 atestaciones |
