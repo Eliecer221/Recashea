@@ -79,14 +79,15 @@ Resumen de `docs/recashea_design_system.md`:
 
 ## Flujo de pago en tienda
 
-1. El usuario registra su cuenta bancaria, Pago Móvil, tarjeta de débito y tarjeta de crédito en
-   `MetodosPago.html`, y activa la autorización de débito al escanear.
+1. El usuario registra su cuenta bancaria, Pago Móvil, tarjeta de débito, tarjeta de crédito,
+   PayPal, Zelle, MetaMask (USDT) y Binance Pay en `MetodosPago.html`, y activa la autorización
+   de débito al escanear.
 2. Escanea el QR del comercio en `PagoQR.html`: la app muestra tienda, RIF, monto, inicial y
    cuotas cada 14 días.
 3. Elige el método autorizado y confirma con huella o código de un solo uso. La autorización
    queda con folio (`RC-AUT-…`) y la tienda ve el neto tras la comisión.
-4. El comercio registra su cuenta receptora en `CuentasCobro.html` y recibe el abono en el
-   corte semanal.
+4. El comercio registra su cuenta receptora y sus cobros internacionales en `CuentasCobro.html`
+   y recibe el abono diario o semanal.
 
 ## Cómo gana Recashea
 
@@ -95,15 +96,20 @@ las tarifas públicas de Cashea (consulta diciembre de 2026):
 
 | Quién paga | Concepto | Tarifa |
 | --- | --- | --- |
-| Comercio | Activación | $50 + IVA, pago único |
-| Comercio | Servicio tecnológico | 3 % emprendimiento · 5 % empresa |
-| Comercio | Tarifa por adelanto | 2 % emprendimiento · 4 % empresa |
-| Usuario | Cuota atrasada | $4 por cuota + 1 % mensual de mora |
+| Comercio | Activación | $0 |
+| Comercio | Servicio tecnológico | 2,5 % |
+| Comercio | Tarifa por adelanto | 3 % |
+| Comercio | Comisión total | 5,5 % (sitios online: 3,5 %) |
+| Comercio | Liquidación | Diaria opcional |
 | Usuario | Interés | 0 % |
+| Usuario | Cuotas | Hasta 12, cada 14 días |
+| Usuario | Cuota atrasada | $2 por cuota, 5 días de gracia + 1 % mensual de mora |
+| Socio | Participación | 35 % de la utilidad neta + 5 % por sitio online |
 
-La utilidad neta del mes se reparte **70 % plataforma y 30 % socio promotor**. La pantalla
+El 100 % del ingreso entra a la Cuenta Madre administrada; de ahí salen los costos y solo
+después se reparte la utilidad neta: **65 % administración y 35 % socio promotor**. La pantalla
 `DistribucionGanancias.html` recalcula ingresos, costos, utilidad y reparto al cambiar cualquier
-supuesto.
+supuesto, e incluye la comparación con Cashea y el costo de cada riel de pago.
 
 ## Documentos legales
 
