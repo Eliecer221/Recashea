@@ -5,3 +5,5 @@ artifacts/build-info/
 artifacts/contracts/
 artifacts/@openzeppelin/
 typechain-types/
+hardhat-artifacts/
+hardhat-cache/
