@@ -7,7 +7,8 @@
 
   const IDIOMAS = [
     { codigo: "es", nombre: "Español", dir: "ltr" },
-    { codigo: "en", nombre: "English", dir: "ltr" },
+    { codigo: "en", nombre: "English · US", dir: "ltr" },
+    { codigo: "en-gb", nombre: "English · United Kingdom", dir: "ltr", lang: "en-GB" },
     { codigo: "pt", nombre: "Português", dir: "ltr" },
     { codigo: "fr", nombre: "Français", dir: "ltr" },
     { codigo: "it", nombre: "Italiano", dir: "ltr" },
@@ -72,6 +73,7 @@
     } catch (_) {}
     if (guardado && IDIOMAS.some((i) => i.codigo === guardado)) return guardado;
     const navegador = (navigator.language || "es").toLowerCase();
+    if (navegador === "en-gb" || navegador === "en-uk") return "en-gb";
     if (navegador.startsWith("ko")) return "ko";
     if (navegador.startsWith("fa")) return "fa";
     if (navegador === "es-cu") return "es-cu";
