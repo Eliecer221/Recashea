@@ -11,6 +11,18 @@ pagar la deuda del usuario en Recashea y comprar en tiendas afiliadas. Cada uso 
 La lista de comprobación completa, con los valores recomendados y la decisión pendiente entre
 V1 y V2, está en `lanzamiento.md`.
 
+## Qué token usa la web
+
+`config.json` es el único sitio donde se elige el token. `app.html`, `validacion.html` y
+`lanzar.html` lo leen para saber dirección, artefacto y registro:
+
+```json
+{ "token": "0x020FEa…421E", "artifact": "artifacts/TokenV2.json", "registry": "0x6029…eeee0" }
+```
+
+Si una persona ya tenía una dirección guardada en su navegador, esa manda. El V1 sigue accesible
+pegando `0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c`.
+
 ## Despliegue V2 (Polygon 137)
 
 | Dato | Valor |

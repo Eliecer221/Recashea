@@ -122,8 +122,50 @@
     <div id="val-tabla" class="flex flex-col gap-[2px] mono text-mono-sm text-light-on-surface-variant">—</div>
   </section>
 
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">5. Registro de validación</h2>
+      <span id="estado-reg" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Sin consultar</span>
+    </div>
+    <p class="text-body-sm text-light-on-surface-variant">
+      El registro anota el token con su hash de auditoría. Anotarlo no lo valida: la validación
+      aparece cuando hay atestaciones suficientes. Si tú eres el único validador, el registro dirá
+      "validado" sin que nadie independiente haya revisado nada. Eso no se hace.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Registro</span>
+        <input id="reg-registro" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Token</span>
+        <input id="reg-token" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Validadores (opcional, separados por coma)</span>
+        <input id="reg-validadores" type="text" placeholder="0x…, 0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Quórum (opcional)</span>
+        <input id="reg-quorum" type="number" min="1" step="1" placeholder="2" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+    </div>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button id="btn-reg-consultar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span> Consultar
+      </button>
+      <button id="btn-reg-validadores" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group_add</span> Agregar validadores
+      </button>
+      <button id="btn-reg-anotar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">playlist_add_check</span> Anotar el token
+      </button>
+    </div>
+    <div id="reg-detalle" class="flex flex-col gap-[2px] mono text-mono-sm text-light-on-surface-variant">—</div>
+  </section>
+
   <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
-    <h2 class="font-headline text-headline-md text-light-on-surface">5. Después de desplegar</h2>
+    <h2 class="font-headline text-headline-md text-light-on-surface">6. Después de desplegar</h2>
     <p class="text-body-sm text-light-on-surface-variant">Publica el código para que cualquiera pueda leerlo:</p>
     <pre class="mono text-mono-sm bg-light-surface-container rounded-md p-gutter-md overflow-auto">ADDRESS=0x… ARTIFACT=TokenV2.json \
 CONTRACT=contracts/RecasheaCoinV2.sol:RecasheaCoinV2 \

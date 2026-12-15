@@ -8,10 +8,23 @@
 
   let artifact = null;
   let registryArtifact = null;
+  let ajustes = null;
+
+  async function cargarConfig() {
+    if (ajustes) return ajustes;
+    try {
+      const r = await fetch("config.json", { cache: "no-store" });
+      ajustes = r.ok ? await r.json() : {};
+    } catch (_) {
+      ajustes = {};
+    }
+    return ajustes;
+  }
 
   async function cargarArtifacts() {
     if (!artifact) {
-      const r = await fetch("artifacts/Token.json", { cache: "no-store" });
+      const cfg = await cargarConfig();
+      const r = await fetch(cfg.artifact || "artifacts/Token.json", { cache: "no-store" });
       if (!r.ok) throw new Error("No se pudo cargar el ABI del token.");
       artifact = await r.json();
     }
@@ -181,11 +194,9 @@
 
   async function valoresPorDefecto() {
     try {
-      const r = await fetch("deployment.json", { cache: "no-store" });
-      if (!r.ok) return;
-      const d = await r.json();
-      if (!$("token").value) $("token").value = d.token || "";
-      if (!$("registro").value) $("registro").value = d.registry || "";
+      const cfg = await cargarConfig();
+      if (!$("token").value) $("token").value = cfg.token || "";
+      if (!$("registro").value) $("registro").value = cfg.registry || "";
     } catch (_) {}
   }
 

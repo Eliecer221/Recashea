@@ -44,6 +44,20 @@ Mezclar los dos, usando V1 y V2 a la vez, es lo único que no funciona.
 | Comercio | cerrado |
 | Comprobaciones en cadena | 21 de 21 |
 
+## Lo que queda, y de quién depende
+
+| Pendiente | Quién firma | Estado |
+| --- | --- | --- |
+| Anotar el V2 en el registro | Dueño | Botón listo en la consola, sección 5 |
+| Agregar validadores y quórum | Dueño | Campos listos en la consola, sección 5 |
+| Atestaciones de validadores | Cada validador | Sin validadores todavía |
+| Abrir comercio | Dueño | Cerrado a propósito |
+
+El registro está vacío: no tiene anotado ni el V1 ni el V2. Anotar el V2 no lo valida; la
+validación aparece con dos atestaciones de validadores que no sean tú. Si te agregas a ti mismo y
+bajas el quórum a 1, el registro dirá "validado" sin que nadie haya revisado nada, y eso es peor
+que no tener registro.
+
 ## La consola: `lanzar.html`
 
 Todo el lanzamiento cabe en una página: https://recashea.onrender.com/token/lanzar.html
@@ -53,7 +67,9 @@ Todo el lanzamiento cabe en una página: https://recashea.onrender.com/token/lan
    rojo y no hay que seguir.
 2. **Parámetros.** Los del perfil de 20 años, a la vista antes de firmar.
 3. **Firmar y desplegar.** Una transacción. Si estás en otra red, se niega.
-4. **Validación en cadena.** Tras desplegar, comprueba 20 valores reales del contrato contra lo
+4. **Registro de validación.** Consulta el estado del registro, agrega validadores y anota el
+   token con su hash de auditoría. Todo con tu firma.
+5. **Validación en cadena.** Tras desplegar, comprueba 20 valores reales del contrato contra lo
    esperado: suministro, fondo, halving, factor, topes, dueño, tesorería, oráculo, transferencias
    restringidas, comercio cerrado, 2 % por cartera, 0,5 % por operación, 60 s entre compras y el
    bloqueo de venta de 630.720.000 segundos.

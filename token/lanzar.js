@@ -24,7 +24,7 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  const estado = { proveedor: null, signer: null, cuenta: null, artifact: null };
+  const estado = { proveedor: null, signer: null, cuenta: null, artifact: null, registro: null };
 
   function log(texto, tono = "normal") {
     const linea = document.createElement("div");
@@ -109,6 +109,130 @@
       }
     }
     throw new Error("Ningún nodo de Polygon respondió. Conecta la wallet y reintenta.");
+  }
+
+  async function cargarRegistroArtifact() {
+    if (estado.registro) return estado.registro;
+    const r = await fetch("artifacts/Registry.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("No se pudo cargar artifacts/Registry.json");
+    estado.registro = await r.json();
+    return estado.registro;
+  }
+
+  function pintarRegistro(lineas) {
+    const caja = $("reg-detalle");
+    caja.textContent = "";
+    for (const texto of lineas) {
+      const linea = document.createElement("div");
+      linea.textContent = texto;
+      caja.appendChild(linea);
+    }
+  }
+
+  async function contratoRegistro(conFirma) {
+    const dir = ($("reg-registro").value || "").trim();
+    if (!ethers.isAddress(dir)) throw new Error("La dirección del registro no es válida.");
+    const artifact = await cargarRegistroArtifact();
+    const signer = conFirma ? estado.signer : await proveedorLectura();
+    if (conFirma && !signer) throw new Error("Conecta la wallet del dueño del registro.");
+    return new ethers.Contract(dir, artifact.abi, signer);
+  }
+
+  async function consultarRegistro() {
+    try {
+      marcar("estado-reg", "Consultando…", "curso");
+      const r = await contratoRegistro(false);
+      const token = ($("reg-token").value || "").trim();
+      const [dueno, quorum, anotados, validadores] = await Promise.all([
+        r.owner(), r.requiredAttestations(), r.tokenCount(), r.validatorCount(),
+      ]);
+
+      const lineas = [
+        `dueño del registro  ${dueno}`,
+        `tokens anotados     ${anotados}`,
+        `validadores         ${validadores}`,
+        `quórum exigido      ${quorum}`,
+      ];
+
+      if (ethers.isAddress(token)) {
+        const [registro, validado, aprobaciones] = await Promise.all([
+          r.tokenRecord(token), r.isValidated(token), r.approvals(token),
+        ]);
+        lineas.push(`token anotado       ${registro.exists ? "sí" : "no"}`);
+        lineas.push(`atestaciones        ${aprobaciones}`);
+        lineas.push(`validado            ${validado ? "sí" : "no"}`);
+      }
+
+      pintarRegistro(lineas);
+      marcar("estado-reg", "Consultado", "ok");
+    } catch (error) {
+      marcar("estado-reg", "Error", "error");
+      log(error.shortMessage || error.message, "error");
+    }
+  }
+
+  async function agregarValidadores() {
+    try {
+      if (!estado.signer) throw new Error("Conecta la wallet del dueño del registro.");
+      const lista = ($("reg-validadores").value || "")
+        .split(",")
+        .map((v) => v.trim())
+        .filter(Boolean);
+      if (!lista.length) throw new Error("Escribe al menos una dirección de validador.");
+      marcar("estado-reg", "Firmando…", "curso");
+      const r = await contratoRegistro(true);
+      for (const validador of lista) {
+        if (!ethers.isAddress(validador)) throw new Error(`Validador inválido: ${validador}`);
+        if (await r.isValidator(validador)) {
+          log(`${validador} ya es validador.`);
+          continue;
+        }
+        const tx = await r.addValidator(validador);
+        log(`Transacción ${tx.hash}`);
+        await tx.wait();
+        log(`Validador agregado: ${validador}`, "ok");
+      }
+      const quorum = Number($("reg-quorum").value || 0);
+      if (quorum > 0) {
+        const tx = await r.setRequiredAttestations(quorum);
+        await tx.wait();
+        log(`Quórum fijado en ${quorum}.`, "ok");
+      }
+      marcar("estado-reg", "Validadores listos", "ok");
+      await consultarRegistro();
+    } catch (error) {
+      marcar("estado-reg", "Error", "error");
+      log(error.shortMessage || error.message, "error");
+    }
+  }
+
+  async function anotarEnRegistro() {
+    try {
+      if (!estado.signer) throw new Error("Conecta la wallet del dueño del registro.");
+      const token = ($("reg-token").value || "").trim();
+      if (!ethers.isAddress(token)) throw new Error("La dirección del token no es válida.");
+      marcar("estado-reg", "Firmando…", "curso");
+      const artifact = await cargarArtifact();
+      const r = await contratoRegistro(true);
+      if ((await r.tokenRecord(token)).exists) {
+        log("Ese token ya está anotado.", "ok");
+        await consultarRegistro();
+        return;
+      }
+      const huella = ethers.keccak256(ethers.toUtf8Bytes(artifact.bytecode));
+      const auditHash = ethers.keccak256(
+        ethers.toUtf8Bytes(`${artifact.contractName || "RecasheaCoin"}|RCSHEA|${token}|${huella}`),
+      );
+      const tx = await r.registerToken(token, auditHash, `ipfs://recashea-coin/${token}`);
+      log(`Transacción ${tx.hash}`);
+      await tx.wait();
+      log(`Token anotado con hash ${auditHash}`, "ok");
+      marcar("estado-reg", "Anotado", "ok");
+      await consultarRegistro();
+    } catch (error) {
+      marcar("estado-reg", "Error", "error");
+      log(error.shortMessage || error.message, "error");
+    }
   }
 
   async function revisar() {
@@ -286,8 +410,22 @@
   const guardado = localStorage.getItem("rc.v2.token");
   if (guardado && ethers.isAddress(guardado)) $("val-token").value = guardado;
 
+  fetch("config.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((cfg) => {
+      if (cfg.token && ethers.isAddress(cfg.token)) {
+        if (!$("val-token").value) $("val-token").value = cfg.token;
+        $("reg-token").value = $("val-token").value || cfg.token;
+      }
+      if (cfg.registry && ethers.isAddress(cfg.registry)) $("reg-registro").value = cfg.registry;
+    })
+    .catch(() => {});
+
   $("btn-conectar").addEventListener("click", conectar);
   $("btn-revisar").addEventListener("click", revisar);
   $("btn-desplegar").addEventListener("click", desplegar);
   $("btn-validar").addEventListener("click", validar);
+  $("btn-reg-consultar").addEventListener("click", consultarRegistro);
+  $("btn-reg-validadores").addEventListener("click", agregarValidadores);
+  $("btn-reg-anotar").addEventListener("click", anotarEnRegistro);
 })();

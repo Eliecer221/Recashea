@@ -1,0 +1,10 @@
+{
+  "chainId": 137,
+  "network": "Polygon",
+  "token": "0x020FEa78C934620240e1f07C99C09891067C421E",
+  "artifact": "artifacts/TokenV2.json",
+  "registry": "0x6029ba34f884b1410e002a3555a39ea3283eeee0",
+  "registryArtifact": "artifacts/Registry.json",
+  "previousToken": "0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c",
+  "tradingOpen": false
+}

@@ -31,9 +31,23 @@
       (tono === "error" ? "text-error" : tono === "ok" ? "text-success" : "text-light-on-surface-variant");
   }
 
+  let config = null;
+
+  async function cargarConfig() {
+    if (config) return config;
+    try {
+      const r = await fetch("config.json", { cache: "no-store" });
+      config = r.ok ? await r.json() : {};
+    } catch (_) {
+      config = {};
+    }
+    return config;
+  }
+
   async function cargarAbi() {
     if (estado.abi) return estado.abi;
-    const r = await fetch("artifacts/Token.json", { cache: "no-store" });
+    const ajustes = await cargarConfig();
+    const r = await fetch(ajustes.artifact || "artifacts/Token.json", { cache: "no-store" });
     if (!r.ok) throw new Error("No se pudo cargar el ABI del contrato.");
     estado.abi = (await r.json()).abi;
     return estado.abi;
@@ -58,11 +72,12 @@
   }
 
   async function prepararContrato() {
-    const direccion = localStorage.getItem(CLAVES.contrato);
+    const direccion = localStorage.getItem(CLAVES.contrato) || (await cargarConfig()).token;
     if (!direccion) {
       $("sin-contrato").classList.remove("hidden");
       return;
     }
+    if (!$("input-contrato").value) $("input-contrato").value = direccion;
     $("sin-contrato").classList.add("hidden");
     const abi = await cargarAbi();
     estado.contrato = new ethers.Contract(direccion, abi, estado.signer || estado.proveedor);

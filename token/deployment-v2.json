@@ -39,7 +39,10 @@
   "registry": {
     "registered": false,
     "address": "0x6029ba34f884b1410e002a3555a39ea3283eeee0",
-    "note": "El registro sigue apuntando al token V1. Anotar el V2 exige la firma del dueño."
+    "tokensRegistered": 0,
+    "validators": 0,
+    "quorum": 2,
+    "note": "El registro está vacío: no tiene ni el V1 ni el V2. Anotar el V2 exige la firma del dueño y validarlo exige atestaciones de validadores independientes."
   },
   "previousToken": "0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c",
   "validatedAt": "2026-12-15"
