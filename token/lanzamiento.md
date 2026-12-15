@@ -81,6 +81,21 @@ Yo puedo leer la cadena, compilar, probar, verificar en Polygonscan y Sourcify, 
 documentación. Firmar, no. Y no debería: una clave privada en manos de un agente es una clave
 comprometida, y el dueño del token quedaría sin control real sobre él.
 
+## Si quieres que el despliegue lo haga un agente
+
+Nunca con la clave de la wallet principal. El patrón correcto es una wallet desechable:
+
+1. Crea una wallet nueva solo para desplegar y ponle 1 POL.
+2. Regístrala como secreto con el nombre `DEPLOYER_KEY`, no en el chat.
+3. Se ejecuta `scripts/deploy.js`, que despliega V2, fija la tesorería en `0xb8AE…54fc` y
+   transfiere la propiedad a esa dirección (Ownable2Step).
+4. Tú aceptas la propiedad desde MetaMask con `acceptOwnership`. Hasta que lo hagas, el dueño
+   sigue siendo la wallet desechable.
+5. Vacía y abandona la wallet desechable.
+
+El script se niega a desplegar con menos de 0,05 POL y nunca imprime la clave. Comprobado: sin
+clave da "Falta DEPLOYER_KEY" y con saldo cero da "Saldo insuficiente para desplegar".
+
 ## Recomendación final
 
 Si el token no se va a vender, quédate en V1 y no despliegues nada más. Las ballenas no pueden
