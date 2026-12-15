@@ -6,6 +6,17 @@ usuario desde su propia wallet con un enlace; el servidor nunca ve claves privad
 **Uso cerrado:** RCSHEA no se vende ni se cambia por dinero. Sirve para dos cosas y solo dos:
 pagar la deuda del usuario en Recashea y comprar en tiendas afiliadas. Cada uso quema el token.
 
+## Despliegue actual (Polygon 137)
+
+| Contrato | Dirección |
+| --- | --- |
+| Recashea Coin (RCSHEA) | `0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c` |
+| Registro de validación | `0x6029ba34f884b1410e002a3555a39ea3283eeee0` |
+
+Código verificado en Polygonscan para ambos. Dueño, tesorería y oráculo:
+`0xb8AE095350e8B141204b4bD61894be08EFed54fc`. Los datos completos, con transacciones y
+bloques, están en `deployment.json`.
+
 ## Piezas
 
 | Pieza | Archivo | Qué hace |

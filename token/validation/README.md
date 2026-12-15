@@ -3,6 +3,32 @@
 Todo lo que una institución revisa antes de aceptar un token, ordenado, con el estado real de
 cada punto. Lo que no está hecho se dice; no se marca como aprobado.
 
+## Despliegue en producción
+
+| Dato | Valor |
+| --- | --- |
+| Red | Polygon (137) |
+| Token | `0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c` |
+| Nombre y símbolo | Recashea Coin · RCSHEA · 18 decimales |
+| Suministro inicial | 1.000.000 RCSHEA en el fondo del contrato |
+| Dueño, tesorería y oráculo | `0xb8AE095350e8B141204b4bD61894be08EFed54fc` |
+| Tx de despliegue | `0xf52ba92aecbb6eab5bb4154d0f9618335c5e6a93e828bf2d7d36c6800c7a6ff3` |
+| Registro | `0x6029ba34f884b1410e002a3555a39ea3283eeee0` |
+| Tx del registro | `0x6847b7317763872c6b2082c5253c2f20a5a188e2bb46b3304fe6a05e7f99df74` |
+| Código verificado | Sí, token y registro, solc 0.8.24, optimizer 200, paris, MIT |
+| Estado del registro | 0 validadores · quórum 2 · 0 tokens anotados |
+
+Verificado con `scripts/verify.js` contra la cadena: 23 comprobaciones correctas, 0 fallos.
+Los dos avisos son esperados: el registro todavía no tiene atestaciones y Polygonscan aún no
+indexa el token como activo porque no ha habido transferencias.
+
+### Lo que falta, y quién lo firma
+
+1. **Anotar el token en el registro** — lo firma el dueño desde `deploy.html`, paso 5.
+2. **Cargar validadores y quórum** — misma transacción, misma wallet.
+3. **Atestaciones** — las firma cada institución desde su propia wallet.
+4. **Auditoría externa** — se contrata; no se firma.
+
 ## Qué existe hoy
 
 | Pieza | Dónde | Estado |

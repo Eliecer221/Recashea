@@ -178,7 +178,17 @@
     chipRed.className = "text-label-sm px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container";
   }
 
-  function iniciar() {
+  async function valoresPorDefecto() {
+    try {
+      const r = await fetch("deployment.json", { cache: "no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (!$("token").value) $("token").value = d.token || "";
+      if (!$("registro").value) $("registro").value = d.registry || "";
+    } catch (_) {}
+  }
+
+  async function iniciar() {
     $("token").value = localStorage.getItem("rc.coin.token") || "";
     $("registro").value = localStorage.getItem("rc.coin.registry") || "";
     $("btn-verificar").addEventListener("click", verificar);
@@ -189,6 +199,8 @@
         $("token").value = JSON.parse(despliegue).direccion || "";
       } catch (_) {}
     }
+
+    if (!$("token").value) await valoresPorDefecto();
     if ($("token").value) verificar();
   }
 

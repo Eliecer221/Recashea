@@ -378,8 +378,29 @@
     log("Parámetros restablecidos.");
   }
 
+  function restaurarEstado() {
+    try {
+      const guardado = JSON.parse(localStorage.getItem("rc.coin.deployment") || "null");
+      if (guardado && guardado.direccion) {
+        estado.despliegue = guardado;
+        $("resultado").classList.remove("hidden");
+        $("dir-contrato").textContent = guardado.direccion;
+        $("registro").classList.remove("hidden");
+        log(`Token ya desplegado en ${guardado.direccion}. Puedes continuar con el registro.`, "ok");
+      }
+    } catch (_) {}
+
+    const registroGuardado = localStorage.getItem("rc.coin.registry");
+    if (registroGuardado) {
+      estado.registro = registroGuardado;
+      $("registro").classList.remove("hidden");
+      $("registro-detalle").textContent = `Registro en ${registroGuardado}`;
+    }
+  }
+
   function iniciar() {
     $("btn-conectar").addEventListener("click", conectar);
+    restaurarEstado();
     $("btn-desplegar").addEventListener("click", desplegar);
     $("btn-watch").addEventListener("click", agregarToken);
     $("btn-json").addEventListener("click", descargarJson);
