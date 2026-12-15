@@ -21,5 +21,23 @@
   "sourceVerified": true,
   "compiler": "v0.8.24+commit.e11b9ed9",
   "settings": "optimizer 200 · evm paris · MIT",
-  "registryState": { "validators": 0, "quorum": 2, "tokensRegistered": 0, "approved": 0 }
+  "registryState": {
+    "validators": 0,
+    "quorum": 2,
+    "tokensRegistered": 0,
+    "approved": 0
+  },
+  "sourcify": {
+    "token": {
+      "match": "exact_match",
+      "runtime": "exact_match",
+      "creation": "exact_match"
+    },
+    "registry": {
+      "match": "exact_match",
+      "runtime": "exact_match",
+      "creation": "exact_match",
+      "matchId": "62160429"
+    }
+  }
 }

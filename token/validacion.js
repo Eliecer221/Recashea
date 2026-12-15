@@ -146,6 +146,7 @@
       pintar(resultados);
       $("link-polygonscan").href = `https://polygonscan.com/token/${direccion}`;
       $("link-verificar").href = `https://polygonscan.com/verifyContract?a=${direccion}`;
+      $("link-sourcify").href = `https://repo.sourcify.dev/137/${direccion}`;
     } catch (error) {
       $("lista").appendChild(fila("Error de consulta", "fallo", error.message || String(error)));
       $("resumen").textContent = "Error";

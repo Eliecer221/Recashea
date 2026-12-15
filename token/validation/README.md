@@ -16,6 +16,7 @@ cada punto. Lo que no está hecho se dice; no se marca como aprobado.
 | Registro | `0x6029ba34f884b1410e002a3555a39ea3283eeee0` |
 | Tx del registro | `0x6847b7317763872c6b2082c5253c2f20a5a188e2bb46b3304fe6a05e7f99df74` |
 | Código verificado | Sí, token y registro, solc 0.8.24, optimizer 200, paris, MIT |
+| Verificación independiente | Sourcify: exact match en runtime y creation para ambos |
 | Estado del registro | 0 validadores · quórum 2 · 0 tokens anotados |
 
 Verificado con `scripts/verify.js` contra la cadena: 23 comprobaciones correctas, 0 fallos.
