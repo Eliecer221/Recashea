@@ -164,8 +164,46 @@
     <div id="reg-detalle" class="flex flex-col gap-[2px] mono text-mono-sm text-light-on-surface-variant">—</div>
   </section>
 
+  <section id="atestiguar" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">6. Atestiguar como validador</h2>
+      <span id="estado-atest" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Sin consultar</span>
+    </div>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Solo puede atestiguar una dirección que el dueño haya agregado como validador. La atestación
+      es una declaración pública firmada con tu wallet: queda con tu dirección y la fecha, y
+      cualquiera puede leerla. No la firmes si no revisaste el contrato.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Registro</span>
+        <input id="at-registro" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Token</span>
+        <input id="at-token" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+      <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+        <span class="text-label-sm text-light-on-surface-variant">Nota (opcional, queda escrita en la cadena)</span>
+        <input id="at-nota" type="text" maxlength="120" placeholder="Revisado contra el código publicado" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm text-body-sm" />
+      </label>
+    </div>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button id="btn-at-comprobar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span> Comprobar mi wallet
+      </button>
+      <button id="btn-at-firmar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span> Atestiguar a favor
+      </button>
+      <button id="btn-at-revocar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span> Revocar mi atestación
+      </button>
+    </div>
+    <div id="at-detalle" class="flex flex-col gap-[2px] mono text-mono-sm text-light-on-surface-variant">—</div>
+  </section>
+
   <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
-    <h2 class="font-headline text-headline-md text-light-on-surface">6. Después de desplegar</h2>
+    <h2 class="font-headline text-headline-md text-light-on-surface">7. Después de desplegar</h2>
     <p class="text-body-sm text-light-on-surface-variant">Publica el código para que cualquiera pueda leerlo:</p>
     <pre class="mono text-mono-sm bg-light-surface-container rounded-md p-gutter-md overflow-auto">ADDRESS=0x… ARTIFACT=TokenV2.json \
 CONTRACT=contracts/RecasheaCoinV2.sol:RecasheaCoinV2 \

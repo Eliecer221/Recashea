@@ -160,8 +160,8 @@
     }
   }
 
-  async function contratoRegistro(conFirma) {
-    const dir = ($("reg-registro").value || "").trim();
+  async function contratoRegistro(conFirma, direccion) {
+    const dir = (direccion || $("reg-registro").value || "").trim();
     if (!ethers.isAddress(dir)) throw new Error("La dirección del registro no es válida.");
     const artifact = await cargarRegistroArtifact();
     const signer = conFirma ? estado.signer : await proveedorLectura();
@@ -262,6 +262,104 @@
       await consultarRegistro();
     } catch (error) {
       marcar("estado-reg", "Error", "error");
+      log(error.shortMessage || error.message, "error");
+    }
+  }
+
+  function pintarAtestacion(lineas) {
+    const caja = $("at-detalle");
+    caja.textContent = "";
+    for (const texto of lineas) {
+      const linea = document.createElement("div");
+      linea.textContent = texto;
+      caja.appendChild(linea);
+    }
+  }
+
+  async function comprobarValidador() {
+    try {
+      if (!estado.signer) {
+        marcar("estado-atest", "Conecta la wallet", "curso");
+        log("Conecta la wallet que va a atestiguar.");
+        return;
+      }
+      const token = ($("at-token").value || "").trim();
+      if (!ethers.isAddress(token)) throw new Error("La dirección del token no es válida.");
+      marcar("estado-atest", "Comprobando…", "curso");
+
+      const r = await contratoRegistro(true, $("at-registro").value);
+      const [esValidador, registro, aprobaciones, quorum, validado, atestacion] = await Promise.all([
+        r.isValidator(estado.cuenta),
+        r.tokenRecord(token),
+        r.approvals(token),
+        r.requiredAttestations(),
+        r.isValidated(token),
+        r.attestationOf(token, estado.cuenta),
+      ]);
+
+      const lineas = [
+        `mi wallet           ${estado.cuenta}`,
+        `soy validador       ${esValidador ? "sí" : "no"}`,
+        `token anotado       ${registro.exists ? "sí" : "no"}`,
+        `hash anotado        ${registro.exists ? registro.auditHash : "—"}`,
+        `atestaciones        ${aprobaciones} de ${quorum}`,
+        `validado            ${validado ? "sí" : "no"}`,
+        `mi atestación       ${atestacion.exists ? (atestacion.approved ? "a favor" : "en contra") : "ninguna"}`,
+      ];
+      if (atestacion.exists) {
+        lineas.push(`  fecha             ${new Date(Number(atestacion.timestamp) * 1000).toISOString()}`);
+        lineas.push(`  nota              ${atestacion.note || "—"}`);
+      }
+      if (!esValidador) {
+        lineas.push("");
+        lineas.push("El dueño tiene que agregar esta dirección con «Agregar validadores» antes de firmar.");
+      }
+      pintarAtestacion(lineas);
+      marcar("estado-atest", esValidador ? "Puede atestiguar" : "No es validador", esValidador ? "ok" : "error");
+    } catch (error) {
+      marcar("estado-atest", "Error", "error");
+      log(error.shortMessage || error.message, "error");
+    }
+  }
+
+  async function atestiguar() {
+    try {
+      if (!estado.signer) throw new Error("Conecta la wallet del validador.");
+      const token = ($("at-token").value || "").trim();
+      if (!ethers.isAddress(token)) throw new Error("La dirección del token no es válida.");
+      const r = await contratoRegistro(true, $("at-registro").value);
+      const registro = await r.tokenRecord(token);
+      if (!registro.exists) throw new Error("Ese token no está anotado en el registro.");
+
+      const nota = ($("at-nota").value || "Revisado contra el código publicado").trim().slice(0, 120);
+      marcar("estado-atest", "Firmando…", "curso");
+      const tx = await r.attest(token, true, registro.auditHash, nota);
+      log(`Transacción ${tx.hash}`);
+      await tx.wait();
+      log("Atestación registrada a favor.", "ok");
+      marcar("estado-atest", "Atestiguado", "ok");
+      await comprobarValidador();
+    } catch (error) {
+      marcar("estado-atest", "Error", "error");
+      log(error.shortMessage || error.message, "error");
+    }
+  }
+
+  async function revocarAtestacion() {
+    try {
+      if (!estado.signer) throw new Error("Conecta la wallet del validador.");
+      const token = ($("at-token").value || "").trim();
+      if (!ethers.isAddress(token)) throw new Error("La dirección del token no es válida.");
+      const r = await contratoRegistro(true, $("at-registro").value);
+      marcar("estado-atest", "Firmando…", "curso");
+      const tx = await r.revokeAttestation(token);
+      log(`Transacción ${tx.hash}`);
+      await tx.wait();
+      log("Atestación revocada.", "ok");
+      marcar("estado-atest", "Revocada", "ok");
+      await comprobarValidador();
+    } catch (error) {
+      marcar("estado-atest", "Error", "error");
       log(error.shortMessage || error.message, "error");
     }
   }
@@ -450,7 +548,11 @@
         if (!$("val-token").value) $("val-token").value = cfg.token;
         $("reg-token").value = $("val-token").value || cfg.token;
       }
-      if (cfg.registry && ethers.isAddress(cfg.registry)) $("reg-registro").value = cfg.registry;
+      if (cfg.registry && ethers.isAddress(cfg.registry)) {
+        $("reg-registro").value = cfg.registry;
+        $("at-registro").value = cfg.registry;
+      }
+      if (!$("at-token").value) $("at-token").value = cfg.token || $("reg-token").value;
     })
     .catch(() => {});
 
@@ -461,4 +563,7 @@
   $("btn-reg-consultar").addEventListener("click", consultarRegistro);
   $("btn-reg-validadores").addEventListener("click", agregarValidadores);
   $("btn-reg-anotar").addEventListener("click", anotarEnRegistro);
+  $("btn-at-comprobar").addEventListener("click", comprobarValidador);
+  $("btn-at-firmar").addEventListener("click", atestiguar);
+  $("btn-at-revocar").addEventListener("click", revocarAtestacion);
 })();
