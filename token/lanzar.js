@@ -24,6 +24,37 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  let cfgCache = null;
+
+  async function cargarConfig() {
+    if (cfgCache) return cfgCache;
+    try {
+      const r = await fetch("config.json", { cache: "no-store" });
+      cfgCache = r.ok ? await r.json() : {};
+    } catch (_) {
+      cfgCache = {};
+    }
+    return cfgCache;
+  }
+
+  async function parametros() {
+    const e = (await cargarConfig()).expected || {};
+    const g = e.guardrails || {};
+    const dieciocho = 10n ** 18n;
+    return {
+      suministro: e.initialSupply ? BigInt(e.initialSupply) * dieciocho : LANZAMIENTO.suministro,
+      halvingDias: e.halvingDays ?? LANZAMIENTO.halvingDias,
+      factor: e.rewardFactor ? ethers.parseUnits(String(e.rewardFactor), 18) : LANZAMIENTO.factor,
+      topeAnual: e.annualMintCap ? BigInt(e.annualMintCap) * dieciocho : LANZAMIENTO.topeAnual,
+      topeCobro: e.maxClaim ? BigInt(e.maxClaim) * dieciocho : LANZAMIENTO.topeCobro,
+      espera: e.claimCooldown ? BigInt(e.claimCooldown) : LANZAMIENTO.espera,
+      carteraBps: g.maxWalletBps ?? LANZAMIENTO.carteraBps,
+      operacionBps: g.maxTxBps ?? LANZAMIENTO.operacionBps,
+      esperaCompra: g.buyCooldown ?? LANZAMIENTO.esperaCompra,
+      bloqueoVenta: g.sellLockSeconds ? BigInt(g.sellLockSeconds) : LANZAMIENTO.bloqueoVenta,
+      dueno: e.owner || null,
+    };
+  }
   const estado = { proveedor: null, signer: null, cuenta: null, artifact: null, registro: null };
 
   function log(texto, tono = "normal") {
@@ -306,14 +337,15 @@
       const factory = new ethers.ContractFactory(artifact.abi, artifact.bytecode, estado.signer);
 
       log("Esperando la firma de la wallet…");
+      const p = await parametros();
       const contrato = await factory.deploy(
         estado.cuenta,
-        LANZAMIENTO.suministro,
-        BigInt(LANZAMIENTO.halvingDias) * 86400n,
-        LANZAMIENTO.factor,
-        LANZAMIENTO.topeAnual,
-        LANZAMIENTO.topeCobro,
-        LANZAMIENTO.espera,
+        p.suministro,
+        BigInt(p.halvingDias) * 86400n,
+        p.factor,
+        p.topeAnual,
+        p.topeCobro,
+        p.espera,
       );
       log(`Transacción enviada: ${contrato.deploymentTransaction().hash}`);
       await contrato.waitForDeployment();
@@ -344,6 +376,7 @@
       const codigo = await proveedor.getCode(direccion);
       if (codigo === "0x") throw new Error("Esa dirección no tiene contrato en Polygon.");
 
+      const p = await parametros();
       const t = new ethers.Contract(direccion, artifact.abi, proveedor);
       try {
         await t.SELL_LOCK();
@@ -369,23 +402,23 @@
         [nombre === "Recashea Coin", "Nombre", "Recashea Coin", nombre],
         [simbolo === "RCSHEA", "Símbolo", "RCSHEA", simbolo],
         [Number(decimales) === 18, "Decimales", "18", String(decimales)],
-        [suministro === LANZAMIENTO.suministro, "Suministro", "1.000.000", ethers.formatUnits(suministro, 18)],
-        [enFondo === LANZAMIENTO.suministro, "Todo en el fondo", "1.000.000", ethers.formatUnits(enFondo, 18)],
-        [fondo === LANZAMIENTO.suministro, "Fondo de recompensas", "1.000.000", ethers.formatUnits(fondo, 18)],
-        [halving === BigInt(LANZAMIENTO.halvingDias) * 86400n, "Halving (días)", "1.825", String(Number(halving) / 86400)],
-        [factor === LANZAMIENTO.factor, "Factor de recompensa", "0,001", ethers.formatUnits(factor, 18)],
-        [topeAnual === LANZAMIENTO.topeAnual, "Tope anual", "100.000", ethers.formatUnits(topeAnual, 18)],
-        [topeCobro === LANZAMIENTO.topeCobro, "Tope por cobro", "1.000", ethers.formatUnits(topeCobro, 18)],
-        [espera === LANZAMIENTO.espera, "Espera entre cobros", "60", String(espera)],
-        [dueno.toLowerCase() === (estado.cuenta || "").toLowerCase(), "Dueño", estado.cuenta || "wallet conectada", dueno],
+        [suministro === p.suministro, "Suministro", "1.000.000", ethers.formatUnits(suministro, 18)],
+        [enFondo === p.suministro, "Todo en el fondo", "1.000.000", ethers.formatUnits(enFondo, 18)],
+        [fondo === p.suministro, "Fondo de recompensas", "1.000.000", ethers.formatUnits(fondo, 18)],
+        [halving === BigInt(p.halvingDias) * 86400n, "Halving (días)", String(p.halvingDias), String(Number(halving) / 86400)],
+        [factor === p.factor, "Factor de recompensa", "0,001", ethers.formatUnits(factor, 18)],
+        [topeAnual === p.topeAnual, "Tope anual", String(p.topeAnual / 10n ** 18n), ethers.formatUnits(topeAnual, 18)],
+        [topeCobro === p.topeCobro, "Tope por cobro", String(p.topeCobro / 10n ** 18n), ethers.formatUnits(topeCobro, 18)],
+        [espera === p.espera, "Espera entre cobros", "60", String(espera)],
+        [dueno.toLowerCase() === String(p.dueno || estado.cuenta || "").toLowerCase(), "Dueño", p.dueno || estado.cuenta || "wallet conectada", dueno],
         [tesoreria.toLowerCase() === dueno.toLowerCase(), "Tesorería", "dueño", tesoreria],
         [oraculo.toLowerCase() === dueno.toLowerCase(), "Oráculo", "dueño", oraculo],
         [restringido === true, "Transferencias restringidas", "true", String(restringido)],
         [inicio === 0n, "Comercio", "cerrado (0)", String(inicio)],
-        [Number(carteraBps) === LANZAMIENTO.carteraBps, "Máximo por cartera (bps)", "200", String(carteraBps)],
-        [Number(operacionBps) === LANZAMIENTO.operacionBps, "Máximo por operación (bps)", "50", String(operacionBps)],
-        [Number(esperaCompra) === LANZAMIENTO.esperaCompra, "Espera entre compras", "60", String(esperaCompra)],
-        [bloqueo === LANZAMIENTO.bloqueoVenta, "Bloqueo de venta (s)", "630.720.000", String(bloqueo)],
+        [Number(carteraBps) === p.carteraBps, "Máximo por cartera (bps)", "200", String(carteraBps)],
+        [Number(operacionBps) === p.operacionBps, "Máximo por operación (bps)", "50", String(operacionBps)],
+        [Number(esperaCompra) === p.esperaCompra, "Espera entre compras", "60", String(esperaCompra)],
+        [bloqueo === p.bloqueoVenta, "Bloqueo de venta (s)", String(p.bloqueoVenta), String(bloqueo)],
       ];
 
       let correctas = 0;

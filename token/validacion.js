@@ -101,11 +101,19 @@
       }
 
       const token = new ethers.Contract(direccion, artifact.abi, provider);
+      const cfg = await cargarConfig();
+      const exp = cfg.expected || {};
+      const dec = Number(exp.decimals ?? 18);
+      const unidades = (n) => ethers.parseUnits(String(n), dec);
+      const conSigno = (v) => ethers.formatUnits(v, dec);
+      const comparar = (etiqueta, ok, real, esperado) =>
+        anotar(etiqueta, ok ? "ok" : "fallo", ok ? String(real) : `${real} · esperado ${esperado}`);
 
       const nombre = await leer(() => token.name(), "desconocido");
       const simbolo = await leer(() => token.symbol(), "desconocido");
       const decimales = await leer(() => token.decimals(), 0n);
       const suministro = await leer(() => token.totalSupply(), 0n);
+      const enContrato = await leer(() => token.balanceOf(direccion), 0n);
       const fondo = await leer(() => token.rewardPool(), 0n);
       const dueno = await leer(() => token.owner(), ethers.ZeroAddress);
       const tesoreria = await leer(() => token.treasury(), ethers.ZeroAddress);
@@ -116,42 +124,139 @@
       const topeCobro = await leer(() => token.maxClaim(), 0n);
       const espera = await leer(() => token.claimCooldown(), 0n);
       const halving = await leer(() => token.halvingInterval(), 0n);
+      const factor = await leer(() => token.rewardFactor(), 0n);
+      const inicioComercio = await leer(() => token.tradingStart(), null);
+      const carteraBps = await leer(() => token.maxWalletBps(), null);
+      const operacionBps = await leer(() => token.maxTxBps(), null);
+      const esperaCompra = await leer(() => token.buyCooldown(), null);
+      const bloqueoVenta = await leer(() => token.SELL_LOCK(), null);
 
-      anotar("Nombre", nombre === "Recashea Coin" ? "ok" : "fallo", nombre);
-      anotar("Símbolo", simbolo === "RCSHEA" ? "ok" : "fallo", simbolo);
-      anotar("Decimales", decimales === 18n ? "ok" : "fallo", String(decimales));
-      anotar("Suministro", suministro > 0n ? "ok" : "fallo", `${ethers.formatUnits(suministro, decimales)} ${simbolo}`);
-      anotar("Fondo de recompensas", fondo > 0n ? "ok" : "aviso", `${ethers.formatUnits(fondo, decimales)} ${simbolo}`);
-      anotar("Dueño", dueno !== ethers.ZeroAddress ? "ok" : "fallo", dueno);
-      anotar("Tesorería", tesoreria !== ethers.ZeroAddress ? "ok" : "fallo", tesoreria);
-      anotar("Oráculo", oraculo !== ethers.ZeroAddress ? "ok" : "fallo", oraculo);
-      anotar("Sin pausa", pausado === false ? "ok" : "aviso", pausado === null ? "no aplica" : pausado ? "pausado" : "activo");
-      anotar("Uso cerrado", restringido === true ? "ok" : "aviso", restringido === null ? "no aplica" : restringido ? "transferencias restringidas" : "transferencias abiertas");
-      anotar("Tope anual", topeAnual > 0n ? "ok" : "fallo", `${ethers.formatUnits(topeAnual, decimales)} ${simbolo}`);
-      anotar("Tope por cobro", topeCobro <= topeAnual ? "ok" : "fallo", `${ethers.formatUnits(topeCobro, decimales)} ${simbolo}`);
-      anotar("Espera entre cobros", espera >= 0n ? "ok" : "fallo", `${espera} s`);
-      anotar("Halving", halving > 0n ? "ok" : "fallo", `${Number(halving) / 86400} días`);
+      comparar("Nombre", nombre === exp.name, nombre, exp.name);
+      comparar("Símbolo", simbolo === exp.symbol, simbolo, exp.symbol);
+      comparar("Decimales", Number(decimales) === dec, decimales, dec);
+      comparar("Suministro", suministro === unidades(exp.initialSupply), conSigno(suministro), exp.initialSupply);
+      comparar(
+        "Todo el suministro en el contrato",
+        enContrato === suministro && suministro > 0n,
+        conSigno(enContrato),
+        conSigno(suministro)
+      );
+      comparar("Fondo de recompensas", fondo === unidades(exp.initialSupply), conSigno(fondo), exp.initialSupply);
+      comparar(
+        "Halving (días)",
+        halving === BigInt(exp.halvingDays) * 86400n,
+        Number(halving) / 86400,
+        exp.halvingDays
+      );
+      comparar(
+        "Factor de recompensa",
+        factor === ethers.parseUnits(String(exp.rewardFactor), dec),
+        conSigno(factor),
+        exp.rewardFactor
+      );
+      comparar("Tope anual", topeAnual === unidades(exp.annualMintCap), conSigno(topeAnual), exp.annualMintCap);
+      comparar("Tope por cobro", topeCobro === unidades(exp.maxClaim), conSigno(topeCobro), exp.maxClaim);
+      comparar("Espera entre cobros (s)", espera === BigInt(exp.claimCooldown), espera, exp.claimCooldown);
+      comparar(
+        "Dueño",
+        String(dueno).toLowerCase() === String(exp.owner).toLowerCase(),
+        dueno,
+        exp.owner
+      );
+      comparar(
+        "Tesorería",
+        String(tesoreria).toLowerCase() === String(exp.treasury).toLowerCase(),
+        tesoreria,
+        exp.treasury
+      );
+      comparar(
+        "Oráculo",
+        String(oraculo).toLowerCase() === String(exp.reportSigner).toLowerCase(),
+        oraculo,
+        exp.reportSigner
+      );
+      comparar(
+        "Transferencias restringidas",
+        restringido === exp.transfersRestricted,
+        restringido === null ? "no aplica" : restringido,
+        exp.transfersRestricted
+      );
+      comparar(
+        "Comercio",
+        inicioComercio === BigInt(exp.tradingStart ?? 0),
+        inicioComercio === null ? "no aplica" : inicioComercio === 0n ? "cerrado" : `abierto desde ${inicioComercio}`,
+        exp.tradingStart === 0 ? "cerrado" : exp.tradingStart
+      );
+      comparar("Sin pausa", pausado === exp.paused, pausado === null ? "no aplica" : pausado, exp.paused);
+
+      if (exp.guardrails) {
+        const g = exp.guardrails;
+        comparar(
+          "Máximo por cartera (bps)",
+          carteraBps === null ? false : Number(carteraBps) === g.maxWalletBps,
+          carteraBps === null ? "el contrato no tiene guardias" : carteraBps,
+          g.maxWalletBps
+        );
+        comparar(
+          "Máximo por operación (bps)",
+          operacionBps === null ? false : Number(operacionBps) === g.maxTxBps,
+          operacionBps === null ? "el contrato no tiene guardias" : operacionBps,
+          g.maxTxBps
+        );
+        comparar(
+          "Espera entre compras (s)",
+          esperaCompra === null ? false : Number(esperaCompra) === g.buyCooldown,
+          esperaCompra === null ? "el contrato no tiene guardias" : esperaCompra,
+          g.buyCooldown
+        );
+        comparar(
+          "Bloqueo de venta (s)",
+          bloqueoVenta === null ? false : bloqueoVenta === BigInt(g.sellLockSeconds),
+          bloqueoVenta === null ? "el contrato no tiene guardias" : bloqueoVenta,
+          g.sellLockSeconds
+        );
+      }
 
       const sufijoLocal = artifact.deployedBytecode.slice(-86).toLowerCase();
       const sufijoRemoto = codigo.slice(-86).toLowerCase();
-      anotar("Metadata solc", sufijoLocal === sufijoRemoto ? "ok" : "aviso", sufijoLocal === sufijoRemoto ? "coincide con el artifact" : "no coincide");
+      anotar(
+        "Metadata solc",
+        sufijoLocal === sufijoRemoto ? "ok" : "aviso",
+        sufijoLocal === sufijoRemoto ? "coincide con el artifact" : "no coincide"
+      );
 
       $("d-nombre").textContent = nombre;
       $("d-simbolo").textContent = simbolo;
-      $("d-suministro").textContent = `${ethers.formatUnits(suministro, decimales)} ${simbolo}`;
-      $("d-fondo").textContent = `${ethers.formatUnits(fondo, decimales)} ${simbolo}`;
+      $("d-suministro").textContent = `${conSigno(suministro)} ${simbolo}`;
+      $("d-fondo").textContent = `${conSigno(fondo)} ${simbolo}`;
       $("d-dueno").textContent = dueno;
       $("d-tesoreria").textContent = tesoreria;
       $("d-oraculo").textContent = oraculo;
 
       if (registro && ethers.isAddress(registro) && registryArtifact) {
         const contratoRegistro = new ethers.Contract(registro, registryArtifact.abi, provider);
+        const record = await leer(() => contratoRegistro.tokenRecord(direccion), null);
+        const anotado = Boolean(record && record.exists);
         const validado = await leer(() => contratoRegistro.isValidated(direccion), false);
         const aprobaciones = await leer(() => contratoRegistro.approvals(direccion), 0n);
         const quorum = await leer(() => contratoRegistro.requiredAttestations(), 0n);
-        anotar("Validación institucional", validado ? "ok" : "aviso", `${aprobaciones}/${quorum} atestaciones`);
-        $("d-validacion").textContent = validado ? `Validado ${aprobaciones}/${quorum}` : `Sin quórum ${aprobaciones}/${quorum}`;
+        anotar(
+          "Anotado en el registro",
+          anotado ? "ok" : "aviso",
+          anotado ? "anotado con hash de auditoría" : "pendiente: lo anota el dueño desde la consola"
+        );
+        anotar(
+          "Validación institucional",
+          validado ? "ok" : "aviso",
+          `${aprobaciones}/${quorum} atestaciones`
+        );
+        $("d-validacion").textContent = validado
+          ? `Validado ${aprobaciones}/${quorum}`
+          : anotado
+          ? `Anotado, sin quórum ${aprobaciones}/${quorum}`
+          : "Sin anotar";
       } else {
+        anotar("Anotado en el registro", "aviso", "sin registro indicado");
         anotar("Validación institucional", "aviso", "sin registro indicado");
         $("d-validacion").textContent = "Sin registro";
       }

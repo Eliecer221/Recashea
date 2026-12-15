@@ -6,5 +6,28 @@
   "registry": "0x6029ba34f884b1410e002a3555a39ea3283eeee0",
   "registryArtifact": "artifacts/Registry.json",
   "previousToken": "0x8f9f657cc5e8c664b4def161fb1cf2a3c220753c",
-  "tradingOpen": false
+  "tradingOpen": false,
+  "expected": {
+    "name": "Recashea Coin",
+    "symbol": "RCSHEA",
+    "decimals": 18,
+    "initialSupply": 1000000,
+    "halvingDays": 1825,
+    "rewardFactor": "0.001",
+    "annualMintCap": 100000,
+    "maxClaim": 1000,
+    "claimCooldown": 60,
+    "owner": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+    "treasury": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+    "reportSigner": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+    "transfersRestricted": true,
+    "tradingStart": 0,
+    "paused": false,
+    "guardrails": {
+      "maxWalletBps": 200,
+      "maxTxBps": 50,
+      "buyCooldown": 60,
+      "sellLockSeconds": 630720000
+    }
+  }
 }
