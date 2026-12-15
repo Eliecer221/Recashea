@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recashea Coin — minar, pagar deuda y comprar</title>
+<meta name="description" content="Gana RSC con tu actividad y úsalo solo para pagar tu deuda en Recashea o comprar en tiendas afiliadas." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/design/tailwind.config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<style>
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .mono { font-family: 'Spline Sans Mono', ui-monospace, monospace; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+
+<header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+  <div class="max-w-3xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <a href="../index.html" class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Volver al índice">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-lg text-light-on-surface">Recashea Coin</span>
+        <span class="text-body-sm text-light-on-surface-variant">Minar, pagar deuda y comprar</span>
+      </div>
+    </div>
+    <button id="btn-conectar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+      Conectar
+    </button>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+  <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+    <span class="text-label-sm text-on-brand-cyan/80">Tu saldo RSC</span>
+    <span id="saldo-rsc" class="font-display text-display-lg tabular-nums">0.00</span>
+    <span class="text-body-sm text-on-brand-cyan/85">
+      Equivale a <span id="saldo-usd" class="font-label">$0.00</span> aplicables solo a tu deuda Recashea
+      o a compras en tiendas afiliadas. No se vende ni se cambia por dinero.
+    </span>
+    <div class="flex flex-wrap gap-gutter-sm mt-gutter-sm">
+      <span class="inline-flex items-center gap-gutter-xs bg-white/15 px-gutter-md py-gutter-xs rounded-full text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">receipt_long</span> Paga tu deuda
+      </span>
+      <span class="inline-flex items-center gap-gutter-xs bg-white/15 px-gutter-md py-gutter-xs rounded-full text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span> Compra en tiendas afiliadas
+      </span>
+    </div>
+  </section>
+
+  <section id="sin-contrato" class="bg-warning-container text-on-warning-container rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined" aria-hidden="true">link</span>
+      <span class="font-label text-label-lg">Falta configurar el contrato</span>
+    </div>
+    <p class="text-body-sm">
+      Pega la dirección de Recashea Coin desplegada o
+      <a class="underline" href="deploy.html">despliega una ahora</a>.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-gutter-sm">
+      <input id="input-contrato" type="text" placeholder="0x…" class="flex-1 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      <button id="btn-guardar-contrato" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg">Guardar</button>
+    </div>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between">
+      <h2 class="font-headline text-headline-sm text-light-on-surface">1. Minar</h2>
+      <span id="estado-mina" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Listo</span>
+    </div>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Tu actividad en Recashea se convierte en unidades: pagar a tiempo, comprar en tiendas
+      afiliadas, mantener el hábito y usar el club. El oráculo firma el vale y el contrato paga.
+    </p>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm text-center">
+      <div class="rounded-lg bg-light-surface-container px-gutter-sm py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Relé</div>
+        <div class="font-label text-label-lg">5×</div>
+      </div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-sm py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Tienda</div>
+        <div class="font-label text-label-lg">8×</div>
+      </div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-sm py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Uptime</div>
+        <div class="font-label text-label-lg">1×</div>
+      </div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-sm py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Llamada</div>
+        <div class="font-label text-label-lg">10×</div>
+      </div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-sm py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Reputación</div>
+        <div class="font-label text-label-lg">3×</div>
+      </div>
+    </div>
+    <label class="flex flex-col gap-gutter-xs">
+      <span class="text-label-sm text-light-on-surface-variant">Relé de firmas (URL)</span>
+      <input id="input-rele" type="text" placeholder="https://tu-rele.ejemplo.com" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+    </label>
+    <button id="btn-minar" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan disabled:opacity-50">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pickaxe</span>
+      Minar y cobrar
+    </button>
+    <p id="mina-detalle" class="text-body-sm text-light-on-surface-variant">—</p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-sm text-light-on-surface">2. Pagar mi deuda</h2>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Cada RSC aplicado quema el token y abona el mismo valor a tu plan de cuotas. La referencia
+      queda registrada en la cadena y la concilia el panel de administración.
+    </p>
+    <label class="flex flex-col gap-gutter-xs">
+      <span class="text-label-sm text-light-on-surface-variant">RSC a aplicar</span>
+      <input id="monto-deuda" type="number" min="0" step="0.01" placeholder="0.00" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+    </label>
+    <button id="btn-deuda" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-cyan text-on-brand-cyan font-label text-label-lg hover:bg-brand-blue">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+      Aplicar a mi deuda
+    </button>
+    <p id="deuda-detalle" class="text-body-sm text-light-on-surface-variant">—</p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-sm text-light-on-surface">3. Comprar en tienda afiliada</h2>
+    <p class="text-body-sm text-light-on-surface-variant">
+      Elige la tienda, indica cuánto RSC quieres usar y confirma. El comercio recibe el abono en su
+      cuenta de cobro y el token se quema.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Tienda</span>
+        <select id="sel-tienda" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+          <option value="">Elige una tienda</option>
+          <option value="0x1111111111111111111111111111111111111111">ElectroHogar Express</option>
+          <option value="0x2222222222222222222222222222222222222222">Farmacia Central</option>
+          <option value="0x3333333333333333333333333333333333333333">Moda Caracas</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">RSC a usar</span>
+        <input id="monto-tienda" type="number" min="0" step="0.01" placeholder="0.00" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+    </div>
+    <button id="btn-tienda" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-cyan text-on-brand-cyan font-label text-label-lg hover:bg-brand-blue">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+      Pagar en la tienda
+    </button>
+    <p id="tienda-detalle" class="text-body-sm text-light-on-surface-variant">—</p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+    <h2 class="font-headline text-headline-sm text-light-on-surface">Datos del contrato</h2>
+    <div class="grid grid-cols-2 gap-gutter-sm text-body-sm">
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Fondo de recompensas</div>
+        <div id="dato-fondo" class="mono text-mono-sm">—</div>
+      </div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Espera entre cobros</div>
+        <div id="dato-espera" class="mono text-mono-sm">—</div>
+      </div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Halving</div>
+        <div id="dato-halving" class="mono text-mono-sm">—</div>
+      </div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm">
+        <div class="text-label-sm text-light-on-surface-variant">Transferencias libres</div>
+        <div id="dato-transferencias" class="mono text-mono-sm">—</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="text-body-sm text-light-on-surface-variant pb-gutter-xl">
+    Prototipo con fines de demostración. RSC no es dinero, no es inversión y no se puede canjear
+    por efectivo: solo paga deuda y compras en tiendas afiliadas.
+  </p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

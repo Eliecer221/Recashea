@@ -1,0 +1,23 @@
+{
+  "name": "recashea-coin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Token ERC-20 de Recashea con minería firmada por oráculo, desplegado por el usuario desde su propia wallet.",
+  "license": "MIT",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "test": "hardhat test",
+    "relay": "node relay/server.js"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "chai": "^4.5.0",
+    "ethers": "^6.13.4",
+    "hardhat": "^2.22.17",
+    "solc": "0.8.24"
+  }
+}

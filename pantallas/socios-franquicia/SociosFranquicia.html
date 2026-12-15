@@ -14,6 +14,8 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="../../assets/design/tailwind.config.js"></script>
     <link rel="stylesheet" href="../../assets/design/tokens.css" />
+    <script src="../../assets/i18n/dict.js" defer></script>
+    <script src="../../assets/i18n/i18n.js" defer></script>
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
     <div class="max-w-md mx-auto min-h-screen flex flex-col relative">
@@ -164,25 +166,25 @@
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Panel</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.panel" class="font-label text-label-sm">Panel</span>
         </a>
         <a href="../../pantallas/comercios-liquidaciones/ComerciosLiquidaciones.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Liquidaciones</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.liquidaciones" class="font-label text-label-sm">Liquidaciones</span>
         </a>
         <a href="../../pantallas/comercios-registro/ComerciosRegistro.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_business</span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Alta</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.alta" class="font-label text-label-sm">Alta</span>
         </a>
         <a href="../../pantallas/socios-franquicia/SociosFranquicia.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-brand-blue">
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">workspace_premium</span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Socios</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.socios" class="font-label text-label-sm">Socios</span>
         </a>
       </nav>
     <script>

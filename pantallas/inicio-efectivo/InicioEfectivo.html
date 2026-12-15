@@ -14,6 +14,8 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="../../assets/design/tailwind.config.js"></script>
     <link rel="stylesheet" href="../../assets/design/tokens.css" />
+    <script src="../../assets/i18n/dict.js" defer></script>
+    <script src="../../assets/i18n/i18n.js" defer></script>
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
     <div class="max-w-md mx-auto min-h-screen flex flex-col relative">
@@ -185,25 +187,25 @@
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.inicio" class="font-label text-label-sm">Inicio</span>
         </a>
         <a href="../../pantallas/solicitar-efectivo/SolicitarEfectivo.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Efectivo</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.efectivo" class="font-label text-label-sm">Efectivo</span>
         </a>
         <a href="../../pantallas/pagos-cuotas/PagosCuotas.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span><span class="absolute -top-0.5 -right-1 w-1.5 h-1.5 rounded-full bg-error"></span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Pagos</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.pagos" class="font-label text-label-sm">Pagos</span>
         </a>
         <a href="../../pantallas/perfil-nivel/PerfilNivel.html" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs text-light-on-surface-variant">
           <span class="relative">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
           </span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+          <span data-design-text-token="label-sm" data-i18n="nav.perfil" class="font-label text-label-sm">Perfil</span>
         </a>
       </nav>
 

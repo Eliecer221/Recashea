@@ -51,6 +51,8 @@ index.html                 Índice con vista previa en marco de teléfono
 assets/design/             Tokens compartidos: tailwind.config.js y tokens.css
 images/recashea_logo.png   Logotipo local
 pantallas/<seccion>/       Una carpeta por pantalla, con navegación entre ellas
+token/                     Contrato RSC, página de despliegue, app de uso y relé
+assets/i18n/               Motor de idiomas y diccionario de diez idiomas
 docs/                      Sistema de diseño y documentos legales
 ```
 
@@ -111,6 +113,34 @@ después se reparte la utilidad neta: **65 % administración y 35 % socio promot
 `DistribucionGanancias.html` recalcula ingresos, costos, utilidad y reparto al cambiar cualquier
 supuesto, e incluye la comparación con Cashea y el costo de cada riel de pago.
 
+## Idiomas
+
+La interfaz habla diez idiomas: español, inglés, portugués, francés, italiano, alemán, ruso,
+árabe (con dirección de escritura de derecha a izquierda), chino e hindi.
+
+- El selector flota abajo a la izquierda en todas las pantallas y el índice.
+- La preferencia se guarda en el navegador y se puede forzar con `?lang=en` en la URL.
+- `assets/i18n/dict.js` guarda las traducciones; `assets/i18n/i18n.js` las aplica a los
+  elementos marcados con `data-i18n`.
+- El español es la base: si falta una traducción, se muestra el texto español.
+
+El contenido largo de cada pantalla sigue en español; el motor y el diccionario ya están
+preparados para traducirlo clave por clave.
+
+## Recashea Coin
+
+`token/` contiene el token RSC y su app de uso:
+
+- `contracts/RecasheaCoin.sol`: ERC-20 con recompensas firmadas por oráculo (EIP-712),
+  halving, tope por cobro, espera entre cobros y tope anual.
+- `deploy.html`: asistente que despliega el contrato desde la wallet del usuario en Amoy
+  (80002) o Polygon (137). Ninguna clave pasa por el servidor.
+- `app.html`: minar, aplicar RSC a la deuda y pagar en tiendas afiliadas.
+- `relay/server.js`: relé que firma los vales con la clave del oráculo.
+
+El token es de uso cerrado: no se vende ni se cambia por dinero. Solo paga deuda y compras, y
+cada uso lo quema. Ver `docs/recashea_coin_y_uso_cerrado.md`.
+
 ## Documentos legales
 
 | Documento | Contenido |
@@ -118,7 +148,8 @@ supuesto, e incluye la comparación con Cashea y el costo de cada riel de pago.
 | `docs/contrato_marco_tripartito_recashea.md` | Financiamiento electrónico, pagaré digital, KYC, garantías, mora, cuenta madre y anexos |
 | `docs/contrato_de_franquicia_y_socios_promotores_30_neto_recashea.md` | Licencia de marca, socios promotores por invitación y 30 % de la ganancia neta |
 | `docs/paquete_legal_de_constituci_n_y_registro_recashea_c.a..md` | Constitución en SAREN, estatutos, registro de marca en SAPI y checklist de entes |
-| `docs/modelo_de_negocio_y_distribucion_de_ganancias_recashea.md` | Tarifas, estructura de costos, reparto 70 / 30 y ejemplo numérico |
+| `docs/modelo_de_negocio_y_distribucion_de_ganancias_recashea.md` | Tarifas, estructura de costos, reparto 65 / 35 y ejemplo numérico |
+| `docs/recashea_coin_y_uso_cerrado.md` | Qué es RSC, cómo se gana y por qué solo paga deuda y compras |
 
 Los textos son borradores de trabajo. Antes de usarlos con clientes reales necesitan
 revisión de un abogado venezolano y validación ante el SENIAT, la SUNDDE y el SAREN.

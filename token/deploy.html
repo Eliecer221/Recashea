@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recashea Coin — desplegar desde tu wallet</title>
+<meta name="description" content="Despliega Recashea Coin (RSC) en Polygon desde tu propia wallet. Sin claves en el servidor." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/design/tailwind.config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<style>
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .mono { font-family: 'Spline Sans Mono', ui-monospace, monospace; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+
+<header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+  <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <a href="../index.html" class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-high" aria-label="Volver al índice">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-lg text-light-on-surface">Recashea Coin</span>
+        <span class="text-body-sm text-light-on-surface-variant">Despliegue autoservicio · tu wallet firma todo</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-gutter-sm">
+      <span id="badge-red" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">public</span>
+        <span id="badge-red-texto">Sin red</span>
+      </span>
+      <button id="btn-conectar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+        Conectar wallet
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+  <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <h1 class="font-display text-display-lg-mobile">Despliega el token desde tu MetaMask</h1>
+    <p class="text-body-md text-on-brand-cyan/85 max-w-3xl">
+      Esta página no guarda claves ni firmas por ti. El contrato lo despliega tu wallet: tú quedas
+      como dueño y puedes transferir la propiedad cuando quieras. Ensaya primero en Amoy y pasa a
+      Polygon cuando el flujo esté probado.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <span class="inline-flex items-center gap-gutter-xs bg-white/15 px-gutter-md py-gutter-xs rounded-full text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield</span> Sin claves en el servidor
+      </span>
+      <span class="inline-flex items-center gap-gutter-xs bg-white/15 px-gutter-md py-gutter-xs rounded-full text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span> Ownable2Step
+      </span>
+      <span class="inline-flex items-center gap-gutter-xs bg-white/15 px-gutter-md py-gutter-xs rounded-full text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">calculate</span> Recompensas EIP-712
+      </span>
+    </div>
+  </section>
+
+  <section class="bg-warning-container text-on-warning-container rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+    <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+    <p class="text-body-sm">
+      En Polygon (137) todo es dinero real y el contrato es inmutable. Empieza en <strong>Amoy (80002)</strong>,
+      revisa el contrato y solo después cambia de red. Nunca compartas tu frase semilla: esta página
+      jamás la pide.
+    </p>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+
+    <div class="lg:col-span-2 flex flex-col gap-gutter-xl">
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">1. Wallet y red</h2>
+          <span id="estado-wallet" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Pendiente</span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="text-label-sm text-light-on-surface-variant" for="sel-red">Red de despliegue</label>
+          <select id="sel-red" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md">
+            <option value="80002" selected>Amoy — prueba (80002)</option>
+            <option value="137">Polygon — real (137)</option>
+          </select>
+          <p class="text-body-sm text-light-on-surface-variant">
+            La red se cambia en MetaMask con un clic. RPC público de respaldo:
+            <span class="mono text-mono-sm">https://polygon-bor-rpc.publicnode.com</span>.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm">
+            <div class="text-label-sm text-light-on-surface-variant">Cuenta</div>
+            <div id="cuenta" class="mono text-mono-sm text-light-on-surface break-all">—</div>
+          </div>
+          <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm">
+            <div class="text-label-sm text-light-on-surface-variant">Saldo</div>
+            <div id="saldo" class="mono text-mono-sm text-light-on-surface">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">2. Parámetros del token</h2>
+          <button id="btn-defaults" type="button" class="text-label-sm text-brand-blue hover:text-brand-cyan">Restablecer</button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Suministro inicial (fondo de recompensas)</span>
+            <input id="inicial" type="number" min="0" step="1000" value="1000000" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Intervalo de halving (días)</span>
+            <input id="halving" type="number" min="1" step="1" value="365" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Recompensa por unidad (RSC)</span>
+            <input id="factor" type="number" min="0.000000000000000001" step="0.0001" value="0.001" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Tope anual de emisión (RSC)</span>
+            <input id="tope-anual" type="number" min="1" step="1000" value="100000" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Tope por cobro (RSC)</span>
+            <input id="tope-cobro" type="number" min="1" step="100" value="1000" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Espera entre cobros (segundos)</span>
+            <input id="espera" type="number" min="0" step="10" value="60" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs col-span-2">
+            <span class="text-label-sm text-light-on-surface-variant">Firmante del oráculo (reportSigner)</span>
+            <input id="oraculo" type="text" placeholder="Se usa tu cuenta si lo dejas vacío" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant">
+          El firmante es la clave del relé que autoriza recompensas. Si despliegas desde la misma
+          cuenta, puedes cambiarlo después con <span class="mono text-mono-sm">setReportSigner</span>.
+        </p>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">3. Desplegar</h2>
+          <span id="estado-deploy" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Pendiente</span>
+        </div>
+        <button id="btn-desplegar" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan disabled:opacity-50 disabled:cursor-not-allowed">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+          Desplegar Recashea Coin
+        </button>
+        <div id="log" class="mono text-mono-sm bg-light-surface-container rounded-lg p-gutter-md flex flex-col gap-gutter-xs min-h-[120px] max-h-64 overflow-auto" aria-live="polite"></div>
+      </section>
+
+      <section id="resultado" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface">4. Contrato desplegado</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="text-label-sm text-light-on-surface-variant">Dirección</div>
+          <div id="dir-contrato" class="mono text-mono-sm break-all text-light-on-surface">—</div>
+          <div class="text-label-sm text-light-on-surface-variant">Transacción</div>
+          <a id="link-tx" href="#" target="_blank" rel="noopener" class="mono text-mono-sm break-all text-brand-blue underline">—</a>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <a id="link-explorador" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span> Ver en el explorador
+          </a>
+          <button id="btn-watch" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span> Agregar a MetaMask
+          </button>
+          <button id="btn-json" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span> Descargar despliegue
+          </button>
+          <a href="app.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pickaxe</span> Ir a minar
+          </a>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant">
+          Para verificar el código en el explorador usa <span class="mono text-mono-sm">artifacts/standard-input.json</span>
+          con solc 0.8.24, optimizador 200 y evmVersion paris.
+        </p>
+      </section>
+    </div>
+
+    <aside class="flex flex-col gap-gutter-lg">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-light-on-surface">Qué firma tu wallet</h3>
+        <ul class="text-body-sm text-light-on-surface-variant flex flex-col gap-gutter-xs">
+          <li>· El despliegue del contrato (una transacción).</li>
+          <li>· Cada cobro de recompensa, con el vale del oráculo.</li>
+          <li>· Nada más. No se piden permisos de gasto.</li>
+        </ul>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-light-on-surface">Costos de referencia</h3>
+        <ul class="text-body-sm text-light-on-surface-variant flex flex-col gap-gutter-xs">
+          <li>· Despliegue: alrededor de 0,02–0,08 POL.</li>
+          <li>· Cobro de recompensa: menos de 0,01 POL.</li>
+          <li>· Gas pagado en POL, no en RSC.</li>
+        </ul>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-light-on-surface">Uso cerrado</h3>
+        <p class="text-body-sm text-light-on-surface-variant">
+          RSC no se vende ni se cambia por dinero. Nace con las transferencias restringidas y solo
+          se aplica a dos fines: pagar la deuda del usuario en Recashea y comprar en tiendas
+          afiliadas. Cada uso quema el token.
+        </p>
+        <a href="app.html" class="text-label-lg text-brand-blue hover:text-brand-cyan">Ver la app de canje</a>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="max-w-5xl mx-auto px-gutter-xl py-gutter-xl text-body-sm text-light-on-surface-variant">
+  Prototipo educativo. Desplegar un token no lo convierte en inversión ni garantiza precio.
+  Revisa la normativa de tu país antes de emitir o vender.
+</footer>
+
+<script src="deploy.js"></script>
+</body>
+</html>
