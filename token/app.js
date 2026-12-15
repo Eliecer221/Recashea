@@ -72,7 +72,11 @@
   }
 
   async function prepararContrato() {
-    const direccion = localStorage.getItem(CLAVES.contrato) || (await cargarConfig()).token;
+    const ajustes = await cargarConfig();
+    const guardada = localStorage.getItem(CLAVES.contrato);
+    const esAnterior = guardada && ajustes.previousToken &&
+      guardada.toLowerCase() === ajustes.previousToken.toLowerCase();
+    const direccion = esAnterior ? ajustes.token : guardada || ajustes.token;
     if (!direccion) {
       $("sin-contrato").classList.remove("hidden");
       return;

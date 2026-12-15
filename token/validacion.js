@@ -201,7 +201,11 @@
   }
 
   async function iniciar() {
-    $("token").value = localStorage.getItem("rc.coin.token") || "";
+    const cfg = await cargarConfig();
+    const guardada = localStorage.getItem("rc.coin.token") || "";
+    const esAnterior = guardada && cfg.previousToken &&
+      guardada.toLowerCase() === cfg.previousToken.toLowerCase();
+    $("token").value = esAnterior ? cfg.token || "" : guardada || cfg.token || "";
     $("registro").value = localStorage.getItem("rc.coin.registry") || "";
     $("btn-verificar").addEventListener("click", verificar);
 
