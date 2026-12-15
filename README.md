@@ -51,6 +51,8 @@ index.html                 Índice con vista previa en marco de teléfono
 assets/design/             Tokens compartidos: tailwind.config.js y tokens.css
 images/recashea_logo.png   Logotipo local
 pantallas/<seccion>/       Una carpeta por pantalla, con navegación entre ellas
+legal/                     Documentos legales por país (27 páginas)
+tools/                     Generador y datos del marco legal multipaís
 token/                     Contrato RSC, página de despliegue, app de uso y relé
 assets/i18n/               Motor de idiomas y diccionario de diez idiomas
 docs/                      Sistema de diseño y documentos legales
@@ -128,6 +130,23 @@ del Sur y coreano de Corea del Norte.
 
 El contenido largo de cada pantalla sigue en español; el motor y el diccionario ya están
 preparados para traducirlo clave por clave.
+
+## Documentos legales por país
+
+`legal/` tiene un paquete de seis documentos para cada país donde opera Recashea: términos y
+condiciones, contrato de crédito con pagaré electrónico, privacidad, pagos y cobros, aviso de
+riesgo y afiliación de comercios y socios.
+
+- `legal/index.html` es el selector de países.
+- Cada país ajusta regulador, ley de consumo, ley de datos, firma electrónica, tope de costo,
+  cobranza y antilavado, más cláusulas locales al final.
+- El modelo venezolano es la base; `docs/marco_legal_multipais_recashea.md` explica el método,
+  la matriz de países y la lista de verificación previa.
+- `tools/legal_data.py` guarda los datos por país y `tools/legal_gen.py` regenera las páginas:
+  `python3 tools/legal_gen.py`.
+
+Los textos son plantillas de trabajo, no asesoría legal. Cada país exige revisión de un abogado
+local, registro de la sociedad y verificación de licencias antes de operar con dinero real.
 
 ## Recashea Coin
 
