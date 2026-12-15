@@ -3,6 +3,11 @@
 Todo lo que una institución revisa antes de aceptar un token, ordenado, con el estado real de
 cada punto. Lo que no está hecho se dice; no se marca como aprobado.
 
+## Emisión y duración
+
+El análisis del tope anual y del halving, con las cuentas de cuánto dura el fondo, está en
+`emision-y-duracion.md`.
+
 ## Guardias anti bot y anti ballena
 
 Las reglas de límites y el bloqueo de venta de 20 años están en

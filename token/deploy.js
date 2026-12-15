@@ -264,6 +264,91 @@
   }
 
 
+  async function redDelToken(direccion) {
+    try {
+      const r = await fetch("deployment.json", { cache: "no-store" });
+      if (r.ok) {
+        const d = await r.json();
+        if (d.token && d.token.toLowerCase() === direccion.toLowerCase() && REDES[d.chainId]) {
+          return REDES[d.chainId];
+        }
+      }
+    } catch (_) {}
+    return REDES[Number($("sel-red").value)];
+  }
+
+  async function leerLimites() {
+    const direccion = ($("lim-token").value || "").trim();
+    if (!ethers.isAddress(direccion)) {
+      log("Escribe la dirección del token.", "error");
+      return;
+    }
+    try {
+      marcar("estado-limites", "Leyendo…", "curso");
+      const artifact = await cargarArtifact();
+      const red = await redDelToken(direccion);
+      const proveedor = new ethers.JsonRpcProvider(red.rpc, Number($("sel-red").value), { staticNetwork: true });
+      const codigo = await proveedor.getCode(direccion);
+      if (codigo === "0x") throw new Error(`Esa dirección no tiene contrato en ${red.nombre}.`);
+      const token = new ethers.Contract(direccion, artifact.abi, proveedor);
+
+      const [topeAnual, topeCobro, espera, dueno] = await Promise.all([
+        token.annualMintCap(),
+        token.maxClaim(),
+        token.claimCooldown(),
+        token.owner(),
+      ]);
+
+      $("lim-tope-anual").value = ethers.formatUnits(topeAnual, 18);
+      $("lim-tope-cobro").value = ethers.formatUnits(topeCobro, 18);
+      $("lim-espera").value = String(espera);
+      $("limites-detalle").textContent = `Dueño ${dueno} · tope anual ${ethers.formatUnits(topeAnual, 18)} · por cobro ${ethers.formatUnits(topeCobro, 18)} · espera ${espera} s`;
+      marcar("estado-limites", "Leído", "ok");
+      log(`Límites actuales: ${ethers.formatUnits(topeAnual, 18)} al año, ${ethers.formatUnits(topeCobro, 18)} por cobro, ${espera} s de espera.`, "ok");
+    } catch (error) {
+      marcar("estado-limites", "Error", "error");
+      log(traducirError(error), "error");
+    }
+  }
+
+  async function aplicarLimites() {
+    if (!estado.signer) {
+      log("Conecta la wallet del dueño antes de cambiar los límites.", "error");
+      return;
+    }
+    const direccion = ($("lim-token").value || "").trim();
+    if (!ethers.isAddress(direccion)) {
+      log("Escribe la dirección del token.", "error");
+      return;
+    }
+    try {
+      marcar("estado-limites", "Firmando…", "curso");
+      const artifact = await cargarArtifact();
+      const token = new ethers.Contract(direccion, artifact.abi, estado.signer);
+
+      const dueno = await token.owner();
+      if (dueno.toLowerCase() !== estado.cuenta.toLowerCase()) {
+        throw new Error(`Solo el dueño (${dueno}) puede cambiar los límites.`);
+      }
+
+      const topeAnual = ethers.parseUnits(($("lim-tope-anual").value || "").trim(), 18);
+      const topeCobro = ethers.parseUnits(($("lim-tope-cobro").value || "").trim(), 18);
+      const espera = BigInt(Number($("lim-espera").value || "0"));
+      if (topeAnual === 0n || topeCobro === 0n) throw new Error("Los topes no pueden ser cero.");
+
+      const tx = await token.setLimits(topeCobro, espera, topeAnual);
+      log(`Transacción enviada: ${tx.hash}`);
+      await tx.wait();
+
+      $("limites-detalle").textContent = `Aplicado · tope anual ${ethers.formatUnits(topeAnual, 18)} · por cobro ${ethers.formatUnits(topeCobro, 18)} · espera ${espera} s`;
+      marcar("estado-limites", "Aplicado", "ok");
+      log("Límites actualizados en el contrato.", "ok");
+    } catch (error) {
+      marcar("estado-limites", "Error", "error");
+      log(traducirError(error), "error");
+    }
+  }
+
   async function desplegarRegistro() {
     if (!estado.signer) {
       log("Conecta la wallet antes de desplegar el registro.", "error");
@@ -392,6 +477,7 @@
         $("resultado").classList.remove("hidden");
         $("dir-contrato").textContent = guardado.direccion;
         $("registro").classList.remove("hidden");
+        if ($("lim-token") && !$("lim-token").value) $("lim-token").value = guardado.direccion;
         log(`Token ya desplegado en ${guardado.direccion}. Puedes continuar con el registro.`, "ok");
       }
     } catch (_) {}
@@ -406,6 +492,13 @@
 
   function iniciar() {
     $("btn-conectar").addEventListener("click", conectar);
+    $("btn-perfil-20").addEventListener("click", () => {
+      $("halving").value = "1825";
+      $("tope-anual").value = "100000";
+      log("Perfil 20 años: halving cada 5 años y tope anual de 100.000. Reparte el 92 % del fondo en 20 años.", "ok");
+    });
+    $("btn-leer-limites").addEventListener("click", leerLimites);
+    $("btn-limites").addEventListener("click", aplicarLimites);
     restaurarEstado();
     $("btn-desplegar").addEventListener("click", desplegar);
     $("btn-watch").addEventListener("click", agregarToken);

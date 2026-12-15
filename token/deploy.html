@@ -114,7 +114,10 @@
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-md">
           <h2 class="font-headline text-headline-md text-light-on-surface">2. Parámetros del token</h2>
-          <button id="btn-defaults" type="button" class="text-label-sm text-brand-blue hover:text-brand-cyan">Restablecer</button>
+          <div class="flex items-center gap-gutter-md">
+            <button id="btn-perfil-20" type="button" class="text-label-sm text-brand-blue hover:text-brand-cyan">Perfil 20 años</button>
+            <button id="btn-defaults" type="button" class="text-label-sm text-light-on-surface-variant hover:text-brand-cyan">Restablecer</button>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs">
@@ -224,6 +227,45 @@
           </a>
         </div>
         <div id="registro-detalle" class="mono text-mono-sm text-light-on-surface-variant">—</div>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface">6. Límites del token ya desplegado</h2>
+          <span id="estado-limites" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Sin consultar</span>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant">
+          Cambia el tope anual de emisión sin desplegar nada nuevo. Solo el dueño puede hacerlo.
+          Bajar el tope a 50.000 alarga el reparto, pero el halving sigue mandando: el fondo no se
+          consume, se apaga.
+        </p>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-light-on-surface-variant">Dirección del token</span>
+          <input id="lim-token" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Tope anual (RCSHEA)</span>
+            <input id="lim-tope-anual" type="text" inputmode="decimal" value="50000" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Tope por cobro (RCSHEA)</span>
+            <input id="lim-tope-cobro" type="text" inputmode="decimal" value="1000" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Espera entre cobros (s)</span>
+            <input id="lim-espera" type="number" min="0" step="1" value="60" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button id="btn-leer-limites" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span> Leer los actuales
+          </button>
+          <button id="btn-limites" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span> Aplicar límites
+          </button>
+        </div>
+        <div id="limites-detalle" class="mono text-mono-sm text-light-on-surface-variant">—</div>
       </section>
 
     </div>
