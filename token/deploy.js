@@ -29,7 +29,15 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  const estado = { proveedor: null, signer: null, cuenta: null, artifact: null, despliegue: null };
+  const estado = {
+    proveedor: null,
+    signer: null,
+    cuenta: null,
+    artifact: null,
+    registroArtifact: null,
+    despliegue: null,
+    registro: null,
+  };
 
   function log(texto, tono = "normal") {
     const caja = $("log");
@@ -85,6 +93,14 @@
     if (!respuesta.ok) throw new Error("No se pudo cargar artifacts/Token.json");
     estado.artifact = await respuesta.json();
     return estado.artifact;
+  }
+
+  async function cargarRegistro() {
+    if (estado.registroArtifact) return estado.registroArtifact;
+    const respuesta = await fetch("artifacts/Registry.json", { cache: "no-store" });
+    if (!respuesta.ok) throw new Error("No se pudo cargar artifacts/Registry.json");
+    estado.registroArtifact = await respuesta.json();
+    return estado.registroArtifact;
   }
 
   async function conectar() {
@@ -185,7 +201,7 @@
       const artifact = await cargarArtifact();
       const args = leerParametros();
       log(`Red de despliegue: ${redActual().nombre}`);
-      log(`Parámetros: oráculo ${args[0]}, fondo ${$("inicial").value} RSC, halving ${$("halving").value} días`);
+      log(`Parámetros: oráculo ${args[0]}, fondo ${$("inicial").value} RCSHEA, halving ${$("halving").value} días`);
 
       const factory = new ethers.ContractFactory(artifact.abi, artifact.bytecode, estado.signer);
       marcar("estado-deploy", "Firmando…", "curso");
@@ -236,7 +252,93 @@
     $("link-tx").textContent = hash;
     $("link-tx").href = `${red.explorador}/tx/${hash}`;
     $("link-explorador").href = `${red.explorador}/address/${direccion}`;
+    $("registro").classList.remove("hidden");
+    $("validadores").value = estado.cuenta;
     $("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+
+  async function desplegarRegistro() {
+    if (!estado.signer) {
+      log("Conecta la wallet antes de desplegar el registro.", "error");
+      return;
+    }
+    try {
+      marcar("estado-registro", "Desplegando…", "curso");
+      const artifact = await cargarRegistro();
+      const factory = new ethers.ContractFactory(artifact.abi, artifact.bytecode, estado.signer);
+      const contrato = await factory.deploy();
+      await contrato.waitForDeployment();
+      const direccion = await contrato.getAddress();
+
+      estado.registro = direccion;
+      localStorage.setItem("rc.coin.registry", direccion);
+      $("registro-detalle").textContent = `Registro en ${direccion}`;
+      marcar("estado-registro", "Desplegado", "ok");
+      log(`Registro de validación en ${direccion}`, "ok");
+    } catch (error) {
+      marcar("estado-registro", "Error", "error");
+      log(traducirError(error), "error");
+    }
+  }
+
+  async function anotarEnRegistro() {
+    if (!estado.registro) {
+      log("Despliega el registro primero.", "error");
+      return;
+    }
+    if (!estado.despliegue) {
+      log("Despliega el token primero.", "error");
+      return;
+    }
+    try {
+      marcar("estado-registro", "Anotando…", "curso");
+      const artifact = await cargarRegistro();
+      const registro = new ethers.Contract(estado.registro, artifact.abi, estado.signer);
+
+      const validadores = ($("validadores").value || "")
+        .split(",")
+        .map((v) => v.trim())
+        .filter(Boolean);
+      for (const validador of validadores) {
+        if (!ethers.isAddress(validador)) throw new Error(`Validador inválido: ${validador}`);
+        const yaEs = await registro.isValidator(validador);
+        if (!yaEs) {
+          const tx = await registro.addValidator(validador);
+          await tx.wait();
+          log(`Validador agregado: ${validador}`);
+        }
+      }
+
+      const quorum = Number($("quorum").value || 2);
+      if (quorum > 0 && quorum <= validadores.length) {
+        const txQ = await registro.setRequiredAttestations(quorum);
+        await txQ.wait();
+        log(`Quórum fijado en ${quorum}.`);
+      }
+
+      const tokenArtifact = await cargarArtifact();
+      const huella = ethers.keccak256(ethers.toUtf8Bytes(tokenArtifact.bytecode));
+      const auditHash = ethers.keccak256(
+        ethers.toUtf8Bytes(`RecasheaCoin|RCSHEA|${estado.despliegue.direccion}|${huella}`)
+      );
+
+      const tx = await registro.registerToken(
+        estado.despliegue.direccion,
+        auditHash,
+        `ipfs://recashea-coin/${estado.despliegue.direccion}`
+      );
+      await tx.wait();
+
+      $("registro-detalle").textContent =
+        `Token ${estado.despliegue.direccion} registrado · hash ${auditHash.slice(0, 18)}…`;
+      marcar("estado-registro", "Registrado", "ok");
+      log(`Token registrado con hash de auditoría ${auditHash}`, "ok");
+      log("Falta que cada institución firme su atestación desde su wallet.", "ok");
+    } catch (error) {
+      marcar("estado-registro", "Error", "error");
+      log(traducirError(error), "error");
+    }
   }
 
   async function agregarToken() {
@@ -248,7 +350,7 @@
           type: "ERC20",
           options: {
             address: estado.despliegue.direccion,
-            symbol: "RSC",
+            symbol: "RCSHEA",
             decimals: 18,
           },
         },
@@ -282,6 +384,8 @@
     $("btn-watch").addEventListener("click", agregarToken);
     $("btn-json").addEventListener("click", descargarJson);
     $("btn-defaults").addEventListener("click", restablecer);
+    $("btn-registro").addEventListener("click", desplegarRegistro);
+    $("btn-anotar").addEventListener("click", anotarEnRegistro);
     $("sel-red").addEventListener("change", () => {
       log(`Red seleccionada: ${redActual().nombre}. Se cambiará en MetaMask.`);
       if (estado.proveedor) cambiarRed();

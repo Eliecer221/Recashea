@@ -20,7 +20,7 @@ contract RecasheaCoin is ERC20, Ownable2Step, Pausable, ReentrancyGuard, EIP712 
     using SafeERC20 for IERC20;
 
     string private constant TOKEN_NAME = "Recashea Coin";
-    string private constant TOKEN_SYMBOL = "RSC";
+    string private constant TOKEN_SYMBOL = "RCSHEA";
 
     uint256 public constant WEIGHT_RELAY = 5;
     uint256 public constant WEIGHT_STORE = 8;
@@ -50,9 +50,9 @@ contract RecasheaCoin is ERC20, Ownable2Step, Pausable, ReentrancyGuard, EIP712 
     mapping(bytes32 => bool) public usedReport;
     mapping(address => uint256) public lastClaim;
 
-    /// @notice El RSC solo sirve para pagar deuda en Recashea y comprar en tiendas afiliadas.
+    /// @notice El RCSHEA solo sirve para pagar deuda en Recashea y comprar en tiendas afiliadas.
     bool public transfersRestricted = true;
-    /// @notice Cuenta administrada que puede mover RSC para operar (no para vender al público).
+    /// @notice Cuenta administrada que puede mover RCSHEA para operar (no para vender al público).
     address public treasury;
     mapping(bytes32 => bool) public usedReceipt;
 
@@ -202,7 +202,7 @@ contract RecasheaCoin is ERC20, Ownable2Step, Pausable, ReentrancyGuard, EIP712 
     // Uso del token: deuda y tiendas afiliadas
     // ---------------------------------------------------------------------
 
-    /// @notice Aplica RSC al pago de la deuda del usuario. El recibo lo concilia el relé.
+    /// @notice Aplica RCSHEA al pago de la deuda del usuario. El recibo lo concilia el relé.
     function payDebt(uint256 amount, bytes32 receiptId) external nonReentrant whenNotPaused {
         if (amount == 0) revert ZeroAmount();
         if (usedReceipt[receiptId]) revert ReceiptAlreadyUsed(receiptId);
@@ -213,7 +213,7 @@ contract RecasheaCoin is ERC20, Ownable2Step, Pausable, ReentrancyGuard, EIP712 
         emit DebtPaid(msg.sender, amount, receiptId);
     }
 
-    /// @notice Aplica RSC a una compra en una tienda afiliada. Queda registrado el comercio.
+    /// @notice Aplica RCSHEA a una compra en una tienda afiliada. Queda registrado el comercio.
     function payStore(address store, uint256 amount, bytes32 orderId)
         external
         nonReentrant

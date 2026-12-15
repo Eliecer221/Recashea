@@ -53,7 +53,7 @@ images/recashea_logo.png   Logotipo local
 pantallas/<seccion>/       Una carpeta por pantalla, con navegación entre ellas
 legal/                     Documentos legales por país (27 páginas)
 tools/                     Generador y datos del marco legal multipaís
-token/                     Contrato RSC, página de despliegue, app de uso y relé
+token/                     Contrato RCSHEA, página de despliegue, app de uso y relé
 assets/i18n/               Motor de idiomas y diccionario de diez idiomas
 docs/                      Sistema de diseño y documentos legales
 ```
@@ -150,13 +150,13 @@ local, registro de la sociedad y verificación de licencias antes de operar con 
 
 ## Recashea Coin
 
-`token/` contiene el token RSC y su app de uso:
+`token/` contiene el token RCSHEA y su app de uso:
 
 - `contracts/RecasheaCoin.sol`: ERC-20 con recompensas firmadas por oráculo (EIP-712),
   halving, tope por cobro, espera entre cobros y tope anual.
 - `deploy.html`: asistente que despliega el contrato desde la wallet del usuario en Amoy
   (80002) o Polygon (137). Ninguna clave pasa por el servidor.
-- `app.html`: minar, aplicar RSC a la deuda y pagar en tiendas afiliadas.
+- `app.html`: minar, aplicar RCSHEA a la deuda y pagar en tiendas afiliadas.
 - `relay/server.js`: relé que firma los vales con la clave del oráculo.
 
 El token es de uso cerrado: no se vende ni se cambia por dinero. Solo paga deuda y compras, y
@@ -170,7 +170,7 @@ cada uso lo quema. Ver `docs/recashea_coin_y_uso_cerrado.md`.
 | `docs/contrato_de_franquicia_y_socios_promotores_30_neto_recashea.md` | Licencia de marca, socios promotores por invitación y 30 % de la ganancia neta |
 | `docs/paquete_legal_de_constituci_n_y_registro_recashea_c.a..md` | Constitución en SAREN, estatutos, registro de marca en SAPI y checklist de entes |
 | `docs/modelo_de_negocio_y_distribucion_de_ganancias_recashea.md` | Tarifas, estructura de costos, reparto 65 / 35 y ejemplo numérico |
-| `docs/recashea_coin_y_uso_cerrado.md` | Qué es RSC, cómo se gana y por qué solo paga deuda y compras |
+| `docs/recashea_coin_y_uso_cerrado.md` | Qué es RCSHEA, cómo se gana y por qué solo paga deuda y compras |
 
 Los textos son borradores de trabajo. Antes de usarlos con clientes reales necesitan
 revisión de un abogado venezolano y validación ante el SENIAT, la SUNDDE y el SAREN.

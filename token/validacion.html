@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Validación de Recashea Coin — Polygon</title>
+<meta name="description" content="Verificación en vivo del token RCSHEA en Polygon: bytecode, metadatos, límites, permisos y registro de instituciones validadoras." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/design/tailwind.config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<style>
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .mono { font-family: 'Spline Sans Mono', ui-monospace, monospace; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+
+<header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+  <div class="max-w-4xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <a href="../index.html" class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Volver al índice">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-lg text-light-on-surface">Validación de Recashea Coin</span>
+        <span class="text-body-sm text-light-on-surface-variant">Polygon · RCSHEA · lectura directa de la cadena</span>
+      </div>
+    </div>
+    <span id="chip-red" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Sin consultar</span>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+  <section class="bg-brand-cyan text-on-brand-cyan rounded-xl p-gutter-xl flex flex-col gap-gutter-sm">
+    <h1 class="font-display text-display-lg-mobile">Todo lo que debe cumplir el token, comprobado en vivo</h1>
+    <p class="text-body-md text-on-brand-cyan/85 max-w-[62ch]">
+      Esta página lee el contrato directamente en Polygon y compara lo que responde con lo que
+      exige el diseño de Recashea: nombre, símbolo RCSHEA, decimales, suministro, dueño,
+      tesorería, oráculo, topes y uso cerrado. No usa claves ni servidores intermedios.
+    </p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Dirección del token</span>
+        <input id="token" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Registro de validación (opcional)</span>
+        <input id="registro" type="text" placeholder="0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+      </label>
+    </div>
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <button id="btn-verificar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan disabled:opacity-50">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+        Verificar ahora
+      </button>
+      <a id="link-polygonscan" href="https://polygonscan.com" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span> Ver en Polygonscan
+      </a>
+      <a id="link-verificar" href="https://polygonscan.com/verifyContract" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span> Verificar código
+      </a>
+    </div>
+    <p class="text-body-sm text-light-on-surface-variant">
+      La consulta a la API de Polygonscan con clave se hace en el servidor, no aquí: una clave
+      publicada en el navegador queda expuesta. Para el informe completo con clave usa
+      <span class="mono text-mono-sm">node scripts/verify.js</span>.
+    </p>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between">
+      <h2 class="font-headline text-headline-sm text-light-on-surface">Resultado</h2>
+      <span id="resumen" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Pendiente</span>
+    </div>
+    <div id="lista" class="flex flex-col divide-y divide-light-outline-variant"></div>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+    <h2 class="font-headline text-headline-sm text-light-on-surface">Datos del contrato</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm text-body-sm">
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Nombre</div><div id="d-nombre" class="mono text-mono-sm">—</div></div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Símbolo</div><div id="d-simbolo" class="mono text-mono-sm">—</div></div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Suministro</div><div id="d-suministro" class="mono text-mono-sm">—</div></div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Fondo de recompensas</div><div id="d-fondo" class="mono text-mono-sm">—</div></div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Dueño</div><div id="d-dueno" class="mono text-mono-sm break-all">—</div></div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Tesorería</div><div id="d-tesoreria" class="mono text-mono-sm break-all">—</div></div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Oráculo</div><div id="d-oraculo" class="mono text-mono-sm break-all">—</div></div>
+      <div class="rounded-lg bg-light-surface-container px-gutter-md py-gutter-sm"><div class="text-label-sm text-light-on-surface-variant">Validación institucional</div><div id="d-validacion" class="mono text-mono-sm">—</div></div>
+    </div>
+  </section>
+
+  <p class="text-body-sm text-light-on-surface-variant pb-gutter-xl">
+    Verificar el código en Polygonscan y obtener atestaciones de instituciones son pasos
+    distintos: esta página comprueba lo primero que puede leer la cadena, y enlaza a los otros.
+  </p>
+</main>
+
+<script src="validacion.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Recashea Coin — desplegar desde tu wallet</title>
-<meta name="description" content="Despliega Recashea Coin (RSC) en Polygon desde tu propia wallet. Sin claves en el servidor." />
+<meta name="description" content="Despliega Recashea Coin (RCSHEA) en Polygon desde tu propia wallet. Sin claves en el servidor." />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="../assets/design/tailwind.config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -121,15 +121,15 @@
             <input id="halving" type="number" min="1" step="1" value="365" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
           </label>
           <label class="flex flex-col gap-gutter-xs">
-            <span class="text-label-sm text-light-on-surface-variant">Recompensa por unidad (RSC)</span>
+            <span class="text-label-sm text-light-on-surface-variant">Recompensa por unidad (RCSHEA)</span>
             <input id="factor" type="number" min="0.000000000000000001" step="0.0001" value="0.001" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
           </label>
           <label class="flex flex-col gap-gutter-xs">
-            <span class="text-label-sm text-light-on-surface-variant">Tope anual de emisión (RSC)</span>
+            <span class="text-label-sm text-light-on-surface-variant">Tope anual de emisión (RCSHEA)</span>
             <input id="tope-anual" type="number" min="1" step="1000" value="100000" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
           </label>
           <label class="flex flex-col gap-gutter-xs">
-            <span class="text-label-sm text-light-on-surface-variant">Tope por cobro (RSC)</span>
+            <span class="text-label-sm text-light-on-surface-variant">Tope por cobro (RCSHEA)</span>
             <input id="tope-cobro" type="number" min="1" step="100" value="1000" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
           </label>
           <label class="flex flex-col gap-gutter-xs">
@@ -186,6 +186,41 @@
           con solc 0.8.24, optimizador 200 y evmVersion paris.
         </p>
       </section>
+
+      <section id="registro" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">5. Registro de validación</h2>
+          <span id="estado-registro" class="text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Pendiente</span>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant">
+          Despliega el registro y deja anotado el token con sus instituciones validadoras. El
+          registro guarda nombre, símbolo, decimales, suministro, hash de auditoría y las
+          atestaciones. La validación se activa cuando se alcanza el quórum.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Validadores (separados por coma)</span>
+            <input id="validadores" type="text" placeholder="0x…, 0x…" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant">Quórum de atestaciones</span>
+            <input id="quorum" type="number" min="1" step="1" value="2" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mono text-mono-sm" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button id="btn-registro" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-brand-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span> Desplegar registro
+          </button>
+          <button id="btn-anotar" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">playlist_add_check</span> Registrar token y validadores
+          </button>
+          <a href="validacion.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span> Ver validación
+          </a>
+        </div>
+        <div id="registro-detalle" class="mono text-mono-sm text-light-on-surface-variant">—</div>
+      </section>
+
     </div>
 
     <aside class="flex flex-col gap-gutter-lg">
@@ -202,13 +237,13 @@
         <ul class="text-body-sm text-light-on-surface-variant flex flex-col gap-gutter-xs">
           <li>· Despliegue: alrededor de 0,02–0,08 POL.</li>
           <li>· Cobro de recompensa: menos de 0,01 POL.</li>
-          <li>· Gas pagado en POL, no en RSC.</li>
+          <li>· Gas pagado en POL, no en RCSHEA.</li>
         </ul>
       </section>
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
         <h3 class="font-title text-title-md text-light-on-surface">Uso cerrado</h3>
         <p class="text-body-sm text-light-on-surface-variant">
-          RSC no se vende ni se cambia por dinero. Nace con las transferencias restringidas y solo
+          RCSHEA no se vende ni se cambia por dinero. Nace con las transferencias restringidas y solo
           se aplica a dos fines: pagar la deuda del usuario en Recashea y comprar en tiendas
           afiliadas. Cada uso quema el token.
         </p>

@@ -1,9 +1,9 @@
-# Recashea Coin (RSC)
+# Recashea Coin (RCSHEA)
 
 Token ERC-20 con recompensas de minería firmadas por un oráculo. El despliegue lo hace el
 usuario desde su propia wallet con un enlace; el servidor nunca ve claves privadas.
 
-**Uso cerrado:** RSC no se vende ni se cambia por dinero. Sirve para dos cosas y solo dos:
+**Uso cerrado:** RCSHEA no se vende ni se cambia por dinero. Sirve para dos cosas y solo dos:
 pagar la deuda del usuario en Recashea y comprar en tiendas afiliadas. Cada uso quema el token.
 
 ## Piezas
@@ -15,7 +15,10 @@ pagar la deuda del usuario en Recashea y comprar en tiendas afiliadas. Cada uso 
 | Página de despliegue | `deploy.html` + `deploy.js` | Conecta MetaMask y despliega desde la wallet del usuario |
 | App de uso | `app.html` + `app.js` | Minar, aplicar a deuda y pagar en tiendas |
 | Relé | `relay/server.js` | Firma vales con la clave del oráculo (solo servidor) |
-| Pruebas | `test/RecasheaCoin.test.js` | 18 pruebas de contrato con Hardhat |
+| Registro de validación | `contracts/RecasheaTokenRegistry.sol` | Token validado por quórum de instituciones |
+| Verificación | `scripts/verify.js` | 21 comprobaciones contra Polygon y Polygonscan |
+| Página de validación | `validacion.html` + `validacion.js` | Estado del token leído de la cadena |
+| Pruebas | `test/` | 27 pruebas de contrato con Hardhat |
 
 ## Comandos
 
@@ -41,16 +44,16 @@ cp .env.example .env
 2. La página despliega `RecasheaCoin` con tus parámetros. Tú quedas como dueño
    (`Ownable2Step`).
 3. Configuras el relé con la clave del oráculo y la dirección del contrato.
-4. En `token/app.html` minas: el relé firma un vale EIP-712 y el contrato paga RSC desde su
+4. En `token/app.html` minas: el relé firma un vale EIP-712 y el contrato paga RCSHEA desde su
    fondo.
-5. Con RSC en la wallet puedes:
-   - `payDebt(amount, receiptId)`: aplica RSC a tu deuda y quema el token.
+5. Con RCSHEA en la wallet puedes:
+   - `payDebt(amount, receiptId)`: aplica RCSHEA a tu deuda y quema el token.
    - `payStore(store, amount, orderId)`: paga en una tienda afiliada y quema el token.
 
 ## Reglas del contrato
 
 - Pesos: relé 5, tienda 8, uptime 1, llamada 10, reputación 3.
-- `rewardFactor` por defecto 1e15: 27 unidades = 0,027 RSC.
+- `rewardFactor` por defecto 1e15: 27 unidades = 0,027 RCSHEA.
 - Halving por intervalos configurables; tope anual de emisión y tope por cobro.
 - Anti-replay por `reportHash` y por recibo de canje.
 - Espera entre cobros por usuario.
@@ -67,4 +70,34 @@ cp .env.example .env
 ## Verificación
 
 `artifacts/standard-input.json` contiene el JSON estándar de solc para verificar el código en
-el explorador: solc 0.8.24, optimizador 200 runs, evmVersion paris.
+el explorador: solc 0.8.24, optimizador 200 runs, evmVersion paris. El registro usa
+`artifacts/standard-input-registry.json` con la misma configuración.
+
+Verificación automática contra la cadena y contra Polygonscan:
+
+```bash
+TOKEN_ADDRESS=0x... REGISTRY_ADDRESS=0x... POLYGON_API_KEY=$Apikeypolygon node scripts/verify.js
+```
+
+Escribe `validation/report.json` y `validation/reporte.md`. Sin clave se omite la parte de
+Polygonscan y el resto se comprueba igual.
+
+## Registro de validación
+
+`RecasheaTokenRegistry` guarda qué token está validado y qué instituciones lo validaron:
+
+1. Se despliega el registro desde `deploy.html` (paso 5).
+2. El dueño agrega validadores y fija el quórum.
+3. Se registra el token con el hash de auditoría.
+4. Cada institución firma su atestación desde su wallet.
+5. La validación se activa al alcanzar el quórum y baja si alguien retira su atestación.
+
+El paquete completo para instituciones, con el estado de cada requisito, está en
+`validation/README.md`; la autoauditoría, en `validation/autoauditoria.md`.
+
+## Uso cerrado y listado
+
+El token nace con `transfersRestricted = true`: paga deuda y compras en tiendas afiliadas, no se
+vende. Un token así no puede listarse como activo negociable. Abrir transferencias para buscar
+mercado exige licencia (MiCA en la Unión Europea), libro blanco, auditoría externa y políticas de
+mercado. La decisión está explicada en `validation/README.md` y no se toma por accidente.

@@ -150,7 +150,7 @@ def documentos(p):
         f"<strong>Costo total.</strong> El usuario debe leer el costo total y la tasa antes de firmar. El límite aplicable en {n} es {tope}.",
         "<strong>Consecuencias de la mora.</strong> Intereses moratorios, suspensión de la línea, reporte a centrales de riesgo cuando la ley lo permite y, en último caso, cobro judicial.",
         "<strong>Garantías.</strong> Si se otorga un bien en garantía y no se paga, el bien puede ejecutarse conforme a la ley. Nunca se toma un bien sin proceso legal.",
-        "<strong>Recashea Coin.</strong> El token RSC es de uso cerrado: no se vende, no se cambia por dinero y solo sirve para pagar deuda o comprar en tiendas afiliadas. No tiene precio de mercado garantizado.",
+        "<strong>Recashea Coin.</strong> El token RCSHEA es de uso cerrado: no se vende, no se cambia por dinero y solo sirve para pagar deuda o comprar en tiendas afiliadas. No tiene precio de mercado garantizado.",
         "<strong>Datos y evidencia.</strong> La firma electrónica y los registros de la app se usarán como prueba. El usuario puede solicitar copia de todo lo firmado.",
         "<strong>Declaración.</strong> El usuario declara haber leído este aviso, entender el costo y aceptar el plan de pagos sin presión de terceros.",
     ]

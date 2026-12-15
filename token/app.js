@@ -1,8 +1,8 @@
-/* Recashea Coin: minar y aplicar RSC solo a deuda y compras en tiendas afiliadas. */
+/* Recashea Coin: minar y aplicar RCSHEA solo a deuda y compras en tiendas afiliadas. */
 (() => {
   "use strict";
 
-  const PRECIO_USD = 0.01; // 1 RSC = $0.01 aplicado a deuda o compras
+  const PRECIO_USD = 0.01; // 1 RCSHEA = $0.01 aplicado a deuda o compras
   const CLAVES = { contrato: "rc.coin.address", rele: "rc.coin.relay" };
 
   const estado = { abi: null, contrato: null, signer: null, cuenta: null, proveedor: null };
@@ -81,7 +81,7 @@
       const rsc = Number(ethers.formatUnits(saldo, 18));
       $("saldo-rsc").textContent = rsc.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       $("saldo-usd").textContent = usd(rsc);
-      $("dato-fondo").textContent = `${Number(ethers.formatUnits(fondo, 18)).toLocaleString("en-US")} RSC`;
+      $("dato-fondo").textContent = `${Number(ethers.formatUnits(fondo, 18)).toLocaleString("en-US")} RCSHEA`;
       $("dato-espera").textContent = `${espera} s`;
       $("dato-halving").textContent = `${Number(halving) / 86400} días`;
       $("dato-transferencias").textContent = restringido ? "No (uso cerrado)" : "Sí";
@@ -154,7 +154,7 @@
       avisar("deuda-detalle", "Firmando en MetaMask…");
       const tx = await estado.contrato.payDebt(monto, recibo);
       await tx.wait();
-      avisar("deuda-detalle", `Aplicado ${$("monto-deuda").value} RSC a tu deuda. Recibo ${recibo.slice(0, 12)}…`, "ok");
+      avisar("deuda-detalle", `Aplicado ${$("monto-deuda").value} RCSHEA a tu deuda. Recibo ${recibo.slice(0, 12)}…`, "ok");
       await refrescar();
     } catch (error) {
       avisar("deuda-detalle", traducir(error), "error");

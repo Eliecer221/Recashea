@@ -1,6 +1,6 @@
 /**
- * Compila RecasheaCoin con una versión exacta de solc y deja el artifact listo
- * para la página de despliegue y para verificar en Polygonscan.
+ * Compila los contratos de Recashea con una versión exacta de solc y deja los artifacts
+ * listos para la página de despliegue y para verificar en Polygonscan.
  *
  * Uso: node scripts/compile.js
  */
@@ -9,9 +9,25 @@ const path = require("path");
 const solc = require("solc");
 
 const ROOT = path.join(__dirname, "..");
-const ENTRY = "contracts/RecasheaCoin.sol";
-const CONTRACT_NAME = "RecasheaCoin";
 const SOLC_VERSION = "0.8.24";
+const DIR_ARTIFACTS = path.join(ROOT, "artifacts");
+
+const CONTRATOS = [
+  {
+    entrada: "contracts/RecasheaCoin.sol",
+    nombre: "RecasheaCoin",
+    artifact: "Token.json",
+    standard: "standard-input.json",
+    metadata: "metadata.json",
+  },
+  {
+    entrada: "contracts/RecasheaTokenRegistry.sol",
+    nombre: "RecasheaTokenRegistry",
+    artifact: "Registry.json",
+    standard: "standard-input-registry.json",
+    metadata: "metadata-registry.json",
+  },
+];
 
 function leerFuente(unit) {
   const local = path.join(ROOT, unit);
@@ -45,15 +61,10 @@ function recolectarFuentes(entrada) {
   return fuentes;
 }
 
-function main() {
-  const version = solc.version();
-  if (!version.startsWith(SOLC_VERSION)) {
-    throw new Error(`solc ${version} no coincide con la versión fijada ${SOLC_VERSION}`);
-  }
-
+function compilar({ entrada, nombre, artifact, standard, metadata }) {
   const input = {
     language: "Solidity",
-    sources: recolectarFuentes(ENTRY),
+    sources: recolectarFuentes(entrada),
     settings: {
       optimizer: { enabled: true, runs: 200 },
       evmVersion: "paris",
@@ -67,67 +78,78 @@ function main() {
   const errores = (salida.errors || []).filter((e) => e.severity === "error");
   if (errores.length > 0) {
     errores.forEach((e) => console.error(e.formattedMessage));
-    throw new Error(`Compilación fallida con ${errores.length} error(es)`);
+    throw new Error(`Compilación fallida con ${errores.length} error(es) en ${nombre}`);
   }
-  (salida.errors || []).forEach((e) => console.warn(e.formattedMessage.trim()));
 
-  const compilado = salida.contracts[ENTRY][CONTRACT_NAME];
+  const compilado = salida.contracts[entrada][nombre];
   const bytecode = "0x" + compilado.evm.bytecode.object;
 
-  // solc puede reorganizar los literales de texto, así que el nombre no se busca en el
-  // bytecode: se valida desplegando (test/RecasheaCoin.test.js comprueba name() y symbol()).
   if (!bytecode || bytecode.length < 2000) {
-    throw new Error("Bytecode vacío o sospechosamente corto");
+    throw new Error(`Bytecode vacío o sospechosamente corto en ${nombre}`);
   }
 
-  const artifact = {
-    contractName: CONTRACT_NAME,
-    sourceName: ENTRY,
-    abi: compilado.abi,
-    bytecode,
-    deployedBytecode: "0x" + compilado.evm.deployedBytecode.object,
-    solcVersion: version,
-    settings: input.settings,
-    compiledAt: new Date().toISOString(),
-  };
-
-  const dirArtifacts = path.join(ROOT, "artifacts");
-  fs.mkdirSync(dirArtifacts, { recursive: true });
-  fs.writeFileSync(path.join(dirArtifacts, "Token.json"), JSON.stringify(artifact, null, 2));
-
-  const standardInput = {
-    language: "Solidity",
-    sources: input.sources,
-    settings: { optimizer: input.settings.optimizer, evmVersion: input.settings.evmVersion },
-  };
+  fs.mkdirSync(DIR_ARTIFACTS, { recursive: true });
   fs.writeFileSync(
-    path.join(dirArtifacts, "standard-input.json"),
-    JSON.stringify(standardInput, null, 2)
-  );
-
-  const metadata = JSON.parse(compilado.metadata);
-  fs.writeFileSync(
-    path.join(dirArtifacts, "metadata.json"),
+    path.join(DIR_ARTIFACTS, artifact),
     JSON.stringify(
       {
-        solc: version,
-        optimizer: input.settings.optimizer,
-        evmVersion: input.settings.evmVersion,
-        bytecodeBytes: (bytecode.length - 2) / 2,
-        nameCheckedBy: "test de despliegue (name() y symbol())",
-        metadataHash: metadata.compiler?.version || null,
+        contractName: nombre,
+        sourceName: entrada,
+        abi: compilado.abi,
+        bytecode,
+        deployedBytecode: "0x" + compilado.evm.deployedBytecode.object,
+        solcVersion: solc.version(),
+        settings: input.settings,
+        compiledAt: new Date().toISOString(),
       },
       null,
       2
     )
   );
 
-  console.log(`solc            ${version}`);
-  console.log(`contrato        ${CONTRACT_NAME}`);
+  fs.writeFileSync(
+    path.join(DIR_ARTIFACTS, standard),
+    JSON.stringify(
+      {
+        language: "Solidity",
+        sources: input.sources,
+        settings: { optimizer: input.settings.optimizer, evmVersion: input.settings.evmVersion },
+      },
+      null,
+      2
+    )
+  );
+
+  fs.writeFileSync(
+    path.join(DIR_ARTIFACTS, metadata),
+    JSON.stringify(
+      {
+        solc: solc.version(),
+        optimizer: input.settings.optimizer,
+        evmVersion: input.settings.evmVersion,
+        bytecodeBytes: (bytecode.length - 2) / 2,
+        nameCheckedBy: "test de despliegue (name() y symbol())",
+      },
+      null,
+      2
+    )
+  );
+
+  console.log(`contrato        ${nombre}`);
   console.log(`bytecode        ${(bytecode.length - 2) / 2} bytes`);
-  console.log(`nombre          validado en el test de despliegue`);
-  console.log(`artifact        artifacts/Token.json`);
-  console.log(`verificación    artifacts/standard-input.json`);
+  console.log(`artifact        artifacts/${artifact}`);
+  console.log(`verificación    artifacts/${standard}`);
+  console.log("");
+}
+
+function main() {
+  const version = solc.version();
+  if (!version.startsWith(SOLC_VERSION)) {
+    throw new Error(`solc ${version} no coincide con la versión fijada ${SOLC_VERSION}`);
+  }
+
+  console.log(`solc            ${version}\n`);
+  CONTRATOS.forEach(compilar);
 }
 
 main();

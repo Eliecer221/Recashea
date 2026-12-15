@@ -86,7 +86,7 @@ describe("RecasheaCoin", function () {
   it("despliega con nombre, símbolo, 18 decimales y fondo en el contrato", async () => {
     const { contract, owner } = await deploy();
     expect(await contract.name()).to.equal("Recashea Coin");
-    expect(await contract.symbol()).to.equal("RSC");
+    expect(await contract.symbol()).to.equal("RCSHEA");
     expect(await contract.decimals()).to.equal(18n);
     expect(await contract.owner()).to.equal(owner.address);
     expect(await contract.rewardPool()).to.equal(ethers.parseEther("1000000"));
@@ -253,7 +253,7 @@ describe("RecasheaCoin", function () {
     expect(await contract.rewardFor(2, 0, 0, 0, 0)).to.equal(10n * 10n ** 15n);
   });
 
-  it("aplica RSC al pago de deuda y quema el saldo", async () => {
+  it("aplica RCSHEA al pago de deuda y quema el saldo", async () => {
     const { contract, user, oracle } = await deploy({ claimCooldown: 0n });
     await claim(contract, oracle, user);
     const saldo = await contract.balanceOf(user.address);
@@ -271,7 +271,7 @@ describe("RecasheaCoin", function () {
     );
   });
 
-  it("aplica RSC a una compra en tienda afiliada", async () => {
+  it("aplica RCSHEA a una compra en tienda afiliada", async () => {
     const { contract, user, oracle, other } = await deploy({ claimCooldown: 0n });
     await claim(contract, oracle, user);
     const saldo = await contract.balanceOf(user.address);

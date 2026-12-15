@@ -1,0 +1,10 @@
+{
+  "solc": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "paris",
+  "bytecodeBytes": 8242,
+  "nameCheckedBy": "test de despliegue (name() y symbol())"
+}
