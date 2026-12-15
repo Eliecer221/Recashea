@@ -115,8 +115,9 @@ supuesto, e incluye la comparación con Cashea y el costo de cada riel de pago.
 
 ## Idiomas
 
-La interfaz habla diez idiomas: español, inglés, portugués, francés, italiano, alemán, ruso,
-árabe (con dirección de escritura de derecha a izquierda), chino e hindi.
+La interfaz habla doce idiomas y ofrece catorce variantes en el selector: español, español de
+Cuba, inglés, portugués, francés, italiano, alemán, ruso, árabe y persa (ambos con escritura de
+derecha a izquierda), chino, hindi, coreano de Corea del Sur y coreano de Corea del Norte.
 
 - El selector flota abajo a la izquierda en todas las pantallas y el índice.
 - La preferencia se guarda en el navegador y se puede forzar con `?lang=en` en la URL.

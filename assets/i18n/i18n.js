@@ -12,10 +12,14 @@
     { codigo: "fr", nombre: "Français", dir: "ltr" },
     { codigo: "it", nombre: "Italiano", dir: "ltr" },
     { codigo: "de", nombre: "Deutsch", dir: "ltr" },
-    { codigo: "ru", nombre: "Русский", dir: "ltr" },
+    { codigo: "ru", nombre: "Русский · Rusia", dir: "ltr" },
     { codigo: "ar", nombre: "العربية", dir: "rtl" },
     { codigo: "zh", nombre: "中文", dir: "ltr" },
     { codigo: "hi", nombre: "हिन्दी", dir: "ltr" },
+    { codigo: "fa", nombre: "فارسی · Irán", dir: "rtl" },
+    { codigo: "ko", nombre: "한국어 · Corea del Sur", dir: "ltr", lang: "ko-KR" },
+    { codigo: "ko-kp", nombre: "조선어 · Corea del Norte", dir: "ltr", lang: "ko-KP", alias: "ko" },
+    { codigo: "es-cu", nombre: "Español · Cuba", dir: "ltr", lang: "es-CU", alias: "es" },
   ];
 
   const CLAVE = "rc.lang";
@@ -24,14 +28,17 @@
     return window.RC_I18N || {};
   }
 
+  const ALIAS = { "ko-kp": "ko", "es-cu": "es" };
+
   function traducir(clave, idioma) {
     const d = diccionario();
-    return (d[idioma] && d[idioma][clave]) || (d.es && d.es[clave]) || null;
+    const base = d[idioma] ? idioma : ALIAS[idioma] || idioma;
+    return (d[base] && d[base][clave]) || (d.es && d.es[clave]) || null;
   }
 
   function aplicar(idioma) {
     const meta = IDIOMAS.find((i) => i.codigo === idioma) || IDIOMAS[0];
-    document.documentElement.lang = meta.codigo;
+    document.documentElement.lang = meta.lang || meta.codigo;
     document.documentElement.dir = meta.dir;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -64,8 +71,12 @@
       guardado = localStorage.getItem(CLAVE);
     } catch (_) {}
     if (guardado && IDIOMAS.some((i) => i.codigo === guardado)) return guardado;
-    const navegador = (navigator.language || "es").slice(0, 2).toLowerCase();
-    return IDIOMAS.some((i) => i.codigo === navegador) ? navegador : "es";
+    const navegador = (navigator.language || "es").toLowerCase();
+    if (navegador.startsWith("ko")) return "ko";
+    if (navegador.startsWith("fa")) return "fa";
+    if (navegador === "es-cu") return "es-cu";
+    const base = navegador.slice(0, 2);
+    return IDIOMAS.some((i) => i.codigo === base) ? base : "es";
   }
 
   function crearSelector() {
