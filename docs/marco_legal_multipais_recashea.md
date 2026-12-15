@@ -96,6 +96,13 @@ Confianza: **alta** (base normativa verificada), **media** (requiere confirmaci�
 9. Ajustar moneda, medios de pago y calendario de liquidación.
 10. Validar el paquete completo con un abogado local y dejar constancia de la revisión.
 
+## Nota sobre nombres de leyes
+
+Los nombres de normas de escrituras no latinas se romanizan para que la página se lea sin
+depender de fuentes especiales: por ejemplo, la ley coreana de préstamos aparece como
+Daebu-eopbeop y la de privacidad como Gaein-jeongbo-bo-ho-beop. El nombre oficial en el idioma
+local se conserva en el expediente de revisión con el abogado del país.
+
 ## Cómo agregar un país
 
 1. Abre `tools/legal_data.py` y agrega un diccionario con los campos del modelo.
